@@ -103,3 +103,4 @@ Sabit cümleler: **"Son kutu length eksi bir."** ve **"Kopya yine gidiyor, ama k
   - Derste öne çıkan iki yanılgıyı (Poll 3'ün "20 40 60" ve Poll 5'in "3 7" ya da "55 7" yüzdeleri) lab öncesinde ayrıca ileteceğim.
 - KT3'e iki hafta kaldı: 12. haftanın açılış duyurusuna "işlemler dizisini ekleyen kaç kişi var?" sorusunu koy.
 - **Kontrol eşiği:** Lab sayfasına göre öğrenci sonuç satırı `Sonuc: 18/24` ya da üstünü gösterdiğinde lab sorumlu hocasını çağırır. Görev 1, 2 ve 3'ün testlerinin geçmesi ve bir bölümün anlatılması lab için yeterli sayılır.
+- **Lab ortamı:** Lab 11 sayfasında önerilen ortam OnlineGDB (onlinegdb.com/online_java_compiler), çünkü Java Playground program çöktüğünde hata mesajını göstermeyebiliyor. Öğrenci iskeleti kutudaki küçük kopyala simgesiyle almalı; "Playground için kopyala ve aç" düğmesi sona `Main.main(null);` ekler ve OnlineGDB'de derleme hatası verir.

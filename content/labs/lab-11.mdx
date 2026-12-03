@@ -9,7 +9,7 @@ objectives:
   - "Dizinin içini değiştiren void metotlar yazar ve bunun neden mümkün olduğunu açıklar."
   - "Sayaç dizisi kalıbını uygular ve bir metottan dizi döndürür."
 tools:
-  - "Java Playground ya da JDK 21"
+  - "OnlineGDB (çevrimiçi Java derleyicisi) ya da JDK 21"
   - "Kağıt ve kalem"
   - "Python Tutor (Java görselleştirici)"
 deliverable: "Dosya teslimi yok. Lab seansında ekranınızdaki sonuç satırı, kağıdınızdaki bellek resmi ve bir bölümü 30 saniyede anlatmanız yeterli; lab sorumlu hocanız yoklama listesine işler."
@@ -32,20 +32,22 @@ Bu lab [11. haftanın](/haftalar/hafta-11) yedi destesini uyguluyor. Derste dizi
 
 ## Nasıl çalışacaksınız
 
-Üç ortamdan hangisi elinizin altındaysa onu kullanın; üçünde de aynı dosya çalışır.
+Bu labda önerdiğimiz ortam **OnlineGDB**. Nedeni basit: Dizilerle çalışırken programınız zaman zaman çökecek ve OnlineGDB, Java'nın kırmızı hata mesajını eksiksiz gösteriyor. Aşağıdaki ortamların hepsinde aynı dosya çalışır.
 
-**Java Playground.** Aşağıdaki iskelet kutusunun sağ üstündeki **Playground için kopyala ve aç** düğmesine basın; açılan sayfada editördeki örnek kodu silip yapıştırın ve Run'a basın. Düğme, kodun sonuna Playground'un programı başlatması için gereken `Main.main(null);` satırını kendiliğinden ekler. Çalışırken kodunuzu ara sıra bir not dosyasına kopyalayın, çünkü sekme kapanırsa Playground yazdıklarınızı saklamaz.
+**OnlineGDB (önerilen).** [OnlineGDB'nin Java sayfasını](https://www.onlinegdb.com/online_java_compiler) açın; hesap açmanız gerekmez. Editördeki örnek kodu silin. Sonra aşağıdaki iskelet kutusunun sağ üstündeki küçük **kopyala simgesine** basıp kodu editöre yapıştırın ve üstteki yeşil **Run** düğmesine basın. Çıktı sayfanın altındaki siyah bölmede görünür. Dikkat: Kopyalamak için yanındaki **Playground için kopyala ve aç** düğmesini kullanmayın; o düğme kodun sonuna yalnızca Playground'un anladığı bir satır ekler ve OnlineGDB'de derleme hatası alırsınız. Çalışırken kodunuzu ara sıra bir not dosyasına kopyalayın, çünkü sekme kapanırsa yazdıklarınız kaybolur.
 
-**Kendi bilgisayarınız ya da laboratuvar bilgisayarı.** İskeleti `Main.java` adıyla kaydedin, sonra terminalde `javac Main.java` ve ardından `java Main` yazın.
+**Laboratuvar bilgisayarı ya da kendi bilgisayarınız.** İskeleti `Main.java` adıyla kaydedin, sonra terminalde `javac Main.java` ve ardından `java Main` yazın. Hata mesajları burada da eksiksiz görünür.
 
 **Codespaces.** Portfolyo deponuzun Codespace'ini kullanıyorsanız iskeleti orada, portfolyo dosyalarınıza karışmaması için `lab11` adında ayrı bir klasöre koyun.
+
+**Java Playground.** Kullanabilirsiniz, ama bu labda son tercihiniz olsun: Playground, program çöktüğünde hata mesajını göstermeyebiliyor. Kullanacaksanız **Playground için kopyala ve aç** düğmesine basın; düğme, kodun sonuna Playground'un programı başlatması için gereken `Main.main(null);` satırını kendiliğinden ekler.
 
 Çalışmanız bitince dosyayı kendiniz için saklayın. Görev 2 ve Görev 3'te yazacağınız metotlar, KT3'te portfolyonuza ekleyeceğiniz "bir dizi alıp tek değer döndüren metot" şartının doğrudan karşılığı.
 
 > [!not] Program ortasında çökerse
 > Bu labda yeni bir durumla karşılaşabilirsiniz: Yazdığınız bir metot dizinin sınırı dışına çıkarsa program o satırda durur, kalan testler hiç çalışmaz ve en alttaki sonuç satırı görünmez. Paniğe gerek yok; ekrandaki kırmızı yazı geçen hafta okumayı öğrendiğiniz yığın izidir. En üstteki `at` satırı hangi metodunuzun hangi satırında çöktüğünü, `Index ... out of bounds for length ...` kısmı da hangi kutuya uzanmaya çalıştığınızı söyler.
 >
-> **Java Playground kullanıyorsanız dikkat:** Playground bu kırmızı mesajı göstermeyebilir; çıktı bir yerde sessizce kesilir ve `Sonuc:` satırı hiç gelmez. Bu durumda son yazılan `GECTI` ya da `KALDI` satırına bakın: Çöken metot, ondan hemen sonraki testin çağırdığı metottur. Mesajın kendisini görmek isterseniz aynı dosyayı laboratuvar bilgisayarında `java Main` ile ya da [OnlineGDB](https://www.onlinegdb.com/online_java_compiler)'de çalıştırın.
+> **Java Playground kullanıyorsanız dikkat:** Playground bu kırmızı mesajı göstermeyebilir; çıktı bir yerde sessizce kesilir ve `Sonuc:` satırı hiç gelmez. Bu durumda son yazılan `GECTI` ya da `KALDI` satırına bakın: Çöken metot, ondan hemen sonraki testin çağırdığı metottur. Mesajın kendisini görmek için aynı dosyayı OnlineGDB'de ya da laboratuvar bilgisayarında `java Main` ile çalıştırın.
 
 ## İskelet
 

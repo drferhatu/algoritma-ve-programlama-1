@@ -83,7 +83,10 @@ const etiketler = [...html.matchAll(/data-kare-etiket="([^"]*)"/g)].map((m) => m
       ileri.disabled = aktif === kareler.length - 1;
       ileri.textContent = aktif < kareler.length - 1 ? `Sonraki: ${sekmeler[aktif + 1]?.dataset.ad ?? ''} →` : 'Deste bitti ✓';
       sayac.textContent = `${aktif + 1} / ${kareler.length}`;
-      sekmeler[aktif]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      // Şeridi yalnızca kendi içinde yana kaydır. scrollIntoView sayfayı da dikey kaydırır; açılışta sayfayı aşağı çekiyordu.
+      const sekme = sekmeler[aktif];
+      const serit = sekme?.parentElement;
+      if (kaydir && sekme && serit) serit.scrollLeft += sekme.getBoundingClientRect().left - serit.getBoundingClientRect().left - (serit.clientWidth - sekme.offsetWidth) / 2;
       if (kaydir && deste.getBoundingClientRect().top < 0) deste.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
 

@@ -207,7 +207,7 @@ Java her dizi erişiminde, sizin haberiniz olmadan, indeksin 0 ile `length - 1` 
 
 Aşağıdaki döngüde tek bir karakter fazla. Çalıştırmadan önce bulmaya çalışın.
 
-<CodeTry title="Bir adım fazla" hint="Program beş notu yazar, sonra altıncı turda çöker; Bitti satırı hiç yazılmaz. Hatanın sebebi koşuldaki <= işareti: i, 5 olduğunda da döngüye giriyor ve notlar[5] diye bir kutu yok." sinif>
+<CodeTry title="Bir adım fazla" hint="Program beş notu yazar, sonra altıncı turda çöker; Bitti satırı hiç yazılmaz. Hatanın sebebi koşuldaki <= işareti: i, 5 olduğunda da döngüye giriyor ve notlar[5] diye bir kutu yok. Playground kırmızı hata mesajını göstermeyebilir; orada göreceğiniz tek belirti, beş satırdan sonra Bitti yazısının hiç gelmemesidir." sinif>
 
 ```java
 public class Main {
@@ -231,6 +231,9 @@ Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out
 	at Main.main(Main.java:6)
 ```
 
+> [!uyari] Playground bu mesajı göstermeyebilir
+> Java Playground bu programda beş satırı yazıp sessizce durabilir; kırmızı mesaj ekrana gelmez. Programın çöktüğünü yine de anlarsınız: `Bitti` satırı yazılmamıştır. Mesajın kendisini görmek için programı kendi bilgisayarınızda `java Main` ile, Codespaces'te ya da [OnlineGDB](https://www.onlinegdb.com/online_java_compiler) gibi hata çıktısını da gösteren bir çevrimiçi derleyicide çalıştırın. Bugünkü derste ve Lab 11'de programınız beklediğiniz son satırı yazmadan duruyorsa aklınıza ilk gelen şey bu olsun: Büyük olasılıkla bir dizinin sınırı dışına çıktınız.
+
 Geçen hafta yığın izini okumayı öğrenmiştiniz; bu mesaj o bilgiyle neredeyse kendi kendini anlatıyor. İlk satır ne olduğunu söylüyor: 5 numaralı indeks, boyu 5 olan bir dizinin sınırları dışında. İkinci satır nerede olduğunu: `main` metodu, altıncı satır. Mesajda iki sayının **aynı** olması bu hatanın imzasıdır: İndeks dizinin boyuna eşitse, büyük olasılıkla bir `<` yerine `<=` yazmışsınızdır.
 
 Bir diziyi baştan sona gezen döngünün kalıbı hep aynıdır ve ezberlemeye değer: `for (int i = 0; i < dizi.length; i++)`. Sıfırdan başla, `length`'ten **küçük** olduğu sürece dön.
@@ -251,7 +254,7 @@ Antrenman için [CodingBat Array-1](https://codingbat.com/java/Array-1) bölüm�
 
 </Kare>
 
-<Kare tur="sira" sinifta="Yansıya yalnızca hata mesajını koyuyoruz: Index 5 out of bounds for length 5. Kodu göstermeden soruyoruz: Bu dizide kaç kutu var, programcı hangi kutuya ulaşmaya çalışmış ve döngünün koşulunda büyük olasılıkla hangi işaret yazıyor? Sonra kodu açıp bakıyoruz." dene="Kutudaki hatayı tek karakter silerek düzeltin ve Bitti yazısını görün. Sonra bilerek başka bir hata üretin: notlar[-1] yazdırmayı deneyin ve mesajdaki iki sayıyı okuyun. Bu kez sayılar aynı mı?" istem="Java programım aşağıdaki hata mesajını verdi. Kodumu görmeden yalnızca bu mesajdan şunları çıkar: Dizinin kaç elemanı var, hangi indekse erişilmeye çalışılmış ve en olası sebep ne? Kod yazma. [HATA MESAJI]" dogrula="Botun söylediği eleman sayısı mesajdaki 'length' sayısıyla, indeks de 'Index' sayısıyla aynı olmalı. Bot size mesajda yazmayan bir satır numarası ya da değişken adı söylüyorsa uyduruyordur; elinde yalnızca sizin verdiğiniz iki satır var." />
+<Kare tur="sira" sinifta="Yansıya yalnızca hata mesajını koyuyoruz: Index 5 out of bounds for length 5. Kodu göstermeden soruyoruz: Bu dizide kaç kutu var, programcı hangi kutuya ulaşmaya çalışmış ve döngünün koşulunda büyük olasılıkla hangi işaret yazıyor? Sonra kodu açıp bakıyoruz." dene="Kutudaki hatayı tek karakter silerek düzeltin ve Bitti yazısını görün. Sonra bilerek başka bir hata üretin: notlar[-1] yazdırmayı deneyin ve mesajdaki iki sayıyı okuyun. Bu kez sayılar aynı mı? Hata mesajını görmek için bu denemeyi Playground yerine kendi bilgisayarınızda ya da OnlineGDB'de yapın." istem="Java programım aşağıdaki hata mesajını verdi. Kodumu görmeden yalnızca bu mesajdan şunları çıkar: Dizinin kaç elemanı var, hangi indekse erişilmeye çalışılmış ve en olası sebep ne? Kod yazma. [HATA MESAJI]" dogrula="Botun söylediği eleman sayısı mesajdaki 'length' sayısıyla, indeks de 'Index' sayısıyla aynı olmalı. Bot size mesajda yazmayan bir satır numarası ya da değişken adı söylüyorsa uyduruyordur; elinde yalnızca sizin verdiğiniz iki satır var." />
 
 </Deste>
 
@@ -430,7 +433,7 @@ Dokuzuncu haftanın `asalMi` metoduyla aynı iskelet: Bir karşı örnek bulduğ
 
 </Kare>
 
-<Kare tur="sira" sinifta="İki gönüllü tahtaya geliyor; birinin adı a, diğerinin adı b. Tahtaya iki kutuluk tek bir dizi çiziyoruz ve ikisi de ellerindeki iple aynı diziye bağlanıyor. b kutulardan birini silip 99 yazıyor. a'ya soruyoruz: Senin dizinde ne yazıyor? Sonra üçüncü bir gönüllü, c, tahtanın öbür ucuna kendi dizisini çiziyor; içine aynı sayıları yazıyor. Sınıfa soru: a ile c aynı mı?" dene="Kutuyu çalıştırın. Sonra aynı kodu Python Tutor'un Java sayfasına yapıştırıp adım adım ilerleyin ve b = a satırında oklara bakın: Kaç dizi var, kaç ok var? Son olarak int[] d = null; ve System.out.println(d[0]); satırlarını ekleyip hata mesajını okuyun." istem="Java'da int[] b = a; satırından sonra bellekte kaç dizi vardır? Ev ve anahtar benzetmesiyle üç cümlede anlat. Sonra bana sor: a dizisinin gerçek bir kopyasını, yani bağımsız ikinci bir diziyi nasıl oluştururum?" dogrula="Tek dizi vardır. Bağımsız kopya için aynı boyda yeni bir dizi oluşturup elemanları bir döngüyle tek tek aktarırsınız; bunu gelecek hafta yazacağız. Botun önerdiği yolu Playground'da sınayın: Kopyanın bir kutusunu değiştirdiğinizde asıl dizi değişmiyorsa kopya gerçektir." />
+<Kare tur="sira" sinifta="İki gönüllü tahtaya geliyor; birinin adı a, diğerinin adı b. Tahtaya iki kutuluk tek bir dizi çiziyoruz ve ikisi de ellerindeki iple aynı diziye bağlanıyor. b kutulardan birini silip 99 yazıyor. a'ya soruyoruz: Senin dizinde ne yazıyor? Sonra üçüncü bir gönüllü, c, tahtanın öbür ucuna kendi dizisini çiziyor; içine aynı sayıları yazıyor. Sınıfa soru: a ile c aynı mı?" dene="Kutuyu çalıştırın. Sonra aynı kodu Python Tutor'un Java sayfasına yapıştırıp adım adım ilerleyin ve b = a satırında oklara bakın: Kaç dizi var, kaç ok var? Son olarak int[] d = null; ve System.out.println(d[0]); satırlarını ekleyip hata mesajını okuyun; Playground mesajı göstermezse aynı kodu OnlineGDB'de çalıştırın." istem="Java'da int[] b = a; satırından sonra bellekte kaç dizi vardır? Ev ve anahtar benzetmesiyle üç cümlede anlat. Sonra bana sor: a dizisinin gerçek bir kopyasını, yani bağımsız ikinci bir diziyi nasıl oluştururum?" dogrula="Tek dizi vardır. Bağımsız kopya için aynı boyda yeni bir dizi oluşturup elemanları bir döngüyle tek tek aktarırsınız; bunu gelecek hafta yazacağız. Botun önerdiği yolu Playground'da sınayın: Kopyanın bir kutusunu değiştirdiğinizde asıl dizi değişmiyorsa kopya gerçektir." />
 
 </Deste>
 
@@ -683,7 +686,7 @@ Kendi uygulamanızda `islemler[adet] = ...; adet++;` satırları, menünüzün i
 
 ## Hata Avı
 
-Bugünkü desteleri bitirdiyseniz aşağıdaki numaralı dört satırın her birinde ne olacağını söyleyebilirsiniz. Satırları birbirinden bağımsız düşünün; önce tahmin edin, sonra her birini Playground'da tek başına deneyin.
+Bugünkü desteleri bitirdiyseniz aşağıdaki numaralı dört satırın her birinde ne olacağını söyleyebilirsiniz. Satırları birbirinden bağımsız düşünün; önce tahmin edin, sonra her birini tek başına deneyin. Hata mesajlarını görebilmek için Playground yerine kendi bilgisayarınızı ya da OnlineGDB'yi kullanın.
 
 ```java
 int[] a = new int[3];

@@ -1,0 +1,23 @@
+// Hafta 11: metoda dizinin adresi kopyalanır; iki kağıttaki iki ok aynı diziyi gösterir
+digraph Metot {
+    charset="UTF-8";
+    rankdir=LR;
+    ranksep=1.0;
+    nodesep=0.4;
+    node [fontname="Helvetica", fontsize=11];
+    edge [color="#b7791f"];
+
+    subgraph cluster_takas {
+        label="takas · üstteki kağıt";
+        fontname="Helvetica"; fontsize=11; style=rounded; color="#b5541c"; fontcolor="#b5541c";
+        t [shape=record, label="<d> d | {i | 0} | {j | 1} | {gecici | 3}"];
+    }
+    subgraph cluster_main {
+        label="main · alttaki kağıt";
+        fontname="Helvetica"; fontsize=11; style=rounded; color="#34466e"; fontcolor="#34466e";
+        m [shape=record, label="<s> sayilar"];
+    }
+    dizi [shape=record, color="#b7791f", label="{0 | 7} | {1 | 3}"];
+    t:d -> dizi;
+    m:s -> dizi;
+}

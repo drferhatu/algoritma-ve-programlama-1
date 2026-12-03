@@ -1,0 +1,14 @@
+// Hafta 11: beş kutuluk dizi; üstte indeksler, altta değerler
+digraph Dizi {
+    charset="UTF-8";
+    rankdir=LR;
+    nodesep=0.3;
+    node [fontname="Helvetica", fontsize=11];
+    edge [color="#34466e"];
+
+    ad [shape=plaintext, label="notlar"];
+    d [shape=record, color="#0f766e", label="{0 | 72} | {1 | 45} | {2 | 88} | {3 | 60} | {4 | 95}"];
+    son [shape=plaintext, fontcolor="#be3a5a", label="notlar.length = 5\nson indeks = 4"];
+    ad -> d;
+    d -> son [style=invis];
+}

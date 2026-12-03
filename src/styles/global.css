@@ -235,6 +235,59 @@ html[data-yansi="on"] .video { border-width: 2px; border-color: #000; }
 .mulakat-body p, .mulakat-body li { @apply text-ink-2 leading-relaxed; }
 .mulakat-body pre { @apply !my-3; }
 html[data-yansi="on"] .mulakat { border-color: #000; }
+/* Deste: kapsülün kare kare (slayt) görünümü (src/components/Deste.astro, Kare.astro) */
+.deste { @apply my-10 overflow-hidden rounded-2xl border border-line bg-white shadow-soft; border-top: 4px solid var(--kapsul); scroll-margin-top: 5rem; }
+.deste-head { @apply flex items-start gap-4 px-5 pt-4 pb-3; }
+.deste-duz { @apply shrink-0 cursor-pointer rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-ink-2 transition-colors hover:border-line-2 hover:text-ink; }
+.deste-serit { @apply flex gap-1.5 overflow-x-auto border-y border-line bg-paper-2/50 px-4 py-2; scrollbar-width: none; }
+.deste-serit::-webkit-scrollbar { display: none; }
+.deste-sekme { @apply inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-transparent bg-transparent px-3 py-1.5 text-[13px] font-semibold text-ink-3 transition-colors hover:text-ink; }
+.deste-sekme-n { @apply grid size-5 place-items-center rounded-full bg-white text-[11px] font-bold text-ink-3; border: 1px solid var(--color-line-2); }
+.deste-sekme[aria-current="true"] { @apply bg-white text-ink; border-color: var(--kapsul); }
+.deste-sekme[aria-current="true"] .deste-sekme-n { background: var(--kapsul); border-color: var(--kapsul); color: #fff; }
+.deste-kareler { @apply px-5 py-5; }
+.deste-foot { @apply flex items-center justify-between gap-3 border-t border-line bg-paper-2/50 px-4 py-2.5; }
+.deste-btn { @apply cursor-pointer rounded-lg border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-ink-2 transition-colors hover:border-line-2 hover:text-ink disabled:cursor-default disabled:opacity-40; }
+.deste-btn-ileri:not(:disabled) { background: var(--kapsul); border-color: var(--kapsul); color: #fff; }
+.deste-btn-ileri:not(:disabled):hover { color: #fff; filter: brightness(1.1); }
+.deste-sayac { @apply font-mono text-xs font-semibold text-ink-3; }
+
+.kare { animation: kare-gir .22s ease-out; }
+@keyframes kare-gir { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .kare { animation: none; } }
+.kare:not([data-aktif]) { display: none; }
+.deste:not(:has([data-aktif])) .kare:first-child { display: block; }
+.kare-etiket { @apply !mt-0 !mb-3 hidden text-[11px] font-bold uppercase tracking-[0.14em]; color: var(--kapsul); }
+.kare-govde > * + * { margin-top: 0.75em; }
+.kare-govde > :first-child { margin-top: 0; }
+.kare-govde p, .kare-govde li { @apply text-ink-2 leading-relaxed; }
+.kare-govde pre { @apply !my-3; }
+.kare-govde .codetry, .kare-govde .mulakat, .kare-govde .diagram { @apply my-4; }
+.kare-kanca-ust { @apply mb-4 rounded-xl px-5 py-5; background: color-mix(in srgb, var(--kapsul) 9%, white); border-left: 5px solid var(--kapsul); }
+.kare-rakam { @apply !m-0 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl; color: var(--kapsul); overflow-wrap: anywhere; }
+.kare-kaynak { @apply !mt-2 !mb-0 text-sm font-semibold text-ink-2; }
+.kare-fikir { @apply !mt-0 !mb-4 font-display text-2xl font-semibold leading-snug text-ink sm:text-[1.75rem]; padding-left: 1rem; border-left: 5px solid var(--kapsul); }
+.kare-sira { @apply grid gap-3 text-[15px] leading-relaxed text-ink-2; }
+.kare-sira > p, .kare-sira .kapsul-sor > p { @apply !m-0 flex items-start gap-2.5; }
+.kare-govde + .kare-sira { @apply mt-4; }
+
+/* Düz oku: bütün kareler alt alta (ayrıca yazdırırken) */
+html[data-deste-duz] .kare { display: block; animation: none; }
+html[data-deste-duz] .kare + .kare { @apply mt-6 border-t border-line pt-5; }
+html[data-deste-duz] .kare-etiket { display: block; }
+html[data-deste-duz] .deste-serit, html[data-deste-duz] .deste-foot { display: none; }
+@media print {
+  .kare { display: block !important; animation: none; }
+  .kare + .kare { margin-top: 1.5rem; }
+  .kare-etiket { display: block; }
+  .deste-serit, .deste-foot, .deste-duz { display: none !important; }
+}
+html[data-yansi="on"] .deste { border-width: 2px; border-color: #000; border-top-width: 6px; }
+html[data-yansi="on"] .deste-sekme { color: #000; }
+html[data-yansi="on"] .kare-fikir { font-size: 2rem; color: #000; }
+html[data-yansi="on"] .kare-rakam { font-size: 4.5rem; }
+html[data-yansi="on"] .kare-kaynak, html[data-yansi="on"] .kare-sira { color: #000; }
+
 html[data-yansi="on"] .kapsul { border-width: 2px; border-color: #000; border-top-width: 6px; }
 html[data-yansi="on"] .kapsul-fikir { font-size: 1.15em; }
 .puzzle p, .puzzle li { @apply text-ink-2 leading-relaxed; }

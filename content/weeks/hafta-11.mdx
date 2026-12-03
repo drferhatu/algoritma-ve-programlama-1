@@ -1,0 +1,751 @@
+---
+week: 11
+title: "Diziler I: Yüz Kutu, Tek Ad"
+topic: "Dizi tanımlama ve oluşturma, indeks ve length, sınır dışı erişim, for ve for-each ile gezinme, dizi referansı, diziyi metoda vermek, sayaç dizisi"
+description: "140 kişilik bir sınıfın notlarını tutmak için 140 değişken gerekmediğini gösteren yedi deste. Her destede sahadan bir olay, tek cümlelik bir fikir, tek bir kod, bir mülakat sorusu ve sizin sıranız var: Dizi nasıl oluşturulur, neden sıfırdan sayılır, sınırın dışına çıkınca ne olur, bir metot dizinizi nasıl değiştirir ve geçen haftaki pass by value hikayesi nasıl devam eder."
+module: m4
+semester: 1
+exam: false
+status: hazir
+changeNote: "Bu hafta kapsüller deste biçiminde: Her kapsül beş kareden oluşuyor ve kareler arasında düğmelerle ilerliyorsunuz. Alt alta okumak isterseniz 'Düz oku' düğmesine basın."
+tags:
+  - "dizi"
+  - "array"
+  - "indeks"
+  - "length"
+  - "ArrayIndexOutOfBoundsException"
+  - "for-each"
+  - "referans"
+  - "null"
+  - "sayaç dizisi"
+  - "mülakat"
+objectives:
+  - "Bir dizi tanımlar, new ile ya da başlangıç listesiyle oluşturur; elemanlarına indeksle erişir ve length'i kullanır."
+  - "Dizinin ilk indeksinin 0, son indeksinin length - 1 olduğunu bilir; ArrayIndexOutOfBoundsException mesajını okuyup sebebini söyler."
+  - "Bir diziyi for ve for-each ile gezer; toplam, ortalama, en büyük ve bir koşulu sağlayanların sayısını hesaplar."
+  - "Dizi değişkeninin diziyi değil adresini tuttuğunu bellek çizimiyle açıklar; iki değişkenin aynı diziyi paylaştığı durumu tanır."
+  - "Bir diziyi metoda parametre olarak verir; metodun dizinin içini neden değiştirebildiğini pass by value kuralıyla açıklar."
+  - "Sayaç dizisi kalıbıyla bir değerin kaç kez geçtiğini sayar."
+tools:
+  - "Java Playground"
+  - "Python Tutor (Java görselleştirici)"
+  - "Gemini (sohbet modu)"
+  - "JDK 21"
+resources:
+  - title: "Think Java 2, Bölüm 7: Arrays and References"
+    url: "https://chrismayfield.github.io/ThinkJava2/ch07.html"
+    note: "Dizi oluşturma, gezinme, referans ve sayaç dizisi (histogram); bugünkü yedi destenin kitap karşılığı."
+  - title: "Java Tutorials: Arrays"
+    url: "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html"
+    note: "Dizilerin resmî anlatımı; varsayılan değerleri ve başlangıç listesini burada doğrulayabilirsiniz."
+  - title: "Java API: Arrays"
+    url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+    note: "sort metodunun dönüş tipine kendi gözünüzle bakın: void. Beşinci destenin sorusu oradan çıkıyor."
+  - title: "Python Tutor: Java görselleştirici"
+    url: "https://pythontutor.com/java.html"
+    note: "Dizileri ve onlara giden okları çizer; dördüncü ve beşinci destedeki resimleri bununla doğrularsınız."
+  - title: "CodingBat: Array-1"
+    url: "https://codingbat.com/java/Array-1"
+    note: "Döngü bile gerektirmeyen kısa dizi soruları; bugünkü dersten sonra ilk antrenman için en uygun yer."
+  - title: "Proje sayfası"
+    url: "https://drferhatu.github.io/algoritma-ve-programlama-1/proje"
+    note: "KT3 şartları; 18 Aralık'a iki hafta var."
+---
+
+## Derse Başlamadan Önce
+
+On haftadır her değişkeniniz tek bir kutuydu ve içine tek bir değer koyuyordunuz. Geçen haftayı bir soruyla kapatmıştık: Yüz öğrencinin notunu tutmak için yüz değişken tanımlamak zorunda mısınız? Bugün o soruyu cevaplıyoruz ve cevabı verirken geçen haftadan yarım kalan bir hikayeyi de bitiriyoruz. "İki sayıyı takas eden bir metot yazılamaz" demiştik; bugün bir takas metodu yazacağız ve çalışacak. Kural değişmeyecek; yalnızca kopyalanan şey değişecek.
+
+Bu hafta sayfanın biçimi de değişti. Kapsüller artık birer **deste**: Her destede beş kare var ve aynı anda yalnızca biri görünüyor. İlk karede yazılım dünyasından gerçek bir olay, ikincisinde tek cümlelik fikir, üçüncüsünde tek bir kod, dördüncüsünde bir mülakat sorusu, beşincisinde de sizin sıranız duruyor. Kareler arasında alttaki düğmelerle ya da üstteki şeritten ilerlersiniz; telefonda parmağınızla yana kaydırmanız da yeter. Sınav öncesi her şeyi alt alta görmek isterseniz herhangi bir destenin sağ üstündeki **Düz oku** düğmesine basın.
+
+Yanınızda kağıt ve kalem olsun; bugün iki resim çizeceğiz. Tarayıcınızda [Java Playground](https://dev.java/playground/) açık dursun.
+
+## Haftanın Bulmacası
+
+<Puzzle title="Beş kişi kolay, ya 140 kişi?" kind="bulmaca">
+
+Aşağıdaki program beş öğrencinin notunu tutuyor, ortalamayı hesaplıyor ve **ortalamanın üstünde kaç kişi olduğunu** sayıyor. Derleniyor, çalışıyor ve doğru cevabı veriyor.
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int not1 = 72;
+        int not2 = 45;
+        int not3 = 88;
+        int not4 = 60;
+        int not5 = 95;
+
+        double ortalama = (not1 + not2 + not3 + not4 + not5) / 5.0;
+
+        int ustunde = 0;
+        if (not1 > ortalama) { ustunde++; }
+        if (not2 > ortalama) { ustunde++; }
+        if (not3 > ortalama) { ustunde++; }
+        if (not4 > ortalama) { ustunde++; }
+        if (not5 > ortalama) { ustunde++; }
+
+        System.out.println("Ortalama: " + ortalama);
+        System.out.println("Ortalamanin ustunde: " + ustunde);
+    }
+}
+```
+
+Bu derste iki şubede yaklaşık 140 kişisiniz. İki dakikanız var, yanınızdaki arkadaşınızla konuşun:
+
+1. Aynı programı 140 kişi için yazsaydınız kaç satır tutardı?
+2. Yedinci haftada bir döngüyle, notları hiç saklamadan toplam ve ortalama hesaplamıştınız. Aynı hile burada neden işe yaramıyor?
+
+<details>
+<summary>Cevap</summary>
+
+Program `Ortalama: 72.0` ve `Ortalamanin ustunde: 2` yazar. 140 kişi için 140 değişken satırı, 140 `if` satırı ve 140 terimli bir toplama gerekir: üç yüz satıra yakın, neredeyse tamamı kopyala yapıştır. Dönem ortasında sınıfa bir kişi daha gelirse üç ayrı yere ekleme yaparsınız ve birini unutursunuz.
+
+İkinci sorunun cevabı bugünkü dersin var oluş sebebi. Ortalamayı bulmak için notları saklamanız gerekmez; okur, toplar ve unutursunuz. Ama "ortalamanın üstünde kaç kişi var?" sorusunu cevaplamak için önce ortalamayı bilmeniz, **sonra notlara bir kez daha bakmanız** gerekir. İkinci kez bakabilmek için hepsini bir yerde tutmak zorundasınız. Tek tek adlandırılmış 140 değişken bir döngüyle gezilemez, çünkü döngü `not1`, `not2`, `not3` adlarını üretemez. Bize gereken, tek bir adı ve **sıra numarası** olan kutular.
+
+Üçüncü destede bu programı yeniden yazacağız ve 140 kişi için yalnızca bir satırını değiştirmeniz yetecek.
+
+</details>
+
+</Puzzle>
+
+## Kapsüller
+
+<Deste n={1} title="Yüz kutu, tek ad" renk="teal">
+
+<Kare tur="kanca" rakam="7.938.000" kaynak="Üç dakikalık bir şarkının tek kanalında saklanan sayı adedi">
+
+Kulaklığınızdaki şarkı, bilgisayar için uzun bir sayı listesidir. CD kalitesindeki ses, hoparlörün zarının nerede durması gerektiğini saniyede 44.100 kez ölçer ve her ölçümü bir sayı olarak saklar. Üç dakika 180 saniyedir; 180 kere 44.100, yedi milyon dokuz yüz otuz sekiz bin eder. Stereo bir şarkıda bunun iki katı vardır.
+
+Bu sayıları saklayan hiçbir programda `olcum1`, `olcum2`, `olcum7938000` adında değişkenler yoktur. Tek bir ad vardır ve yanında bir sıra numarası. Sesi kısmak, o listedeki her sayıyı küçük bir katsayıyla çarpan üç satırlık bir döngüdür. Fotoğraflar, sensör kayıtları, bir oyundaki puan tablosu, bankadaki hesap hareketleriniz: Yazılımın işlediği verinin büyük çoğunluğu, numaralanmış kutulardan oluşan böyle listeler halinde durur. Bugün o listenin Java'daki adını öğreniyorsunuz.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Dizi, aynı tipte değerleri yan yana tutan numaralı kutulardır. Hepsinin tek bir adı vardır; kutuları birbirinden sıra numarası ayırır.">
+
+Bir **dizi** (array) oluştururken iki şey söylersiniz: Kutulara ne tür değer konacak ve kaç kutu olacak. `int[] notlar = new int[5];` satırı "içinde tam sayı duran beş kutu ayır ve bu kutu sırasına `notlar` adını ver" demektir. Tipin yanındaki köşeli parantez çifti, bunun tek bir `int` değil bir `int` dizisi olduğunu söyler.
+
+Kutulara sıra numarasıyla ulaşırsınız ve bu numaraya **indeks** denir: `notlar[0]` ilk kutudur, `notlar[1]` ikincisi. Köşeli parantezle seçtiğiniz kutu, on haftadır kullandığınız sıradan bir değişken gibi davranır: İçine değer atayabilir, değerini okuyabilir, bir hesabın içinde kullanabilirsiniz.
+
+<Diagram name="h11-dizi" caption="Beş kutuluk bir dizi. Üst satır indeksler, alt satır kutuların içindeki değerler. Saymaya sıfırdan başlandığı için beş kutunun sonuncusunun indeksi 4'tür." dot width="520px" />
+
+İki ayrıntı aklınızda kalsın. Birincisi, `new` ile oluşturduğunuz dizinin kutuları boş değildir; Java onları kendiliğinden doldurur: sayılar için `0`, `double` için `0.0`, `boolean` için `false`. İkincisi, bir dizinin boyu oluşturulduğu anda belirlenir ve sonradan değişmez; beş kutuluk bir diziye altıncı kutu eklenemez.
+
+</Kare>
+
+<Kare tur="kod">
+
+Diziyi oluşturmanın iki yolu var. Değerleri sonradan koyacaksanız `new` ile yalnızca yer ayırırsınız. Değerleri baştan biliyorsanız süslü parantez içinde sıralarsınız; Java kutuları sayar ve diziyi o boyda oluşturur.
+
+<CodeTry title="İlk diziniz" hint="Çıktı dört satır: Bos kutu: 0, sonra 72 45 0 95, sonra Ucuncu not: 88 ve Kutu sayisi: 5. İkinci satırdaki 0'a dikkat: notlar[2]'ye hiçbir şey atamadınız, Java oraya kendiliğinden 0 koymuştu." sinif>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int[] notlar = new int[5];
+        System.out.println("Bos kutu: " + notlar[0]);
+
+        notlar[0] = 72;
+        notlar[1] = 45;
+        notlar[4] = 95;
+        System.out.println(notlar[0] + " " + notlar[1] + " " + notlar[2] + " " + notlar[4]);
+
+        int[] hazir = {72, 45, 88, 60, 95};
+        System.out.println("Ucuncu not: " + hazir[2]);
+        System.out.println("Kutu sayisi: " + hazir.length);
+    }
+}
+```
+
+</CodeTry>
+
+Son satırdaki `hazir.length`, dizinin kaç kutusu olduğunu verir. Sonunda parantez olmadığına dikkat edin: `length` bir metot çağrısı değil, dizinin üstünde yazan bir bilgidir. Kutu sayısını kendiniz sayıp koda `5` yazmak yerine her zaman `length` kullanın; dizinin boyu değiştiği gün kodunuzun geri kalanına dokunmanız gerekmez.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Aşağıdaki üç satır ekrana ne yazar? Hiçbir kutuya değer atanmadı." kod={"int[] sayilar = new int[3];\ndouble[] oranlar = new double[3];\nboolean[] secildi = new boolean[3];\n\nSystem.out.println(sayilar[1] + \" \" + oranlar[1] + \" \" + secildi[1]);"} kaynak="Java temel bilgi sorusu; yerel değişkenle farkı yoklar" ipucu="int x; yazıp x'e değer atamadan onu yazdırmaya kalkarsanız program derlenmez. Dizinin kutuları için de aynı şey geçerli mi?">
+
+Program `0 0.0 false` yazar.
+
+Bu soru bir tuzağı yoklar. Değer atamadığınız yerel bir değişkeni okumaya kalkarsanız program derlenmez; derleyici değişkenin henüz değer almadığını söyler. Dizinin kutuları ise farklıdır: `new` ile oluşturulan her dizi, Java tarafından **varsayılan değerlerle** doldurulur. Sayı tiplerinde sıfır, `boolean`'da `false`.
+
+Mülakatçının duymak istediği cümle şudur: "Dizi oluşturulduğunda kutuları varsayılan değerlerle dolar; bu yüzden bir sayaç dizisini sıfırlamak için ayrıca döngü yazmam gerekmez." Bu bilgiyi altıncı destede kullanacaksınız.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="Tahtaya 0'dan 4'e numaralı beş kutu çiziyoruz ve beş gönüllü kendi notunu söylüyor. Sınıf komut veriyor: 'notlar[3]'e 60 yaz', 'notlar[1] ile notlar[4]'ün toplamını söyle'. Sonra biri 'notlar[5]'i oku' diyor; tahtadaki arkadaşınız ne yapmalı?" dene="Kutuyu çalıştırın. Sonra hazir dizisine altıncı bir not ekleyin ve yeniden çalıştırın: Kutu sayisi satırı kendiliğinden değişti mi? Son olarak notlar dizisini double[] yapın ve Bos kutu satırında ne yazdığına bakın." istem="Java'da int[] notlar = new int[5]; satırını, hiç programlama bilmeyen birine apartman posta kutuları benzetmesiyle üç cümlede anlat. Sonra bana sor: Bu dizinin son kutusuna hangi indeksle ulaşırım ve altıncı bir kutu ekleyebilir miyim?" dogrula="Son kutu notlar[4]; altıncı kutu eklenemez, çünkü dizinin boyu oluşturulduğu anda sabitlenir. Bot 'eklenir' derse ArrayList'ten söz ediyordur; o başka bir yapıdır ve bu dönemin konusu değildir. Oracle'ın Arrays sayfasındaki ilk paragraf dizinin boyunun sabit olduğunu söyler." />
+
+</Deste>
+
+<Deste n={2} title="Son kutunun numarası length eksi bir" renk="rose">
+
+<Kare tur="kanca" rakam="Yüzde 17" kaynak="Nisan 2014, Heartbleed: internetteki güvenli web sunucularının açıkta kalan payı, yaklaşık yarım milyon site">
+
+İnternetteki şifreli bağlantıların büyük bölümünü OpenSSL adlı açık kaynaklı bir kütüphane kurar. Bu kütüphanede bağlantının kopmadığını yoklayan küçük bir özellik vardı: Karşı taraf "sana şu kadar baytlık bir veri gönderdim, aynısını geri yolla" diyor, sunucu da yolluyordu. Kodu yazan kişi tek bir şeyi denetlemeyi unutmuştu: Karşı taraf gerçekten o kadar veri göndermiş miydi?
+
+Saldırgan bir baytlık veri gönderip "altmış dört bin bayt geri yolla" dediğinde sunucu, dizinin sonundan öteye geçiyor ve bellekte o sırada ne varsa onu yolluyordu: başka kullanıcıların parolaları, oturum bilgileri, hatta sunucunun gizli anahtarları. Hata, Mart 2012'de yayımlanan sürümle birlikte gelmiş ve iki yıl boyunca kimse fark etmemişti. 7 Nisan 2014'te duyurulduğunda Netcraft, güvenli web sunucularının yaklaşık yüzde 17'sinin, yani yarım milyon kadar sitenin etkilendiğini hesapladı. Kanada'nın vergi dairesi, birkaç saat içinde 900 vatandaşının kimlik numarasının çalındığını açıkladı. Düzeltme birkaç satırdı: Uzunluğu denetle, tutmuyorsa cevap verme.
+
+OpenSSL, C diliyle yazılmıştır ve C, bir dizinin sınırını sizin yerinize denetlemez. Java denetler.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Saymaya sıfırdan başlandığı için n kutuluk bir dizinin son indeksi n - 1'dir. Bu aralığın dışına çıkarsanız Java programı o satırda durdurur.">
+
+Beş kutuluk bir dizinin indeksleri 0, 1, 2, 3 ve 4'tür. Beşinci kutu vardır ama `notlar[5]` yoktur; son kutunun adı her zaman `notlar[notlar.length - 1]`'dir. İnsanlar birden saymaya o kadar alışıktır ki bu bir eksik, programcılığın en ünlü hata türüne adını vermiştir: **bir eksik bir fazla hatası**, İngilizcesiyle off-by-one.
+
+Java her dizi erişiminde, sizin haberiniz olmadan, indeksin 0 ile `length - 1` arasında olup olmadığına bakar. Değilse sessizce yanlış bir değer vermek yerine programı o satırda durdurur ve `ArrayIndexOutOfBoundsException` hatasını fırlatır. Heartbleed'i mümkün kılan şey bu denetimin yokluğuydu. Java'da ekranınıza gelen kırmızı yazı sizi kızdırabilir; ama o yazı, hatalı programın yanlış veriyle çalışmaya devam etmesinden çok daha iyi bir haberdir.
+
+> [!neden] Neden sıfırdan sayıyoruz?
+> İndeksi "kaçıncı kutu" diye değil, "baştan kaç kutu ötede" diye düşünün. İlk kutu başlangıçtan sıfır adım ötededir, ikincisi bir adım. Bilgisayar bir kutunun bellekteki yerini tam olarak böyle bulur: dizinin başladığı yer artı indeks kadar adım. Edsger Dijkstra 1982'de bu konuda kısa bir not yazmış ve sıfırdan başlamanın, aralıkları ifade etmenin en temiz yolu olduğunu savunmuştu. Sıfırdan başlayınca `i < length` koşulu hem doğru yerde durur hem de tam `length` kez döner.
+
+</Kare>
+
+<Kare tur="kod">
+
+Aşağıdaki döngüde tek bir karakter fazla. Çalıştırmadan önce bulmaya çalışın.
+
+<CodeTry title="Bir adım fazla" hint="Program beş notu yazar, sonra altıncı turda çöker; Bitti satırı hiç yazılmaz. Hatanın sebebi koşuldaki <= işareti: i, 5 olduğunda da döngüye giriyor ve notlar[5] diye bir kutu yok." sinif>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int[] notlar = {72, 45, 88, 60, 95};
+
+        for (int i = 0; i <= notlar.length; i++) {
+            System.out.println(i + ". kutu: " + notlar[i]);
+        }
+        System.out.println("Bitti");
+    }
+}
+```
+
+</CodeTry>
+
+Program beş satır yazdıktan sonra şu mesajı verip durur:
+
+```
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+	at Main.main(Main.java:6)
+```
+
+Geçen hafta yığın izini okumayı öğrenmiştiniz; bu mesaj o bilgiyle neredeyse kendi kendini anlatıyor. İlk satır ne olduğunu söylüyor: 5 numaralı indeks, boyu 5 olan bir dizinin sınırları dışında. İkinci satır nerede olduğunu: `main` metodu, altıncı satır. Mesajda iki sayının **aynı** olması bu hatanın imzasıdır: İndeks dizinin boyuna eşitse, büyük olasılıkla bir `<` yerine `<=` yazmışsınızdır.
+
+Bir diziyi baştan sona gezen döngünün kalıbı hep aynıdır ve ezberlemeye değer: `for (int i = 0; i < dizi.length; i++)`. Sıfırdan başla, `length`'ten **küçük** olduğu sürece dön.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Bu metot bir dizinin son elemanını döndürmek için yazılmış. Derlenir mi? Çalışır mı? Hatayı bulun ve düzeltin." kod={"static int sonEleman(int[] dizi) {\n    return dizi[dizi.length];\n}"} kaynak="Kod inceleme sorusu; CodingBat Array-1 sorularının ilk adımı" ipucu="Üç elemanlı bir dizi için kağıtta deneyin: length kaç, geçerli indeksler hangileri?">
+
+Metot derlenir, çünkü derleyici indeksin geçerli olup olmadığını bilemez; bu ancak program çalışırken belli olur. Çalıştığında ise her dizi için `ArrayIndexOutOfBoundsException` fırlatır: `dizi.length` hiçbir zaman geçerli bir indeks değildir. Doğrusu `return dizi[dizi.length - 1];`
+
+İyi bir aday burada durmaz ve bir soru daha sorar: "Dizi boşsa ne olacak?" Sıfır elemanlı bir dizide `length - 1`, eksi bir eder ve metot yine çöker. Mülakatçı çoğu zaman tam bunu bekler: Hatayı düzeltmenizi değil, **sınır durumlarını** kendiliğinizden düşünmenizi. Boş dizi, tek elemanlı dizi, ilk eleman ve son eleman; bir dizi sorusunda sınayacağınız dört durum bunlardır.
+
+Antrenman için [CodingBat Array-1](https://codingbat.com/java/Array-1) bölümündeki `firstLast6` ve `sameFirstLast` soruları tam bu bilgiyi ister ve ikisi de döngüsüz çözülür.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="Yansıya yalnızca hata mesajını koyuyoruz: Index 5 out of bounds for length 5. Kodu göstermeden soruyoruz: Bu dizide kaç kutu var, programcı hangi kutuya ulaşmaya çalışmış ve döngünün koşulunda büyük olasılıkla hangi işaret yazıyor? Sonra kodu açıp bakıyoruz." dene="Kutudaki hatayı tek karakter silerek düzeltin ve Bitti yazısını görün. Sonra bilerek başka bir hata üretin: notlar[-1] yazdırmayı deneyin ve mesajdaki iki sayıyı okuyun. Bu kez sayılar aynı mı?" istem="Java programım aşağıdaki hata mesajını verdi. Kodumu görmeden yalnızca bu mesajdan şunları çıkar: Dizinin kaç elemanı var, hangi indekse erişilmeye çalışılmış ve en olası sebep ne? Kod yazma. [HATA MESAJI]" dogrula="Botun söylediği eleman sayısı mesajdaki 'length' sayısıyla, indeks de 'Index' sayısıyla aynı olmalı. Bot size mesajda yazmayan bir satır numarası ya da değişken adı söylüyorsa uyduruyordur; elinde yalnızca sizin verdiğiniz iki satır var." />
+
+</Deste>
+
+<Deste n={3} title="Diziyi gezmek: bir döngü, bütün kutular" renk="emerald">
+
+<Kare tur="kanca" rakam="36.000.000" kaynak="12 megapiksellik tek bir fotoğrafı oluşturan sayı adedi">
+
+Telefonunuzla çektiğiniz 12 megapiksellik bir fotoğrafta on iki milyon nokta vardır ve her noktanın rengi üç sayıyla saklanır: kırmızı, yeşil ve mavi. Tek bir fotoğraf, otuz altı milyon sayıdır.
+
+Fotoğrafın parlaklığını artırdığınızda telefonunuz o otuz altı milyon sayının her birine küçük bir değer ekler. Siyah beyaz yaptığınızda her noktanın üç sayısının ortalamasını alır. Bunların hiçbiri otuz altı milyon satır kod değildir; hepsi, dizinin başından sonuna yürüyen birkaç satırlık bir döngüdür. İlk haftada kağıt üstünde "insan bilgisayar" olup bir sayı listesinin en büyüğünü bulmuştunuz: Elinizde bir aday tutuyor, her yeni sayıya bakıyor, daha büyüğünü görünce adayı değiştiriyordunuz. O tarif bugün koda dönüyor.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Dizinin gücü döngüyle birleşince ortaya çıkar: İndeks bir değişken olabildiği için tek bir döngü, kutu sayısı ne olursa olsun hepsini gezer.">
+
+`notlar[2]` yazabiliyorsanız `notlar[i]` de yazabilirsiniz ve bütün mesele budur. `i` sıfırdan `length - 1`'e kadar yürürken `notlar[i]` sırayla her kutuyu gösterir. Dizide beş kutu da olsa beş milyon kutu da olsa döngü aynı döngüdür.
+
+Diziyi gezmenin iki yolu var. Bildiğiniz `for` döngüsü size indeksi verir; hangi kutuda olduğunuzu bilmeniz ya da kutunun içini değiştirmeniz gerekiyorsa onu kullanırsınız. İkincisi **for-each** döngüsüdür: `for (int not : notlar)` satırı "notlar dizisindeki her not için" diye okunur. İndeksle uğraşmazsınız, bu yüzden bir eksik bir fazla hatası yapamazsınız; ama elinize geçen şey kutunun kendisi değil, içindeki değerin kopyasıdır. Kural kısa: **Yalnızca okuyacaksanız for-each, indeks gerekiyorsa ya da kutuyu değiştirecekseniz for.**
+
+Dizilerde karşınıza en çok çıkacak dört iş de aynı kalıbın çeşitlemesidir: toplam, ortalama, en büyük ve bir koşulu sağlayanları sayma. Hepsinde döngüden önce bir değişken hazırlarsınız, döngüde her kutuya bakıp onu güncellersiniz.
+
+</Kare>
+
+<Kare tur="kod">
+
+Bulmacadaki programı yeniden yazıyoruz. Bu kez notlar tek bir dizide.
+
+<CodeTry title="Bulmacanın çözümü" hint="Çıktı: Ortalama: 72.0, Ortalamanin ustunde: 2 ve En yuksek not: 95. Bulmacadaki programla aynı cevap. Farkı görmek için ilk satırdaki listeye birkaç not daha ekleyin: Başka hiçbir satıra dokunmanız gerekmiyor." sinif>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int[] notlar = {72, 45, 88, 60, 95};
+
+        int toplam = 0;
+        for (int i = 0; i < notlar.length; i++) {
+            toplam = toplam + notlar[i];
+        }
+        double ortalama = (double) toplam / notlar.length;
+
+        int ustunde = 0;
+        int enBuyuk = notlar[0];
+        for (int not : notlar) {
+            if (not > ortalama) {
+                ustunde++;
+            }
+            if (not > enBuyuk) {
+                enBuyuk = not;
+            }
+        }
+
+        System.out.println("Ortalama: " + ortalama);
+        System.out.println("Ortalamanin ustunde: " + ustunde);
+        System.out.println("En yuksek not: " + enBuyuk);
+    }
+}
+```
+
+</CodeTry>
+
+Program diziyi iki kez geziyor ve bulmacanın ikinci sorusunun cevabı tam burada duruyor: İlk gezişte toplamı buluyor, ortalamayı hesaplıyor; ikinci gezişte her notu ortalamayla karşılaştırıyor. Notlar dizide durduğu için onlara ikinci kez bakabiliyoruz. 140 kişilik sınıf için değişecek tek satır ilk satır; ortalamayı bölen sayı bile `notlar.length` olduğu için kendiliğinden doğru kalıyor.
+
+`enBuyuk` değişkeninin başlangıç değerine dikkat edin: `0` değil, `notlar[0]`. Adayınızı her zaman dizinin kendi içinden seçin. Başlangıca sıfır yazarsanız ve dizideki bütün sayılar eksiyse, programınız dizide hiç bulunmayan sıfırı en büyük sayı diye ilan eder.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Bir stajyer bütün fiyatları iki katına çıkarmak için aşağıdaki kodu yazmış. Ekrana ne yazar? Neden?" kod={"int[] fiyat = {10, 20, 30};\n\nfor (int f : fiyat) {\n    f = f * 2;\n}\n\nSystem.out.println(fiyat[0] + \" \" + fiyat[1] + \" \" + fiyat[2]);"} kaynak="for-each döngüsünün en sık sorulan tuzağı" ipucu="Geçen haftanın cümlesini hatırlayın: Kopya gider, asıl kalır. for-each döngüsündeki f kimin kutusu?">
+
+Program `10 20 30` yazar; hiçbir fiyat değişmez.
+
+`for (int f : fiyat)` döngüsünün her turunda `f` adında yeni bir kutu açılır ve sıradaki elemanın değeri bu kutuya **kopyalanır**. `f = f * 2;` satırı o kopyayı iki katına çıkarır; tur bitince kopya yok olur. Dizinin kutularına kimse dokunmamıştır. Geçen hafta `zamYap(cay)` metodunda gördüğünüz şeyin aynısı: Kopyayı değiştirmek aslı değiştirmez.
+
+Düzeltmek için kutunun kendisine indeksle ulaşmanız gerekir:
+
+```java
+for (int i = 0; i < fiyat.length; i++) {
+    fiyat[i] = fiyat[i] * 2;
+}
+```
+
+Bu sürüm `20 40 60` yazar. Mülakatta bu soruyu doğru cevaplayan aday, for-each ile for arasındaki farkı tek cümleyle söyleyebilen adaydır: for-each okumak içindir, yazmak için indeks gerekir.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="İlk haftanın insan bilgisayarı geri dönüyor. Tahtada 0'dan 7'ye numaralı sekiz kutu ve içlerinde sayılar var. Bir gönüllü en büyüğü buluyor ama bu kez yalnızca üç cümle kurabiliyor: 'i şu an kaç', 'aday şu an kaç', 'notlar[i] adaydan büyük mü'. Sınıf her turda i'yi ve adayı yüksek sesle söylüyor." dene="Kutuya en küçük notu bulan bir enKucuk değişkeni ekleyin. Sonra ilk satırdaki bütün notların başına eksi işareti koyun, enBuyuk'un başlangıç değerini 0 yapın ve çıktıya bakın: Program dizide olmayan bir sayıyı mı yazdı?" istem="Java'da for ve for-each döngüsünün dizilerdeki farkını bir tabloyla göster: Hangisi indeksi verir, hangisiyle eleman değiştirilebilir, hangisinde sınır hatası yapılabilir. Sonra bana sor: Bir dizinin elemanlarını tersten yazdırmak için hangisini kullanmalıyım?" dogrula="for kullanılır, çünkü for-each yalnızca baştan sona yürür ve yönü değiştirilemez. Kendiniz deneyin: for (int i = notlar.length - 1; i >= 0; i--) ile notları tersten yazdırın; ilk satırda 95, son satırda 72 görmelisiniz." />
+
+</Deste>
+
+<Deste n={4} title="Dizi değişkeni diziyi değil, adresini tutar" renk="violet">
+
+<Kare tur="kanca" rakam="1 milyar dolar" kaynak="Tony Hoare, 2009: kendi icadı için sahneden özür diledi">
+
+1965'te genç bir bilgisayar bilimci olan Tony Hoare, ALGOL W adlı dilin tasarımı üstünde çalışıyordu. Dilde bir değişken, bellekteki başka bir veriyi gösterebiliyordu. Hoare küçük bir kolaylık ekledi: Değişken isterse **hiçbir şeyi** göstermeyebilecekti. Kendi anlatımıyla bunu, uygulaması çok kolay olduğu için yapmıştı.
+
+Kırk dört yıl sonra, 2009'da Londra'daki bir yazılım konferansında sahneye çıktı ve konuşmasının adını koydu: milyar dolarlık hatam. Hiçbir şeyi göstermeyen o değişken, yani `null`, kırk yıl boyunca sayısız programın çökmesine, sayısız güvenlik açığına ve sayısız uykusuz geceye yol açmıştı. Sahnedeki kişi sıradan biri değildi: Hoare, Turing Ödülü sahibiydi ve bugün hâlâ kullanılan quicksort sıralama algoritmasının mucidiydi. En iyiler bile, o an kolay görünen bir kararın bedelini onlarca yıl sonra görebiliyor.
+
+Bu hikayeyi anlayabilmek için önce bir şeyi bilmeniz gerekiyor: Bir değişken bir veriyi "göstermek" ne demek? On haftadır değişkenleriniz değerlerin kendisini tutuyordu. Diziler öyle değil.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Dizi değişkeninin kutusunda dizi durmaz; dizinin bellekteki adresi durur. Bir dizi değişkenini bir başkasına atadığınızda dizi kopyalanmaz, adres kopyalanır.">
+
+`int x = 5;` yazdığınızda `x` kutusunun içinde 5 durur. `int[] a = new int[2];` yazdığınızda ise iki ayrı şey olur: Belleğin başka bir yerinde iki kutuluk bir dizi oluşturulur ve `a` kutusuna o dizinin **nerede olduğu** yazılır. Bu adrese programcılar **referans** der ve resimlerde onu bir okla gösteririz.
+
+Bunun en şaşırtıcı sonucu atamada ortaya çıkar. `int[] b = a;` satırı yeni bir dizi oluşturmaz; `a`'nın içindeki adresi `b`'ye kopyalar. Artık iki değişken de aynı diziyi gösterir. Bir evin anahtarını çoğaltıp arkadaşınıza vermek gibidir: Anahtar iki tanedir, ev tektir. Arkadaşınız içeri girip duvarı boyarsa, siz kendi anahtarınızla girdiğinizde duvarı boyanmış bulursunuz.
+
+<Diagram name="h11-referans" caption="a ve b aynı diziyi gösteriyor; birinin yaptığı değişikliği diğeri görür. c ise içeriği aynı olan bambaşka bir dizi." dot width="380px" />
+
+Hoare'un hikayesi burada yerine oturuyor. Bir dizi değişkeni hiçbir diziyi göstermiyorsa değeri `null`'dır. `int[] d = null;` yazıp ardından `d[0]`'ı okumaya kalkarsanız, ortada içine bakılacak bir dizi yoktur ve Java programı `NullPointerException` ile durdurur. Meslek hayatınızda en sık göreceğiniz hata mesajı büyük olasılıkla bu olacak.
+
+</Kare>
+
+<Kare tur="kod">
+
+Çalıştırmadan önce ilk çıktı satırını tahmin edin: `b[0]`'ı değiştirdik, `a[0]` kaç?
+
+<CodeTry title="İki ad, tek dizi" hint="İlk dört satır: a[0]: 99, a == b: true, a == c: false ve Arrays.equals(a, c): true. Son satır [I@ ile başlayan garip bir yazıdır ve sizde farklı çıkabilir: Java dizinin içini değil, adres bilgisinden türettiği bir etiketi yazıyor." sinif>
+
+```java
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] a = {3, 7};
+        int[] b = a;
+
+        b[0] = 99;
+        System.out.println("a[0]: " + a[0]);
+
+        int[] c = {99, 7};
+        System.out.println("a == b: " + (a == b));
+        System.out.println("a == c: " + (a == c));
+        System.out.println("Arrays.equals(a, c): " + Arrays.equals(a, c));
+        System.out.println(a);
+    }
+}
+```
+
+</CodeTry>
+
+Beş satırın her biri aynı gerçeği başka bir yönden gösteriyor. `b` üzerinden yapılan değişiklik `a`'dan görünüyor, çünkü ikisi aynı dizi. `a == b` doğru, çünkü `==` işareti dizilerde içeriği değil **adresleri** karşılaştırır ve iki adres aynı. `a == c` yanlış: İçerikleri kutusu kutusuna aynı olsa da bunlar bellekte iki ayrı dizi. İçerikleri karşılaştırmak isterseniz Java'nın hazır metodu `Arrays.equals` işinizi görür.
+
+Son satır ilk kez dizi yazdırmaya çalışan herkesi şaşırtır. `System.out.println(a)` dizinin elemanlarını yazmaz; `[I@` ile başlayan bir etiket yazar. `[` bunun bir dizi, `I` ise elemanlarının `int` olduğunu söyler; gerisi adresten türetilmiş bir sayıdır. Dizinin içini görmek istiyorsanız bir döngüyle gezersiniz.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="İki int dizisinin eşit olup olmadığını a == b ile sınayabilir miyiz? Sınayamıyorsak, hazır metot kullanmadan bu işi yapan bir metot nasıl yazılır?" kaynak="Java mülakatlarının klasik referans sorusu" ipucu="Önce 'eşit' kelimesini tanımlayın. İki dizinin eşit sayılması için hangi iki şeyin tutması gerekir? Boyları farklıysa kutulara bakmaya gerek var mı?">
+
+`a == b` iki değişkenin **aynı diziyi** gösterip göstermediğini sınar, içeriklerini karşılaştırmaz. İçerikleri aynı olan iki ayrı dizi için `false` verir.
+
+İçerik eşitliği iki koşula bağlıdır: Boyları aynı olacak ve aynı indeksteki elemanları aynı olacak. Metot bu ikisini sırayla yoklar ve ilk tutmayan yerde cevabı verip çıkar:
+
+```java
+static boolean ayniMi(int[] a, int[] b) {
+    if (a.length != b.length) {
+        return false;
+    }
+    for (int i = 0; i < a.length; i++) {
+        if (a[i] != b[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+```
+
+Dokuzuncu haftanın `asalMi` metoduyla aynı iskelet: Bir karşı örnek bulduğun anda `false` döndür, döngü hiçbir karşı örnek bulamadan biterse `true` döndür. Bu metodun bir benzerini bu haftanın lab iskeletinin kontrol bölümünde göreceksiniz; testler dizileri onunla karşılaştırıyor.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="İki gönüllü tahtaya geliyor; birinin adı a, diğerinin adı b. Tahtaya iki kutuluk tek bir dizi çiziyoruz ve ikisi de ellerindeki iple aynı diziye bağlanıyor. b kutulardan birini silip 99 yazıyor. a'ya soruyoruz: Senin dizinde ne yazıyor? Sonra üçüncü bir gönüllü, c, tahtanın öbür ucuna kendi dizisini çiziyor; içine aynı sayıları yazıyor. Sınıfa soru: a ile c aynı mı?" dene="Kutuyu çalıştırın. Sonra aynı kodu Python Tutor'un Java sayfasına yapıştırıp adım adım ilerleyin ve b = a satırında oklara bakın: Kaç dizi var, kaç ok var? Son olarak int[] d = null; ve System.out.println(d[0]); satırlarını ekleyip hata mesajını okuyun." istem="Java'da int[] b = a; satırından sonra bellekte kaç dizi vardır? Ev ve anahtar benzetmesiyle üç cümlede anlat. Sonra bana sor: a dizisinin gerçek bir kopyasını, yani bağımsız ikinci bir diziyi nasıl oluştururum?" dogrula="Tek dizi vardır. Bağımsız kopya için aynı boyda yeni bir dizi oluşturup elemanları bir döngüyle tek tek aktarırsınız; bunu gelecek hafta yazacağız. Botun önerdiği yolu Playground'da sınayın: Kopyanın bir kutusunu değiştirdiğinizde asıl dizi değişmiyorsa kopya gerçektir." />
+
+</Deste>
+
+<Deste n={5} title="Kopya yine gidiyor, ama bu kez kopyalanan adres" renk="amber">
+
+<Kare tur="kanca" rakam="void" kaynak="Java'nın sıralama metodu Arrays.sort'un dönüş tipi">
+
+Java'nın kendi kütüphanesinde bir diziyi sıralayan metodun adı `Arrays.sort`'tur ve dünyanın dört bir yanındaki Java programlarında her gün sayısız kez çağrılır. Dokümantasyonunu açıp imzasına bakarsanız dönüş tipinin `void` olduğunu görürsünüz. Metot hiçbir şey döndürmez. Yine de onu çağırdıktan sonra diziniz sıralanmış olur.
+
+Geçen haftayı hatırlayın. Bir metoda değişkenin kendisi değil kopyası gider demiştik; `zamYap(cay)` çayın fiyatını değiştirememişti ve bir metodun `main`'deki bir değişkeni etkilemesinin tek dürüst yolu olarak "döndür ve ata" kalıbını öğrenmiştiniz. Videonun son cümlesi de buydu: Kopya gider, asıl kalır.
+
+O halde hiçbir şey döndürmeyen bir metot sizin dizinizi nasıl sıralıyor? Java kendi kuralını mı çiğniyor? Çiğnemiyor. Kural geçen haftaki kural; dördüncü destede öğrendiğiniz şeyle birleşince bambaşka bir sonuç veriyor.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Metoda yine bir kopya gider; ama dizi değişkeninin içinde adres durduğu için kopyalanan şey adrestir. Kopya adres aynı diziyi gösterir ve metot o dizinin içini değiştirebilir.">
+
+Bir diziyi metoda verdiğinizde, geçen hafta gördüğünüz şeyin aynısı olur: Metodun kağıdında yeni bir kutu açılır ve argümanın değeri o kutuya kopyalanır. Fark, kutunun içinde ne olduğundadır. Bir `int` değişkenin içinde sayı vardır ve sayı kopyalanır. Bir dizi değişkeninin içinde adres vardır ve **adres** kopyalanır. Dizi kopyalanmaz, yerinden bile oynamaz.
+
+<Diagram name="h11-metot" caption="takas metodu bitmeden hemen önce. İki ayrı kağıtta iki ayrı değişken var, ama içlerindeki adres aynı: İki ok da tek diziyi gösteriyor. Metodun dizide yaptığı değişiklik, kağıdı atıldıktan sonra da yerinde durur." dot width="440px" />
+
+Fotokopi benzetmesine dönelim. Geçen hafta arkadaşınıza ders notunuzun fotokopisini vermiştiniz ve fotokopiyi karalaması defterinizi değiştirmemişti. Bu hafta ona, üstünde evinizin adresi yazan bir kağıdın fotokopisini veriyorsunuz. Kağıdı yırtıp atabilir, üstüne başka bir adres yazabilir; sizin elinizdeki kağıt değişmez. Ama o adrese gidip evin duvarını boyarsa, boyanan sizin evinizdir. Java hâlâ pass by value; yalnızca bu kez değer bir adres.
+
+Bunun bir bedeli de var. Dizinizi verdiğiniz her metot onu değiştirebilir ve bunu size haber vermek zorunda değildir. Bir metodun dizinize dokunup dokunmadığını anlamanın yolu, adına ve gövdesine bakmaktır.
+
+</Kare>
+
+<Kare tur="kod">
+
+Geçen hafta yazılamaz dediğimiz takas metodunu yazıyoruz. Bu kez iki sayıyı değil, bir dizinin iki kutusunu takas ediyor.
+
+<CodeTry title="Çalışan takas" hint="Çıktı: takas sonrasi: 7 3 ve zamYap sonrasi: 25 50 35. İki metot da void; hiçbir şey döndürmüyorlar ve main'de hiçbir atama yok. Yine de iki dizi de değişti, çünkü metotlar kopya adresle asıl dizilere ulaştı." sinif>
+
+```java
+public class Main {
+
+    static void takas(int[] d, int i, int j) {
+        int gecici = d[i];
+        d[i] = d[j];
+        d[j] = gecici;
+    }
+
+    static void zamYap(int[] fiyatlar, int miktar) {
+        for (int i = 0; i < fiyatlar.length; i++) {
+            fiyatlar[i] = fiyatlar[i] + miktar;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] sayilar = {3, 7};
+        takas(sayilar, 0, 1);
+        System.out.println("takas sonrasi: " + sayilar[0] + " " + sayilar[1]);
+
+        int[] fiyatlar = {15, 40, 25};
+        zamYap(fiyatlar, 10);
+        System.out.println("zamYap sonrasi: " + fiyatlar[0] + " " + fiyatlar[1] + " " + fiyatlar[2]);
+    }
+}
+```
+
+</CodeTry>
+
+Geçen haftanın `zamYap` metodunu hatırlıyorsunuz: `int fiyat` alıyor, ona 10 ekliyor ve hiçbir işe yaramıyordu. Bu haftaki `zamYap` da `void`, o da hiçbir şey döndürmüyor; ama `main`'deki fiyatlar gerçekten artıyor. İki metodun arasındaki tek fark parametrenin tipi: Birine sayının kopyası gitmişti, diğerine dizinin adresinin kopyası gidiyor.
+
+`Arrays.sort`'un sırrı da bu. Metot dizinizin adresini alır, o adresteki kutuları yer değiştirerek sıralar ve döner. Geri vereceği bir şey yoktur, çünkü işi sizin dizinizin üstünde yapmıştır.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Java pass by value ise aşağıdaki program ne yazar? İki metodu ayrı ayrı açıklayın." kod={"static void degistir(int[] d) {\n    d[0] = 99;\n}\n\nstatic void yenile(int[] d) {\n    d = new int[2];\n    d[0] = 55;\n}\n\npublic static void main(String[] args) {\n    int[] sayilar = {3, 7};\n    degistir(sayilar);\n    yenile(sayilar);\n    System.out.println(sayilar[0] + \" \" + sayilar[1]);\n}"} kaynak="Geçen haftaki pass by value sorusunun mülakatlardaki devamı" ipucu="İki kağıt ve bir dizi çizin. yenile metodunun ilk satırında d kutusunun içindeki ok nereye dönüyor? main'in kağıdındaki ok yerinden oynuyor mu?">
+
+Program `99 7` yazar.
+
+`degistir` metodu kopya adresi **kullanarak** diziye gider ve ilk kutuya 99 yazar. Dizi tek olduğu için `main` bu değişikliği görür.
+
+`yenile` metodu ise kopya adresin **kendisini** değiştirir: `d = new int[2];` satırı yeni bir dizi oluşturur ve metodun kağıdındaki `d` kutusuna onun adresini yazar. O andan sonra `d` başka bir diziyi gösteriyordur; 55 o yeni diziye yazılır. `main`'in kağıdındaki `sayilar` kutusuna ise kimse dokunmamıştır; hâlâ eski diziyi gösterir. Metot bitince kağıdı atılır ve yeni dizi de sahipsiz kalır.
+
+Mülakatçının aradığı ayrım budur: Bir metot, kendisine verilen adresteki **diziyi değiştirebilir**, ama çağıranın değişkenine **başka bir dizi gösteremez**. Bu ikisini ayıramayan adaylar "Java dizilerde pass by reference'tır" der ve bu yanlıştır. Doğru cümle şöyledir: Java her zaman pass by value'dur; dizilerde kopyalanan değer bir referanstır.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="Geçen haftanın kağıt yığınını yeniden kuruyoruz ama bu kez tahtada bir de dizi var. main kağıdını tutan gönüllünün elinden diziye bir ip uzanıyor. takas çağrılınca üste yeni bir kağıt geliyor ve onu tutan gönüllü ikinci bir iple aynı diziye bağlanıyor. takas tahtadaki iki sayıyı yer değiştiriyor, kağıdını buruşturup atıyor ve ipi bırakıyor. Soru: Tahtada ne yazıyor?" dene="Kutuyu çalıştırın. Sonra takas(sayilar, 0, 1); satırını iki kez art arda yazın ve çıktıyı tahmin edin. Ardından mülakat kartındaki yenile metodunu kutuya ekleyip main'den çağırın: sayilar değişti mi?" istem="Java'da bir metoda int gönderdiğimde metot benim değişkenimi değiştiremiyor ama int[] gönderdiğimde dizinin içini değiştirebiliyor. Java'nın her zaman pass by value olduğunu bozmadan bunu ev adresi benzetmesiyle dört cümlede açıkla. Sonra bana sor: Metot parametreye new ile yeni bir dizi atarsa benim dizime ne olur?" dogrula="Hiçbir şey olmaz; metot yalnızca kendi kopya adresini değiştirmiş olur. Bot 'Java dizileri pass by reference geçirir' derse yanlış söylüyor: Mülakat kartındaki programı Playground'da çalıştırın, 99 7 yazdığını gösterin ve ondan açıklamasını düzeltmesini isteyin." />
+
+</Deste>
+
+<Deste n={6} title="Sayaç dizisi: indeksi etiket olarak kullanmak" renk="brand">
+
+<Kare tur="kanca" rakam="9. yüzyıl" kaynak="Bağdat, El-Kindi: şifreyi harfleri sayarak çözmek">
+
+Dokuzuncu yüzyılda Bağdat'ta yaşayan filozof ve matematikçi El-Kindi, şifreli mesajların çözülmesi üstüne bir risale yazdı. O güne kadar şifreler, her harfin yerine başka bir harf koyarak yapılıyordu ve çözülemez sanılıyordu. El-Kindi'nin fikri şaşırtıcı derecede yalındı: Bir dilde bazı harfler diğerlerinden çok daha sık kullanılır. Şifreli metindeki her harfin **kaç kez geçtiğini sayarsanız**, en sık geçen işaret büyük olasılıkla dilin en sık kullanılan harfidir.
+
+Bu yöntem bugün frekans analizi adıyla bilinir ve bilinen en eski yazılı anlatımı El-Kindi'ye aittir. Yöntemin kalbinde tek bir iş vardır: saymak. Her harf için bir sayaç tutarsınız ve metni baştan sona okurken gördüğünüz harfin sayacını bir artırırsınız.
+
+Bin yüz yıl sonra aynı fikir her yerde: bir seçimde oyların sayılması, bir sınavda not dağılımının çıkarılması, bir fotoğrafın parlaklık dağılımı, bir sitede en çok tıklanan sayfalar. Programcılar buna histogram der ve onu tek bir diziyle, tek bir satırla kurar.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Saymak istediğiniz şeyin kendisini indeks olarak kullanın: sayac[deger]++ satırı, o değerin sayacını if yazmadan bir artırır.">
+
+Bir zarı altı bin kez atıp her yüzün kaç kez geldiğini saymak istediğinizi düşünün. Bildiğiniz yolla altı sayaç değişkeni ve altı `if` yazarsınız: Zar 1 geldiyse `bir++`, 2 geldiyse `iki++`. Bu, bulmacadaki 140 değişkenin küçük kardeşidir.
+
+Dizi ile bambaşka bir yol açılır. Sayaçları bir dizide tutarsınız ve **zarın değerini doğrudan indeks olarak kullanırsınız**: Zar 4 geldiyse `sayac[4]`'ü bir artırırsınız. Hangi sayacı artıracağınıza karar veren bir `if` yoktur; kararı indeks verir. `sayac[zar]++` satırı altı `if`'in işini tek başına yapar ve zar yerine yüz yüzlü bir zar da gelse aynı satır çalışır.
+
+Küçük bir incelik: Zarın yüzleri 1'den 6'ya, dizinin indeksleri ise 0'dan başlar. En temiz çözüm diziyi bir kutu fazla, yedi kutuluk oluşturmak ve 0 numaralı kutuyu boş bırakmaktır. Bir kutu harcarsınız, karşılığında her yerde "eksi bir" yazmaktan ve bir eksik bir fazla hatasından kurtulursunuz. Sayaçları sıfırlamanız da gerekmez: Birinci destenin mülakat sorusundan biliyorsunuz, `new int[7]` yedi sıfırla doğar.
+
+</Kare>
+
+<Kare tur="kod">
+
+Sekizinci haftada `Math.random()` ile pi sayısını bulmuştunuz. Bugün aynı metotla zar atıyoruz.
+
+<CodeTry title="Altı bin zar" hint="Altı satır çıktı; her yüz 1000 civarında gelir ama tam 1000 gelmez. Örnek bir çalıştırmada 1016, 1054, 941, 981, 970 ve 1038 çıktı; sizinki farklı olacak, çünkü zarlar rastgele. Altı sayının toplamı ise her seferinde tam 6000'dir." sinif>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int[] sayac = new int[7];
+
+        for (int i = 0; i < 6000; i++) {
+            int zar = (int) (Math.random() * 6) + 1;
+            sayac[zar]++;
+        }
+
+        for (int yuz = 1; yuz <= 6; yuz++) {
+            System.out.println(yuz + " geldi: " + sayac[yuz] + " kez");
+        }
+    }
+}
+```
+
+</CodeTry>
+
+Programda zarların kendisi hiçbir yerde saklanmıyor; altı bin zar atılıyor ve geriye yalnızca yedi kutuluk bir sayaç dizisi kalıyor. İkinci döngünün 1'den başlayıp 6'da bittiğine dikkat edin: Bu, bir diziyi baştan sona gezen alışıldık kalıp değil, çünkü 0 numaralı kutuyu bilerek atlıyoruz.
+
+`(int) (Math.random() * 6) + 1` ifadesi ilk bakışta kalabalık görünür. `Math.random()` 0 ile 1 arasında bir sayı verir; altıyla çarpınca 0 ile 6 arasında olur; `(int)` ondalık kısmı atar ve 0, 1, 2, 3, 4 ya da 5 kalır; bir eklenince 1 ile 6 arasında bir zar elde edersiniz.
+
+Bir metot, hesapladığı sayaç dizisini `return` ile döndürebilir de. Dönüş tipini `int[]` yazarsınız ve metodun sonunda diziyi döndürürsünüz; çağıranın eline geçen şey, tahmin edeceğiniz gibi, o dizinin adresidir. Bunu Lab 11'in son görevinde kendiniz yazacaksınız.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Elinizde 0 ile 100 arasında notlardan oluşan çok uzun bir dizi var. En çok tekrar eden notu, diziyi yalnızca bir kez gezerek bulun." kaynak="Sayma kalıbının klasik sorusu; LeetCode 169 Majority Element ve benzerlerinin temeli" ipucu="Notlar 0 ile 100 arasında; yani en fazla 101 farklı değer var. Her değer için bir sayaç tutsanız kaç kutuluk bir dizi gerekir?">
+
+Notların alabileceği değerler sınırlı olduğu için her not değerine bir sayaç ayırabiliriz: 101 kutuluk bir dizi. Not dizisini bir kez gezip sayaçları doldururuz, sonra sayaç dizisinde en büyük değerin **indeksini** ararız.
+
+```java
+static int enSikNot(int[] notlar) {
+    int[] sayac = new int[101];
+    for (int not : notlar) {
+        sayac[not]++;
+    }
+    int enSik = 0;
+    for (int deger = 1; deger <= 100; deger++) {
+        if (sayac[deger] > sayac[enSik]) {
+            enSik = deger;
+        }
+    }
+    return enSik;
+}
+```
+
+İkinci döngü, üçüncü destedeki en büyüğü bulma kalıbının bir çeşitlemesi; tek fark, en büyük değeri değil o değerin bulunduğu indeksi tutmamız. Çünkü burada indeks, notun kendisidir.
+
+Mülakatçı takip sorusunu büyük olasılıkla şöyle sorar: "Notlar 0 ile 100 arasında değil de herhangi bir tam sayı olsaydı?" O zaman iki milyar kutuluk bir sayaç dizisi açamazsınız ve başka bir yapı gerekir. Bu yöntemin gücü de sınırı da aynı yerden gelir: Değerlerin dar bir aralıkta olması. Bunu kendiliğinden söyleyen aday, kalıbı ezberlememiş, anlamıştır.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="Tahtaya 1'den 6'ya numaralı altı kutu çiziyoruz. Sınıftan yirmi kişi sırayla telefonundaki zar uygulamasıyla ya da aklından bir zar söylüyor; tahtadaki gönüllü hiçbir şey sormadan, söylenen sayının kutusuna bir çentik atıyor. Sonra soruyoruz: Gönüllü kaç kez 'eğer' dedi? Hangi kutuya çentik atacağına nasıl karar verdi?" dene="Kutuyu üç kez çalıştırın ve sayıların her seferinde değiştiğini görün. Sonra 6000'i 60 yapın: Dağılım hâlâ dengeli mi? Son olarak altı sayacın toplamını hesaplayıp yazdıran bir döngü ekleyin; atış sayısına eşit çıkmalı." istem="Java'da sayac[zar]++ satırının ne yaptığını, zar değişkeninin değeri 4 iken adım adım anlat. Sonra bana altı ayrı if ile yazılmış aynı programı göster ve iki sürümü satır sayısı açısından karşılaştır. Son olarak bana sor: Zar yerine 0 ile 100 arasında notlar sayılacak olsaydı hangi sürümde kaç satır değişirdi?" dogrula="Dizili sürümde yalnızca dizinin boyu ve döngünün sınırları değişir; if'li sürümde 101 değişken ve 101 if gerekir. Sınayın: Kutudaki programı 20 yüzlü bir zar için değiştirin. Üç sayıyı değiştirmeniz yetiyorsa kalıbı anlamışsınızdır." />
+
+</Deste>
+
+<Deste n={7} title="Portfolyonuzun hafızası: işlem kaydı" renk="accent">
+
+<Kare tur="kanca" rakam="14 gün" kaynak="KT3: 18 Aralık Cuma 23.59">
+
+Bankanızın uygulamasını açtığınızda karşınıza çıkan hesap hareketleri ekranı, her satırında bir tutar duran uzun bir listedir. Uygulama o listeyi gezerek ayın toplam harcamasını, en büyük harcamanızı ve ortalamanızı hesaplar. Bugün öğrendiğiniz dört kalıbın, yani toplam, ortalama, en büyük ve saymanın gerçek hayattaki en tanıdık hali budur.
+
+Portfolyo uygulamanız şu an hiçbir şeyi hatırlamıyor. Sepete bir ürün eklediğinizde toplam artıyor, ama hangi tutarların eklendiği kayboluyor; "en pahalı işlemim hangisiydi?" sorusunu uygulamanız cevaplayamıyor. KT3'ün şartlarından biri bunu değiştiriyor: Uygulamanız yapılan işlemleri bir dizide tutacak ve o diziyi alıp tek bir değer döndüren en az bir metodunuz olacak. Önünüzde iki hafta var ve gereken her şeyi bugün öğrendiniz.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Kaç işlem yapılacağını baştan bilemezsiniz. Diziyi yeterince büyük oluşturur, kaç kutusunun dolu olduğunu ayrı bir sayaçta tutarsınız.">
+
+Dizinin boyu sabittir, ama kullanıcının kaç işlem yapacağını program başlarken bilemezsiniz. Bu dönem için çözüm basit: Diziyi rahat rahat yetecek büyüklükte, örneğin elli kutuluk oluşturursunuz ve yanında `adet` adında bir sayaç tutarsınız. `adet`, dizinin kaç kutusunun gerçekten dolu olduğunu söyler ve aynı zamanda **bir sonraki boş kutunun indeksidir**.
+
+Yeni bir işlem geldiğinde iki satır yazarsınız: `islemler[adet] = tutar;` ve `adet++;`. İlk işlem 0 numaralı kutuya girer ve `adet` 1 olur; ikincisi 1 numaralı kutuya girer ve `adet` 2 olur.
+
+Buradaki tek tuzak, diziyi gezen döngülerinizin `islemler.length`'e kadar değil, `adet`'e kadar dönmesi gerektiğidir. Elli kutunun kırk yedisi hâlâ sıfırla doludur ve onları hesaba katarsanız ortalamanız yanlış çıkar. Bu yüzden diziyi alan metotlarınız `adet`'i de parametre olarak alır.
+
+</Kare>
+
+<Kare tur="kod" etiket="Kod">
+
+Geçen haftaki kırtasiye uygulamasının hafıza kazanmış hali. Menüyü ve klavyeden okumayı bilerek çıkardık ki yalnızca yeni olan kısım görünsün; siz bunları kendi menü döngünüzün içine yerleştireceksiniz.
+
+```java
+public class Uygulama {
+
+    static int toplam(int[] tutarlar, int adet) {
+        int t = 0;
+        for (int i = 0; i < adet; i++) {
+            t = t + tutarlar[i];
+        }
+        return t;
+    }
+
+    static int enBuyuk(int[] tutarlar, int adet) {
+        int eb = tutarlar[0];
+        for (int i = 1; i < adet; i++) {
+            if (tutarlar[i] > eb) {
+                eb = tutarlar[i];
+            }
+        }
+        return eb;
+    }
+
+    public static void main(String[] args) {
+        int[] islemler = new int[50];
+        int adet = 0;
+
+        islemler[adet] = 45;
+        adet++;
+        islemler[adet] = 120;
+        adet++;
+        islemler[adet] = 30;
+        adet++;
+
+        System.out.println("Islem sayisi: " + adet);
+        System.out.println("Toplam: " + toplam(islemler, adet) + " TL");
+        System.out.println("En buyuk islem: " + enBuyuk(islemler, adet) + " TL");
+    }
+}
+```
+
+Program `Islem sayisi: 3`, `Toplam: 195 TL` ve `En buyuk islem: 120 TL` yazar. İki metot da bir dizi alıp tek bir değer döndürüyor; KT3'ün istediği tam olarak bu. İkisi de diziyi yalnızca okuyor, hiçbir kutusunu değiştirmiyor; beşinci desteden bildiğiniz gibi değiştirebilirlerdi, ama adı `toplam` olan bir metodun dizinize dokunmasını kimse beklemez.
+
+Kendi uygulamanızda `islemler[adet] = ...; adet++;` satırları, menünüzün işlem yapan `case`'inin içine girecek. Özet raporu gösteren seçeneğiniz de bu iki metodu çağıracak. Dikkat etmeniz gereken bir sınır durumu var: Hiç işlem yapılmadan rapor istenirse `adet` sıfırdır ve `enBuyuk`, içinde anlamlı bir değer olmayan bir kutuyu döndürür. Raporu göstermeden önce `adet`'in sıfırdan büyük olup olmadığına bakın.
+
+</Kare>
+
+<Kare tur="sira" sinifta="Örnek kırtasiye uygulamasının menüsünü yansıtıyoruz ve case 1'in altına iki satırı birlikte ekliyoruz. Sonra sınıfa soruyoruz: Kullanıcı elli birinci işlemi yaparsa ne olur ve hangi hata mesajını görürüz? Bunu önlemek için hangi koşulu nereye yazmalıyız?" dene="Bu hafta kendi Uygulama.java dosyanızda tek bir şey yapın: Bir işlemler dizisi ve bir adet sayacı tanımlayın, işlem yapan seçeneğinizde tutarı diziye kaydedin. Derleyin, iki işlem yapın, 0 ile çıkın. Çalışıyorsa push edin; rapor metotlarını gelecek hafta eklersiniz." istem="Aşağıda portfolyo uygulamamın menü döngüsü var. Kodu DEĞİŞTİRME ve yeni kod yazma. Yalnızca şunu söyle: Yapılan işlemleri bir int dizisinde tutmak istesem dizi ve sayaç hangi satırda tanımlanmalı, hangi case'in içinde diziye kayıt yapılmalı ve dizi dolarsa ne olur? [KOD]" dogrula="Dizi ve sayaç, menü döngüsünden ÖNCE tanımlanmalı; döngünün içinde tanımlarsanız her turda sıfırlanır ve hiçbir işlem hatırlanmaz. Botun gösterdiği yeri kendi kodunuzda bulun, iki işlem yapıp adet değerini yazdırın: 2 görmelisiniz." />
+
+</Deste>
+
+## Hata Avı
+
+Bugünkü desteleri bitirdiyseniz aşağıdaki numaralı dört satırın her birinde ne olacağını söyleyebilirsiniz. Satırları birbirinden bağımsız düşünün; önce tahmin edin, sonra her birini Playground'da tek başına deneyin.
+
+```java
+int[] a = new int[3];
+a[3] = 10;              // 1
+int[] b = a;
+b[0] = 7;               // 2: a[0] kac oldu?
+System.out.println(a.length());   // 3
+int[] c = null;
+System.out.println(c.length);     // 4
+```
+
+Birinci satır derlenir ama çalışırken `ArrayIndexOutOfBoundsException` fırlatır: Üç kutuluk dizinin son indeksi 2'dir. İkinci satırdan sonra `a[0]` da 7 olur, çünkü `a` ve `b` aynı dizidir. Üçüncü satır derlenmez: `length` bir metot değildir ve parantez almaz. Dördüncü satır derlenir ama `NullPointerException` ile çöker: `c` hiçbir diziyi göstermiyor ve olmayan bir dizinin boyu sorulamaz.
+
+## Temel Kavramlar
+
+- **Dizi (array)**: Aynı tipte, sabit sayıda değeri yan yana tutan yapı. `int[] notlar = new int[5];` ya da `int[] notlar = {72, 45, 88};`
+- **Eleman**: Dizinin kutularından her biri.
+- **İndeks**: Bir elemanın sıra numarası. İlk eleman 0, son eleman `length - 1`.
+- **length**: Dizinin eleman sayısı. Metot değil, parantez almaz; oluşturulduktan sonra değişmez.
+- **Varsayılan değer**: `new` ile oluşturulan dizinin kutularına Java'nın kendiliğinden koyduğu değer: sayılarda 0, `boolean`'da `false`.
+- **ArrayIndexOutOfBoundsException**: Geçerli aralığın dışındaki bir indekse erişildiğinde programı durduran hata.
+- **Bir eksik bir fazla hatası (off-by-one)**: Sınırın bir adım yanlış hesaplanması; çoğu zaman `<` yerine `<=` yazmak.
+- **for-each**: `for (int x : dizi)` biçimindeki döngü. Elemanları sırayla, indekssiz gezer; eleman bir kopyadır, dizi bu döngüyle değiştirilemez.
+- **Referans**: Bir dizinin bellekteki adresi. Dizi değişkeni diziyi değil referansını tutar.
+- **Takma ad (alias)**: Aynı diziyi gösteren ikinci bir değişken; `int[] b = a;` satırından sonra `b`.
+- **null**: Hiçbir diziyi göstermeyen referans. Üstünden bir elemana ya da `length`'e erişmek `NullPointerException` üretir.
+- **Sayaç dizisi (histogram)**: Değerin kendisini indeks olarak kullanıp kaç kez geçtiğini sayan dizi: `sayac[deger]++`.
+
+## Sahadan Örnekler
+
+- **Sınır denetimi bir güvenlik özelliğidir.** Heartbleed gibi bellek taşması hataları, sınırı denetlemeyen dillerde yazılmış yazılımlardaki güvenlik açıklarının yıllardır en büyük kaynağıdır. Java'nın her dizi erişiminde yaptığı denetim programı biraz yavaşlatır; karşılığında bu hata sınıfının tamamını ortadan kaldırır.
+- **Veri çoğu zaman dizidir.** Bir ses dosyası, bir fotoğraf, bir sensörün son bin ölçümü, bir oyunun puan tablosu: Hepsi numaralı kutulardır ve üstlerindeki işlemlerin çoğu, bugün yazdığınız dört kalıbın büyütülmüş halidir.
+- **Mülakatlar dizilerle başlar.** Teknik mülakatların ilk sorusu çok büyük olasılıkla bir dizi sorusudur, çünkü tek bir soruyla döngüyü, sınır durumlarını ve dikkatli düşünmeyi birlikte yoklar. Antrenman için sıralı bir yol: önce [CodingBat Array-1](https://codingbat.com/java/Array-1), sonra Array-2, ardından LeetCode'un kolay etiketli dizi soruları.
+
+## Portfolyo
+
+Önünüzdeki durak **KT3, 18 Aralık Cuma 23.59**. Şartlar geçen haftadan belli: Kodunuz metotlara bölünmüş, menü seçenekleriniz kendi metotlarına taşınmış olacak; girdi doğrulayan bir metodunuz ve bir dizi alıp tek değer döndüren bir metodunuz bulunacak. Son şartın nasıl karşılanacağını bugün yedinci destede gördünüz.
+
+Yolu yine artımlı yürüyün. Bu hafta yalnızca diziyi ve sayacı ekleyin ve işlemleri kaydedin; program çalışıyorsa push edin. Gelecek hafta `toplam` ve `enBuyuk` gibi iki metot yazıp bir rapor seçeneğine bağlayın. Ayırt edici kuralınız özet raporuysa bu iki adım kuralınızın ta kendisi; değilse bile işlem kaydı, kuralınızı uygularken elinizin altında duracak veridir.
+
+Yapay zeka portfolyoda yeşil bölgede. Asistandan dizi kullanan bir metot istediğinizde bugünün iki sorusunu sorun: Bu metot dizimi yalnızca okuyor mu, yoksa değiştiriyor mu? Ve döngüsü `length`'e kadar mı dönüyor, `adet`'e kadar mı?
+
+## Laboratuvara Hazırlık
+
+Lab 11, A şubesi **9 Aralık Çarşamba 13.15**, B şubesi **10 Aralık Perşembe 15.15**, yürütücüsü Arş. Gör. Ömer Miraç Kökçam. Düzen son iki labdaki gibi: Hiçbir yere dosya yüklemiyorsunuz; her şey lab seansında oluyor. Sayfadaki tek dosyalık iskeleti çalıştırıyorsunuz, program kendi kendini sınıyor ve lab sorumlu hocanız sonucu ekranınızda görüp bir bölümü size anlattırıyor.
+
+Lab yine kağıtla başlıyor: Dört küçük programı izleyecek ve tahmininizi programa sınatacaksınız; bu kez kağıdınızda kutuların yanında oklar da olacak. Sonraki görevlerde bugünün kalıplarını birer metot olarak yazacaksınız: toplam, ortalama, en büyük, ortalamanın üstündekiler, dizinin içini değiştiren iki metot ve bir sayaç dizisi.
+
+Lab'a gelirken yedi destenin kod kutularını birer kez çalıştırmış ve dördüncü destedeki resmi kendi elinizle bir kez çizmiş olmanız yeterli. Ayrıntı ve iskelet: [Lab 11](/laboratuvar/lab-11).
+
+## Tartışma Soruları
+
+1. Heartbleed iki yıl boyunca herkesin okuyabildiği açık kaynaklı bir kodun içinde durdu ve kimse fark etmedi. Sizce bu, "çok göz bakarsa hata kalmaz" düşüncesini çürütür mü? Bir kodun okunabilir olması ile gerçekten okunması arasındaki fark nedir?
+2. C dili dizinin sınırını denetlemez ve bu yüzden daha hızlıdır; Java denetler ve bu yüzden daha güvenlidir. Bir kalp pili yazılımı, bir oyun motoru ve bir banka uygulaması için bu takası siz nasıl yapardınız?
+3. Tony Hoare `null`'ı "uygulaması çok kolay olduğu için" eklediğini söylüyor. Kendi portfolyonuzda "şimdilik böyle olsun, kolay" deyip geçtiğiniz bir karar var mı? Altı ay sonra o karar size neye mal olabilir?
+4. Beşinci destede gördünüz: Dizinizi verdiğiniz bir metot onu haber vermeden değiştirebilir. Bir arkadaşınızın yazdığı metoda dizinizi verirken ona güvenmeniz mi gerekir, yoksa metodun adından ve imzasından ne yapacağını anlamanın bir yolu olmalı mı?
+5. Bu hafta sayfanın biçimi değişti: Her kapsül beş kareye bölündü ve sahadan olay en başa geçti. Bu düzen konuyu öğrenmenize yardım etti mi, yoksa bütünü görmenizi zorlaştırdı mı? "Düz oku" düğmesini ne zaman kullandınız?
+
+## Haftanın Özeti
+
+Dersi bir bulmacayla açtık: Beş not için yazılmış bir program, 140 kişi için üç yüz satıra çıkıyordu ve notları saklamadan "ortalamanın üstünde kaç kişi var?" sorusu cevaplanamıyordu. Cevap dizideydi: tek bir ad, numaralı kutular. Üç dakikalık bir şarkının yaklaşık sekiz milyon sayıdan oluştuğunu duydunuz ve ilk dizinizi oluşturdunuz. Saymaya neden sıfırdan başladığımızı, son kutunun numarasının neden `length - 1` olduğunu öğrendiniz; sınırı denetlemeyen tek bir satırın 2014'te yarım milyon siteyi nasıl açıkta bıraktığını ve Java'nın aynı hatada programı neden durdurduğunu gördünüz. Sonra bulmacayı çözdünüz: Tek bir döngü bütün kutuları gezdi ve 140 kişi için değişmesi gereken satır sayısı bire indi.
+
+Dersin ikinci yarısında dizilerin asıl sırrına geldik. Dizi değişkeninin diziyi değil adresini tuttuğunu, iki değişkenin tek bir diziyi paylaşabildiğini ve hiçbir şeyi göstermeyen bir adresin, mucidinin kendi deyişiyle milyar dolarlık bir hataya dönüştüğünü dinlediniz. Bu bilgiyle geçen haftanın yarım kalan hikayesini bitirdik: Kopya yine gidiyor, ama kopyalanan şey adres olduğu için metot dizinin içini değiştirebiliyor ve geçen hafta yazılamaz dediğimiz takas bu hafta çalışıyor. Son olarak bin yüz yıllık bir fikri tek satıra sığdırdınız: Saymak istediğiniz şeyi indeks yapın.
+
+Gelecek hafta dizilerle çalışmaya devam ediyoruz: Bir dizide belirli bir değeri aramak, bir diziyi gerçekten kopyalamak ve elemanlarını sıraya dizmek. Bugün bir metodun dizinizi sıralayabildiğini öğrendiniz; gelecek hafta o metodun içinde ne olduğuna bakacağız. Cuma günü görüşürüz.

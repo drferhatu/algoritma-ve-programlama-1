@@ -1,0 +1,121 @@
+---
+/**
+ * Deste: bir kapsülün kare kare (slayt gibi) gösterilen hali.
+ *
+ * Not: Şerit düğmelerinde role="tab" KULLANILMAZ; hafta sayfasının Ders notu / Laboratuvar sekme betiği
+ * sayfadaki bütün role="tab" düğmelerini kendi sekmesi sayar.
+ *
+ * İçine <Kare> bileşenleri konur; aynı anda tek kare görünür. Üstteki şeritten kareye atlanır,
+ * alttaki düğmelerle ya da ok tuşlarıyla (telefonda parmakla kaydırarak) ilerlenir.
+ * "Düz oku" düğmesi sayfadaki bütün desteleri alt alta açar; seçim tarayıcıda hatırlanır.
+ * JavaScript kapalıysa ve yazdırırken kareler kendiliğinden alt alta görünür.
+ *
+ * MDX'te kullanım (import gerekmez):
+ *   <Deste n={1} title="Yüz kutu, tek ad" renk="teal">
+ *     <Kare tur="kanca" rakam="7.938.000" kaynak="Üç dakikalık bir şarkı">...</Kare>
+ *     <Kare tur="fikir" fikir="Dizi, aynı tipte numaralı kutulardır.">...</Kare>
+ *     <Kare tur="kod">...</Kare>
+ *     <Kare tur="mulakat">...</Kare>
+ *     <Kare tur="sira" sinifta="..." dene="..." istem="..." dogrula="..." />
+ *   </Deste>
+ */
+interface Props { n?: number | string; title: string; renk?: 'brand' | 'accent' | 'violet' | 'emerald' | 'rose' | 'amber' | 'teal'; }
+const { n, title, renk = 'brand' } = Astro.props;
+const COLOR = {
+  brand: 'var(--color-brand-2)', accent: 'var(--color-accent)', violet: 'var(--mod-violet)', emerald: 'var(--mod-emerald)',
+  rose: 'var(--mod-rose)', amber: 'var(--mod-amber)', teal: 'var(--mod-teal)',
+}[renk];
+const html = await Astro.slots.render('default');
+const etiketler = [...html.matchAll(/data-kare-etiket="([^"]*)"/g)].map((m) => m[1]);
+---
+<section class="deste" data-deste style={`--kapsul:${COLOR}`} aria-label={`Kapsül${n ? ` ${n}` : ''}: ${title}`}>
+  <header class="deste-head">
+    {n !== undefined && <span class="kapsul-n" aria-hidden="true">{n}</span>}
+    <div class="min-w-0 flex-1">
+      <p class="kapsul-label">Kapsül · {etiketler.length} kare</p>
+      <h4 class="kapsul-title">{title}</h4>
+    </div>
+    <button type="button" class="deste-duz" data-deste-duz aria-pressed="false">Düz oku</button>
+  </header>
+  <div class="deste-serit" role="group" aria-label={`${title}: kareler`}>
+    {etiketler.map((e, i) => (
+      <button type="button" class="deste-sekme" data-deste-git={i} data-ad={e} aria-current={i === 0 ? 'true' : 'false'}>
+        <span class="deste-sekme-n" aria-hidden="true">{i + 1}</span>{e}
+      </button>
+    ))}
+  </div>
+  <div class="deste-kareler" set:html={html} />
+  <footer class="deste-foot">
+    <button type="button" class="deste-btn" data-deste-geri disabled>← Önceki</button>
+    <span class="deste-sayac" data-deste-sayac aria-live="polite">1 / {etiketler.length}</span>
+    <button type="button" class="deste-btn deste-btn-ileri" data-deste-ileri>Sonraki →</button>
+  </footer>
+</section>
+<noscript><style>{'.kare{display:block!important}.kare+.kare{margin-top:1.5rem}.kare-etiket{display:block!important}.deste-serit,.deste-foot,.deste-duz{display:none!important}'}</style></noscript>
+
+<script>
+  const ANAHTAR = 'deste-duz';
+  const desteler = [...document.querySelectorAll<HTMLElement>('[data-deste]')];
+  const duzMu = () => { try { return localStorage.getItem(ANAHTAR) === '1'; } catch { return false; } };
+
+  function duzAyarla(acik: boolean) {
+    document.documentElement.toggleAttribute('data-deste-duz', acik);
+    desteler.forEach((d) => {
+      const b = d.querySelector<HTMLButtonElement>('[data-deste-duz]');
+      if (b) { b.setAttribute('aria-pressed', String(acik)); b.textContent = acik ? 'Kare kare göster' : 'Düz oku'; }
+    });
+    try { localStorage.setItem(ANAHTAR, acik ? '1' : '0'); } catch { /* özel pencere */ }
+  }
+
+  desteler.forEach((deste) => {
+    const kareler = [...deste.querySelectorAll<HTMLElement>(':scope > .deste-kareler > [data-kare]')];
+    const sekmeler = [...deste.querySelectorAll<HTMLButtonElement>('[data-deste-git]')];
+    const geri = deste.querySelector<HTMLButtonElement>('[data-deste-geri]')!;
+    const ileri = deste.querySelector<HTMLButtonElement>('[data-deste-ileri]')!;
+    const sayac = deste.querySelector<HTMLElement>('[data-deste-sayac]')!;
+    let aktif = 0;
+
+    function goster(i: number, kaydir = true) {
+      aktif = Math.max(0, Math.min(kareler.length - 1, i));
+      kareler.forEach((k, j) => k.toggleAttribute('data-aktif', j === aktif));
+      sekmeler.forEach((s, j) => s.setAttribute('aria-current', String(j === aktif)));
+      geri.disabled = aktif === 0;
+      ileri.disabled = aktif === kareler.length - 1;
+      ileri.textContent = aktif < kareler.length - 1 ? `Sonraki: ${sekmeler[aktif + 1]?.dataset.ad ?? ''} →` : 'Deste bitti ✓';
+      sayac.textContent = `${aktif + 1} / ${kareler.length}`;
+      sekmeler[aktif]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (kaydir && deste.getBoundingClientRect().top < 0) deste.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+
+    sekmeler.forEach((s, j) => s.addEventListener('click', () => goster(j)));
+    geri.addEventListener('click', () => goster(aktif - 1));
+    ileri.addEventListener('click', () => goster(aktif + 1));
+    deste.querySelector('[data-deste-duz]')?.addEventListener('click', () => duzAyarla(!document.documentElement.hasAttribute('data-deste-duz')));
+
+    // Ok tuşları: odak şeritteyken ya da alttaki düğmelerdeyken kare değiştirir; kod kutularına ve metin seçimine karışmaz.
+    deste.addEventListener('keydown', (e) => {
+      const hedef = e.target as HTMLElement;
+      if (!hedef.closest('.deste-serit, .deste-foot')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); goster(aktif + 1); sekmeler[aktif]?.focus({ preventScroll: true }); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goster(aktif - 1); sekmeler[aktif]?.focus({ preventScroll: true }); }
+    });
+
+    // Telefonda yana kaydırma. Kod kutusunun kendi yatay kaydırmasına dokunmaz.
+    let x0 = 0, y0 = 0, izle = false;
+    const alan = deste.querySelector<HTMLElement>('.deste-kareler')!;
+    alan.addEventListener('touchstart', (e) => {
+      const hedef = e.target as HTMLElement;
+      izle = !hedef.closest('pre, table, .diagram-svg');
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    alan.addEventListener('touchend', (e) => {
+      if (!izle || document.documentElement.hasAttribute('data-deste-duz')) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8) goster(aktif + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    goster(0, false);
+  });
+
+  if (desteler.length) duzAyarla(duzMu());
+</script>

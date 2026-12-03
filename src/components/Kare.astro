@@ -1,0 +1,47 @@
+---
+/**
+ * Kare: bir Deste'nin tek karesi (slaytı). Yalnızca <Deste> içinde kullanılır.
+ *
+ * tur:
+ *   kanca    sahadan olay. rakam (büyük puntolu sayı ya da kısa söz) ve kaynak (olayın yeri, tarihi) alır.
+ *   fikir    tek cümlelik net bilgi. fikir özelliği büyük puntoyla yazılır, gövde onu açar.
+ *   kod      tek örnek; gövdeye <CodeTry> konur.
+ *   mulakat  gövdeye <Mulakat> konur.
+ *   sira     "Sıra sizde": sinifta, dene, sor/istem, dogrula şeritleri (Kapsül'ün alt şeritleriyle aynı).
+ * etiket: üst şeritte görünen ad; verilmezse türün adı kullanılır.
+ * Özellik değerlerinde çift tırnak kullanılmaz.
+ */
+interface Props {
+  tur: 'kanca' | 'fikir' | 'kod' | 'mulakat' | 'sira'; etiket?: string;
+  rakam?: string; kaynak?: string; fikir?: string;
+  sinifta?: string; dene?: string; sor?: string; istem?: string; dogrula?: string;
+}
+const { tur, etiket, rakam, kaynak, fikir, sinifta, dene, sor, istem, dogrula } = Astro.props;
+const AD = { kanca: 'Sahadan', fikir: 'Fikir', kod: 'Kod', mulakat: 'Mülakat', sira: 'Sıra sizde' }[tur];
+const ad = etiket ?? AD;
+const govde = Astro.slots.has('default');
+---
+<div class={`kare kare-${tur}`} data-kare data-kare-etiket={ad}>
+  <p class="kare-etiket">{ad}</p>
+  {tur === 'kanca' && (rakam || kaynak) && (
+    <div class="kare-kanca-ust">
+      {rakam && <p class="kare-rakam">{rakam}</p>}
+      {kaynak && <p class="kare-kaynak">{kaynak}</p>}
+    </div>
+  )}
+  {tur === 'fikir' && fikir && <p class="kare-fikir">{fikir}</p>}
+  {govde && <div class="kare-govde"><slot /></div>}
+  {tur === 'sira' && (
+    <div class="kare-sira">
+      {sinifta && <p><span class="kapsul-tag kapsul-tag-sinifta">Sınıfta</span><span>{sinifta}</span></p>}
+      {dene && <p><span class="kapsul-tag kapsul-tag-dene">Dene</span><span>{dene}</span></p>}
+      {(sor || istem) && (
+        <div class="kapsul-sor">
+          <p><span class="kapsul-tag kapsul-tag-sor">Sor</span><span>{sor ?? 'Asistana (Java Hocam becerisi) şu istemi verin:'}</span></p>
+          {istem && <pre class="kapsul-istem"><code>{istem}</code></pre>}
+        </div>
+      )}
+      {dogrula && <p><span class="kapsul-tag kapsul-tag-dogrula">Doğrula</span><span>{dogrula}</span></p>}
+    </div>
+  )}
+</div>

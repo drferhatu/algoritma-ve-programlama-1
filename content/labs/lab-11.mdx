@@ -1,0 +1,347 @@
+---
+week: 11
+title: "Lab 11 · Dizilerle İlk Adımlar: İzle, Gez, Değiştir, Say"
+description: "Dört küçük dizi programını kağıtta izleyip tahmininizi programa sınatıyor, sonra dersin kalıplarını birer metot olarak yazıyorsunuz: toplam, ortalama, en büyük, eşiğin üstündekiler, dizinin içini değiştiren iki metot ve bir sayaç dizisi. Tek dosyalık iskelet kendi kendini sınıyor; hiçbir yere dosya yüklenmiyor, her şey lab seansında ekranınızda kontrol ediliyor."
+status: hazir
+objectives:
+  - "Takma ad, metoda verilen dizi ve sayaç dizisi içeren kısa programları bellek resmi çizerek kağıtta izler."
+  - "Bir diziyi for ve for-each ile gezen; toplam, ortalama, en büyük ve bir koşulu sağlayanların sayısını döndüren metotlar yazar."
+  - "Dizinin içini değiştiren void metotlar yazar ve bunun neden mümkün olduğunu açıklar."
+  - "Sayaç dizisi kalıbını uygular ve bir metottan dizi döndürür."
+tools:
+  - "Java Playground ya da JDK 21"
+  - "Kağıt ve kalem"
+  - "Python Tutor (Java görselleştirici)"
+deliverable: "Dosya teslimi yok. Lab seansında ekranınızdaki sonuç satırı, kağıdınızdaki bellek resmi ve bir bölümü 30 saniyede anlatmanız yeterli; lab sorumlu hocanız yoklama listesine işler."
+---
+
+## Ne zaman, nerede, kiminle
+
+| Şube | Tarih | Saat | Yürütücü |
+|---|---|---|---|
+| A | 9 Aralık 2026 Çarşamba | 13.15 | Arş. Gör. Ömer Miraç Kökçam |
+| B | 10 Aralık 2026 Perşembe | 15.15 | Arş. Gör. Ömer Miraç Kökçam |
+
+Bu lab [11. haftanın](/haftalar/hafta-11) yedi destesini uyguluyor. Derste dizileri oluşturdunuz, gezdiniz ve bir metodun dizinizi nasıl değiştirebildiğini gördünüz; bugün aynı işleri kendi elinizle, birer metot olarak yazacaksınız. Lab yine kağıtla başlıyor: Dört küçük programı izleyecek ve tahmininizin doğru olup olmadığını programa soracaksınız. Geçen haftadan farkı şu: Kağıdınızda bu kez kutuların yanında **oklar** da olacak.
+
+> [!not] Her şey lab seansında: hiçbir yere dosya yüklemiyorsunuz
+> Aşağıdaki iskeleti kopyalayıp çalıştıracaksınız; program kendi kendini sınayacak ve en alt satırda kaç testin geçtiğini yazacak. İşiniz bittiğinde lab sorumlu hocanız sonucu **ekranınızda** ve bellek resminizi **kağıdınızda** görecek, bir bölümü size anlattıracak ve yoklama listesine işleyecek. Lab'dan sonra gönderilecek, yüklenecek ya da push edilecek bir şey yok. **Yanınızda kağıt ve kalem olsun.**
+
+> [!uyari] Yapay zeka: sarı bölge
+> Asistana kavram ve sözdizimi sorabilirsiniz: "for-each ile for arasındaki fark ne?", "bir metot dizi döndürebilir mi?", "ArrayIndexOutOfBoundsException ne demek?" serbest; ders sayfasındaki **Sor** şeritlerinin hepsi serbest. Ama izleme programlarını asistana izletmek ya da "enBuyukIndeks metodunu yaz" demek görevi yaptırmaktır ve yasaktır. Bunun pratik bir karşılığı da var: Lab sorumlu hocanız kağıdınızdaki resme bakıp "bu ok hangi diziyi gösteriyor?" diye soracak ve cevabı yalnızca resmi kendi çizen kişi verebilir.
+
+## Nasıl çalışacaksınız
+
+Üç ortamdan hangisi elinizin altındaysa onu kullanın; üçünde de aynı dosya çalışır.
+
+**Java Playground.** Aşağıdaki iskelet kutusunun sağ üstündeki **Playground için kopyala ve aç** düğmesine basın; açılan sayfada editördeki örnek kodu silip yapıştırın ve Run'a basın. Düğme, kodun sonuna Playground'un programı başlatması için gereken `Main.main(null);` satırını kendiliğinden ekler. Çalışırken kodunuzu ara sıra bir not dosyasına kopyalayın, çünkü sekme kapanırsa Playground yazdıklarınızı saklamaz.
+
+**Kendi bilgisayarınız ya da laboratuvar bilgisayarı.** İskeleti `Main.java` adıyla kaydedin, sonra terminalde `javac Main.java` ve ardından `java Main` yazın.
+
+**Codespaces.** Portfolyo deponuzun Codespace'ini kullanıyorsanız iskeleti orada, portfolyo dosyalarınıza karışmaması için `lab11` adında ayrı bir klasöre koyun.
+
+Çalışmanız bitince dosyayı kendiniz için saklayın. Görev 2 ve Görev 3'te yazacağınız metotlar, KT3'te portfolyonuza ekleyeceğiniz "bir dizi alıp tek değer döndüren metot" şartının doğrudan karşılığı.
+
+> [!not] Program ortasında çökerse
+> Bu labda yeni bir durumla karşılaşabilirsiniz: Yazdığınız bir metot dizinin sınırı dışına çıkarsa program o satırda durur, kalan testler hiç çalışmaz ve en alttaki sonuç satırı görünmez. Paniğe gerek yok; ekrandaki kırmızı yazı geçen hafta okumayı öğrendiğiniz yığın izidir. En üstteki `at` satırı hangi metodunuzun hangi satırında çöktüğünü, `Index ... out of bounds for length ...` kısmı da hangi kutuya uzanmaya çalıştığınızı söyler.
+
+## İskelet
+
+Dosyanın üst kısmında beş görevin metotları, alt kısmında, çizginin altında, hazır kontrol bölümü duruyor. Kontrol bölümüne dokunmayacaksınız; tek istisna, bonusu yaparsanız en sondaki yorum satırlarını açmanız.
+
+<CodeTry title="Lab 11 iskeleti: Main.java" hint="İskeleti hiç değiştirmeden çalıştırırsanız en altta 'Sonuc: 5/24 test gecti' görürsünüz. Tek satır yazmadan beş test geçti; her zamanki uyarı: Bir testin geçmesi, metodun doğru olduğunu kanıtlamaz." sinif>
+
+```java
+public class Main {
+
+    // ==================================================================
+    // GOREV 1: Kagitta izleyin. Asagidaki dort izleme metodunu CALISTIRMADAN
+    // kagit kalemle izleyin ve her tahmin metodunda -1 yerine cevabinizi yazin.
+    // ==================================================================
+
+    static int izlemeA() {
+        int[] a = {4, 8, 15};
+        int[] b = a;
+        b[1] = 0;
+        return a[0] + a[1] + a[2];
+    }
+
+    static int tahminA() {
+        return -1;
+    }
+
+    static void ikiKat(int[] d) {
+        for (int i = 0; i < d.length; i++) {
+            d[i] = d[i] * 2;
+        }
+    }
+
+    static void yenile(int[] d) {
+        d = new int[3];
+        d[0] = 100;
+    }
+
+    static int izlemeB() {
+        int[] s = {1, 2, 3};
+        ikiKat(s);
+        yenile(s);
+        return s[0] + s[2];
+    }
+
+    static int tahminB() {
+        return -1;
+    }
+
+    static int izlemeC() {
+        int[] d = {5, 1, 4, 2};
+        int t = 0;
+        for (int i = 1; i < d.length; i = i + 2) {
+            t = t + d[i] * i;
+        }
+        return t;
+    }
+
+    static int tahminC() {
+        return -1;
+    }
+
+    static int izlemeD() {
+        int[] zar = {2, 5, 2, 6, 2, 5};
+        int[] sayac = new int[7];
+        for (int z : zar) {
+            sayac[z]++;
+        }
+        return sayac[2] * 100 + sayac[5] * 10 + sayac[1];
+    }
+
+    static int tahminD() {
+        return -1;
+    }
+
+    // ==================================================================
+    // GOREV 2: Toplam ve ortalama. Bos dizinin toplami 0, ortalamasi 0.0 olsun.
+    // ortalama metodu toplam metodunu CAGIRSIN; toplama dongusunu iki kez yazmayin.
+    // ==================================================================
+
+    static int toplam(int[] d) {
+        return 0;
+    }
+
+    static double ortalama(int[] d) {
+        return 0.0;
+    }
+
+    // ==================================================================
+    // GOREV 3: En buyuk, yeri ve esigin ustundekiler.
+    // enBuyukIndeks: en buyuk degerin INDEKSI; birden fazla varsa ILK gectigi yer.
+    // ustundeSay: esikten BUYUK olan elemanlarin sayisi.
+    // ==================================================================
+
+    static int enBuyuk(int[] d) {
+        return 0;
+    }
+
+    static int enBuyukIndeks(int[] d) {
+        return -1;
+    }
+
+    static int ustundeSay(int[] d, double esik) {
+        return 0;
+    }
+
+    // ==================================================================
+    // GOREV 4: Dizinin icini degistiren metotlar. Ikisi de void; return yok.
+    // zamYap: her fiyata miktar kadar ekler.
+    // takas: i ve j numarali kutularin icerigini yer degistirir.
+    // ==================================================================
+
+    static void zamYap(int[] fiyatlar, int miktar) {
+    }
+
+    static void takas(int[] d, int i, int j) {
+    }
+
+    // ==================================================================
+    // GOREV 5: Sayac dizisi. zarlar dizisindeki her deger 1 ile 6 arasindadir.
+    // Yedi kutuluk bir sayac dizisi dondurun: sayac[k], k'nin kac kez geldigidir.
+    // ==================================================================
+
+    static int[] zarSay(int[] zarlar) {
+        return new int[7];
+    }
+
+    // BONUS: Diziyi YERINDE ters ceviren tersCevir metodunu buraya KENDINIZ yazin.
+    // Imza: static void tersCevir(int[] d)   Yeni dizi olusturmayin; takas metodunu cagirin.
+    // Sonra main'in sonundaki BONUS satirlarinin basindaki // isaretlerini silin.
+
+    // ------------------------------------------------------------------
+    // Buradan asagisi kontrol bolumu. Okuyun ama degistirmeyin.
+    // ------------------------------------------------------------------
+
+    static int gecen = 0;
+    static int testSayisi = 0;
+
+    static void kontrol(String ad, boolean dogru) {
+        testSayisi++;
+        if (dogru) {
+            gecen++;
+            System.out.println("  GECTI  " + ad);
+        } else {
+            System.out.println("  KALDI  " + ad);
+        }
+    }
+
+    static boolean yakin(double a, double b) {
+        return Math.abs(a - b) < 0.0001;
+    }
+
+    static boolean ayni(int[] a, int[] b) {
+        if (a.length != b.length) {
+            return false;
+        }
+        for (int i = 0; i < a.length; i++) {
+            if (a[i] != b[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        int[] notlar = {72, 45, 88, 60, 95};
+        int[] bos = {};
+
+        System.out.println("Gorev 1: kagitta izleme");
+        kontrol("tahminA, izlemeA'nin dondurdugu degerle ayni olmali", tahminA() == izlemeA());
+        kontrol("tahminB, izlemeB'nin dondurdugu degerle ayni olmali", tahminB() == izlemeB());
+        kontrol("tahminC, izlemeC'nin dondurdugu degerle ayni olmali", tahminC() == izlemeC());
+        kontrol("tahminD, izlemeD'nin dondurdugu degerle ayni olmali", tahminD() == izlemeD());
+
+        System.out.println("Gorev 2: toplam ve ortalama");
+        kontrol("toplam(notlar) 360 olmali", toplam(notlar) == 360);
+        kontrol("tek elemanli {7} dizisinin toplami 7 olmali", toplam(new int[] {7}) == 7);
+        kontrol("bos dizinin toplami 0 olmali", toplam(bos) == 0);
+        kontrol("ortalama(notlar) 72.0 olmali", yakin(ortalama(notlar), 72.0));
+        kontrol("{1, 2} dizisinin ortalamasi 1.5 olmali", yakin(ortalama(new int[] {1, 2}), 1.5));
+        kontrol("bos dizinin ortalamasi 0.0 olmali", yakin(ortalama(bos), 0.0));
+
+        System.out.println("Gorev 3: en buyuk, yeri ve esigin ustundekiler");
+        kontrol("enBuyuk(notlar) 95 olmali", enBuyuk(notlar) == 95);
+        kontrol("{-5, -2, -9} dizisinin en buyugu -2 olmali", enBuyuk(new int[] {-5, -2, -9}) == -2);
+        kontrol("enBuyukIndeks(notlar) 4 olmali", enBuyukIndeks(notlar) == 4);
+        kontrol("{9, 3, 9} dizisinde en buyugun ilk yeri 0 olmali", enBuyukIndeks(new int[] {9, 3, 9}) == 0);
+        kontrol("ustundeSay(notlar, 72.0) 2 olmali", ustundeSay(notlar, 72.0) == 2);
+        kontrol("ustundeSay(notlar, 100) 0 olmali", ustundeSay(notlar, 100) == 0);
+
+        System.out.println("Gorev 4: dizinin icini degistiren metotlar");
+        int[] fiyatlar = {10, 20, 30};
+        zamYap(fiyatlar, 5);
+        kontrol("zamYap(fiyatlar, 5) sonrasi dizi {15, 25, 35} olmali", ayni(fiyatlar, new int[] {15, 25, 35}));
+        zamYap(fiyatlar, 5);
+        kontrol("ikinci zamdan sonra dizi {20, 30, 40} olmali", ayni(fiyatlar, new int[] {20, 30, 40}));
+        int[] sira = {1, 2, 3};
+        takas(sira, 0, 2);
+        kontrol("takas(sira, 0, 2) sonrasi dizi {3, 2, 1} olmali", ayni(sira, new int[] {3, 2, 1}));
+        takas(sira, 1, 1);
+        kontrol("takas(sira, 1, 1) diziyi {3, 2, 1} olarak birakmali", ayni(sira, new int[] {3, 2, 1}));
+
+        System.out.println("Gorev 5: sayac dizisi");
+        int[] zarlar = {2, 5, 2, 6, 2, 5};
+        int[] sayac = zarSay(zarlar);
+        kontrol("donen dizinin boyu 7 olmali", sayac.length == 7);
+        kontrol("2 uc kez gelmis olmali", sayac[2] == 3);
+        kontrol("5 iki kez, 6 bir kez gelmis olmali", sayac[5] == 2 && sayac[6] == 1);
+        kontrol("1, 3 ve 4 hic gelmemis olmali", sayac[1] == 0 && sayac[3] == 0 && sayac[4] == 0);
+
+        // BONUS testleri: tersCevir metodunu yazdiktan sonra acin.
+        // System.out.println("Bonus: tersCevir");
+        // int[] t = {1, 2, 3, 4, 5};
+        // tersCevir(t);
+        // kontrol("{1, 2, 3, 4, 5} ters cevrilince {5, 4, 3, 2, 1} olmali", ayni(t, new int[] {5, 4, 3, 2, 1}));
+        // int[] cift = {1, 2, 3, 4};
+        // tersCevir(cift);
+        // kontrol("{1, 2, 3, 4} ters cevrilince {4, 3, 2, 1} olmali", ayni(cift, new int[] {4, 3, 2, 1}));
+
+        System.out.println();
+        System.out.println("Sonuc: " + gecen + "/" + testSayisi + " test gecti");
+    }
+}
+```
+
+</CodeTry>
+
+Kontrol bölümünde iki şey gözünüze çarpacak. Birincisi `new int[] {7}` yazımı: Bir diziyi bir değişkene atamadan, doğrudan bir metoda argüman olarak verirken başlangıç listesinin önüne `new int[]` yazılır. Siz bu yazımı kullanmak zorunda değilsiniz, yalnızca tanıyın. İkincisi `ayni` adlı yardımcı metot: Dersin dördüncü destesindeki mülakat sorusunun cevabının ta kendisi. Testler iki diziyi `==` ile karşılaştıramaz, çünkü `==` adreslere bakar; bu yüzden içerikleri kutu kutu karşılaştıran bir metot yazdık.
+
+## Görev 1 · Kağıtta izle, programa sor (4 test, 12 dk)
+
+Dersin üçüncü, dördüncü, beşinci ve altıncı destelerinin uygulaması. İskeletin en üstünde `izlemeA`, `izlemeB`, `izlemeC` ve `izlemeD` adında dört küçük metot var; her biri bir tam sayı döndürüyor. Sizden istenen, bu dört metodun döndüreceği değeri **çalıştırmadan, kağıtta** bulmanız ve bulduğunuz sayıyı hemen altındaki `tahmin` metoduna, `-1`'in yerine yazmanız. Program size cevabı söylemez; yalnızca tahmininizin tutup tutmadığını söyler.
+
+Bu görevde kağıdınıza çizeceğiniz resim geçen haftakinden bir parça farklı. Dizi değişkenleri için kutu çizin ama içine sayı yazmayın; kutudan, kağıdın boş bir yerine çizdiğiniz diziye bir **ok** çıkarın. Sonra her satırda kendinize sorun: Bu satır bir oku mu değiştiriyor, yoksa okun gösterdiği dizinin içini mi?
+
+- **A** için tek soru yeter: `b = a` satırından sonra kağıdınızda kaç dizi var?
+- **B** bu görevin asıl işi. İki metot çağrılıyor: Biri kendisine verilen adresteki diziyi değiştiriyor, diğeri kendi okunu başka bir diziye çeviriyor. Hangisinin etkisi `izlemeB`'ye geri döner? Dersin beşinci destesindeki mülakat kartı bu sorunun kardeşi.
+- **C**'de döngünün başlangıcına ve adımına dikkat edin: `i` birden başlıyor ve ikişer artıyor. Döngü hangi kutulara uğruyor, hangilerini atlıyor?
+- **D** bir sayaç dizisi. Yedi kutu çizin, zarları sırayla okuyun ve her zar için ilgili kutuya bir çentik atın.
+
+Çizdiğiniz resmi masanızda tutun; lab sorumlu hocanız onu görmek isteyecek. Tahmininiz tutmadıysa cevabı deneyerek aramayın; kağıda dönün. Takıldığınız izlemeyi [Python Tutor'un Java sayfasında](https://pythontutor.com/java.html) adım adım çalıştırıp okları kendi resminizle karşılaştırabilirsiniz; ama önce kağıt, sonra araç.
+
+## Görev 2 · `toplam` ve `ortalama` (6 test, 8 dk)
+
+Dersin üçüncü destesinin uygulaması. `toplam` bir diziyi gezip elemanlarının toplamını döndürüyor. Yalnızca okuyacağınız için for-each burada en temiz seçim.
+
+`ortalama` metodunda iki şeye dikkat edin. Birincisi, toplama döngüsünü ikinci kez yazmayın; az önce yazdığınız `toplam` metodunu çağırın. İkincisi, üçüncü haftadan beri peşinizi bırakmayan tuzak burada da var: İki tam sayının bölümü tam sayıdır. `{1, 2}` dizisinin ortalaması 1.5 çıkmalı, 1 değil.
+
+Bir de sınır durumu var: boş dizi. Kontrol bölümündeki `int[] bos = {};` satırı sıfır elemanlı bir dizi oluşturuyor; evet, böyle bir dizi olabilir ve `length`'i sıfırdır. Boş dizinin toplamı kendiliğinden 0 çıkar, çünkü döngü hiç dönmez. Ortalaması için ise siz karar vermelisiniz: Metodun başında `length`'in sıfır olup olmadığına bakın ve sıfırsa 0.0 döndürün.
+
+## Görev 3 · En büyük, yeri ve eşiğin üstündekiler (6 test, 12 dk)
+
+Dersin üçüncü destesinin ikinci yarısı ve bulmacanın metot hali. Üç metot var.
+
+**`enBuyuk`** dizinin en büyük değerini döndürüyor. Kontrol bölümündeki ikinci teste bakın: Dizi `{-5, -2, -9}` ve beklenen cevap -2. Adayınızı 0 ile başlatırsanız bu test kalır, çünkü metodunuz dizide hiç bulunmayan sıfırı döndürür. Adayı dizinin kendi içinden seçin.
+
+**`enBuyukIndeks`** en büyük değerin kendisini değil, **bulunduğu kutunun numarasını** döndürüyor. Bu kez indeks gerektiği için for-each işinizi görmez. En büyük değer birden fazla kutuda varsa ilk geçtiği yeri istiyoruz; karşılaştırmanızda `>` mi `>=` mi yazdığınız tam bu testi belirler.
+
+**`ustundeSay`** eşikten büyük kaç eleman olduğunu sayıyor. Bulmacadaki "ortalamanın üstünde kaç kişi var?" sorusunun genel hali: Eşiğe ortalamayı verirseniz bulmacanın cevabını alırsınız. Üç metodu bitirince bunu kendiniz deneyin: `ustundeSay(notlar, ortalama(notlar))` çağrısını `main`'in sonuna bir `println` içinde ekleyin; 2 görmelisiniz.
+
+## Görev 4 · `zamYap` ve `takas`: dizinin içini değiştirmek (4 test, 8 dk)
+
+Dersin beşinci destesinin uygulaması. İki metot da `void`: Hiçbir şey döndürmüyorlar ve gövdelerinde `return` yok. Yine de testler geçecek, çünkü metotlarınız kendilerine verilen adresteki diziyi değiştirecek.
+
+`zamYap` her fiyata `miktar` kadar ekliyor. Burada for-each kullanırsanız testler kalır; nedenini dersin üçüncü destesindeki mülakat kartından biliyorsunuz. `takas` ise üçüncü haftanın üç bardağı: `i` ve `j` numaralı kutuların içeriğini yer değiştiriyor.
+
+Geçen haftaki Lab 10'da `stokDus` metodunu yazarken çağıran tarafta `stok = stokDus(stok, 4);` yazmak zorundaydınız; atamayı unutursanız hiçbir şey değişmiyordu. Bugünkü testlere bakın: `zamYap(fiyatlar, 5);` satırında atama yok. Lab sorumlu hocanız bu farkın nedenini sorabilir.
+
+## Görev 5 · `zarSay`: sayaç dizisi (4 test, 8 dk)
+
+Dersin altıncı destesinin uygulaması ve bir metottan dizi döndürdüğünüz ilk yer. Metot bir zar atışları dizisi alıyor ve yedi kutuluk bir sayaç dizisi döndürüyor: `sayac[2]`, 2'nin kaç kez geldiğini söylüyor. 0 numaralı kutu kullanılmıyor.
+
+İskeletteki gövde zaten yedi kutuluk boş bir dizi oluşturup döndürüyor. Sizin işiniz onu bir değişkene almak, zarları gezip sayaçları doldurmak ve sonunda o değişkeni döndürmek. Dönüş tipinin `int[]` olduğuna dikkat edin: Metot bir dizi oluşturuyor ve çağırana onun adresini veriyor. Metodun kağıdı atıldıktan sonra da dizi yerinde durur, çünkü `main`'deki `sayac` değişkeni artık onu gösteriyordur.
+
+Gövdeniz üç ya da dört satırı geçiyorsa ya da içinde `if` varsa durun ve dersteki `sayac[zar]++` satırına bir daha bakın.
+
+## Bonus · `tersCevir`: yerinde ters çevirme (2 test, 8 dk)
+
+Bu labda bir metodu baştan sona, imzasıyla birlikte, kendiniz yazacağınız yer burası. `tersCevir` bir diziyi **yerinde** ters çeviriyor: Yeni bir dizi oluşturmuyor, var olan dizinin kutularını yer değiştiriyor. `{1, 2, 3, 4, 5}` dizisi `{5, 4, 3, 2, 1}` oluyor.
+
+Fikir şu: İlk kutu ile son kutuyu takas edin, sonra ikinci ile sondan ikinciyi, sonra üçüncü ile sondan üçüncüyü. Takas için Görev 4'te yazdığınız metodu çağırın. Asıl soru döngünün nerede duracağı. Dizinin sonuna kadar giderseniz her çifti iki kez takas eder ve diziyi başladığı hale geri getirirsiniz; kağıtta beş elemanlı bir diziyle deneyin ve döngünün kaç tur dönmesi gerektiğini bulun. Metodu yazdıktan sonra `main`'in sonundaki yorum satırlarının başındaki `//` işaretlerini silin; toplam test sayınız 26'ya çıkacak.
+
+Bu soru, teknik mülakatların en bilinen ısınma sorularından biridir; LeetCode'da 344 numarayla, "Reverse String" adıyla durur.
+
+## Ekranda kontrol: 30 saniye
+
+En alttaki satır `Sonuc: 18/24` ya da daha fazlasını gösterdiğinde lab sorumlu hocanızı çağırın. Hocanız önce sonuç satırına ve kağıdınızdaki resme bakacak, sonra şu sorulardan birini soracak:
+
+- `izlemeB`'de `yenile` metodu çağrıldıktan sonra `s` hangi diziyi gösteriyor? Kağıdında göster.
+- `enBuyuk`'ta adayı neden 0 ile başlatmadın?
+- `zamYap` hiçbir şey döndürmüyor; `main`'deki dizi nasıl değişti?
+- `zarSay`'da hangi sayacı artıracağına nerede karar veriyorsun?
+
+Cevabınız otuz saniyeyi geçmesin. Hocanız adınızın karşısına sonucu ve anlatımınızı işleyecek; labın kaydı budur.
+
+## Bitiremediyseniz
+
+Görev 1, Görev 2 ve Görev 3'ün testlerinin geçmesi ve bir bölümü anlatmış olmanız bu lab için yeterli. Kalan görevleri evde, kendiniz için tamamlayın; gönderilecek bir şey yok, ama Görev 4 ve Görev 5 gelecek haftanın arama ve sıralama konularının ön hazırlığı.
+
+## Bitirdiyseniz
+
+Yirmi dört testin hepsi geçtiyse portfolyonuza dönün. **KT3, 18 Aralık Cuma 23.59**; şartlarından biri, bir dizi alıp tek değer döndüren bir metodunuzun olması. Bugün yazdığınız `toplam` ya da `enBuyuk` metodunu kendi uygulamanıza taşıyın: Dersin yedinci destesindeki gibi bir işlemler dizisi ve bir `adet` sayacı tanımlayın, işlem yapan seçeneğinizde tutarı diziye kaydedin ve metodunuzu `adet`'e kadar dönecek biçimde uyarlayın. Derleyin, çalıştırın, iki işlem yapıp raporu deneyin ve çalışıyorsa push edin.

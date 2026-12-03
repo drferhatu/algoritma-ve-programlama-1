@@ -10,6 +10,8 @@ import Diagram from '@/components/Diagram.astro';
 import Kapsul from '@/components/Kapsul.astro';
 import Mulakat from '@/components/Mulakat.astro';
 import Video from '@/components/Video.astro';
+import Deste from '@/components/Deste.astro';
+import Kare from '@/components/Kare.astro';
 import { render } from 'astro:content';
 import {
   getWeeksSorted, getLabsSorted, moduleOf, moduleColorVar, scheduleOf, theoryLine, labLine, getLabDates,
@@ -41,7 +43,7 @@ const tocExtra = [
 ];
 const tocLab = [{ slug: 'lab', text: 'Laboratuvar' }, ...(labRender?.headings ?? []).filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }))];
 const pageTitle = `Hafta ${week.data.week} — ${week.data.title}`;
-const components = { NotebookEmbed, CodeTry, Puzzle, Diagram, Kapsul, Mulakat, Video };
+const components = { NotebookEmbed, CodeTry, Puzzle, Diagram, Kapsul, Mulakat, Video, Deste, Kare };
 ---
 <BaseLayout title={pageTitle} description={week.data.description} ogType="article">
   <!-- Hafta başlığı -->

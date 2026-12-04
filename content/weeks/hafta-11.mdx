@@ -602,18 +602,18 @@ Bir metot, hesapladığı sayaç dizisini `return` ile döndürebilir de. Dönü
 Notların alabileceği değerler sınırlı olduğu için her not değerine bir sayaç ayırabiliriz: 101 kutuluk bir dizi. Not dizisini bir kez gezip sayaçları doldururuz, sonra sayaç dizisinde en büyük değerin **indeksini** ararız.
 
 ```java
-static int enSikNot(int[] notlar) {
+static int enCokTekrarEden(int[] notlar) {
     int[] sayac = new int[101];
     for (int not : notlar) {
         sayac[not]++;
     }
-    int enSik = 0;
+    int aday = 0;
     for (int deger = 1; deger <= 100; deger++) {
-        if (sayac[deger] > sayac[enSik]) {
-            enSik = deger;
+        if (sayac[deger] > sayac[aday]) {
+            aday = deger;
         }
     }
-    return enSik;
+    return aday;
 }
 ```
 

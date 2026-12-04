@@ -1,14 +1,21 @@
-// Hafta 11: beş kutuluk dizi; üstte indeksler, altta değerler
+// Hafta 11: beş kutuluk dizi; üst satır indeksler, alt satır değerler
 digraph Dizi {
     charset="UTF-8";
     rankdir=LR;
-    nodesep=0.3;
-    node [fontname="Helvetica", fontsize=11];
-    edge [color="#34466e"];
-
-    ad [shape=plaintext, label="notlar"];
-    d [shape=record, color="#0f766e", label="{0 | 72} | {1 | 45} | {2 | 88} | {3 | 60} | {4 | 95}"];
-    son [shape=plaintext, fontcolor="#be3a5a", label="notlar.length = 5\nson indeks = 4"];
-    ad -> d;
-    d -> son [style=invis];
+    ranksep=1.0;
+    nodesep=0.45;
+    node [fontname="Helvetica", fontsize=11, shape=plaintext];
+    edge [color="#0f766e", penwidth=1.6];
+    ad [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+          <tr><td bgcolor="#f2eee6"><b>notlar</b></td></tr>
+          <tr><td port="p"><font color="#0f766e">adres ●</font></td></tr>
+        </table>>];
+    d [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#0f766e">
+          <tr><td colspan="6" border="0"><font color="#0f766e"><b>notlar.length = 5, son indeks 4</b></font></td></tr>
+          <tr><td border="0"><font color="#6b7590">indeks</font></td><td bgcolor="#f2eee6">0</td><td bgcolor="#f2eee6">1</td><td bgcolor="#f2eee6">2</td><td bgcolor="#f2eee6">3</td><td bgcolor="#f2eee6">4</td></tr>
+          <tr><td border="0"><font color="#6b7590">değer</font></td><td><b>72</b></td><td><b>45</b></td><td><b>88</b></td><td><b>60</b></td><td><b>95</b></td></tr>
+        </table>>];
+    ad:p:e -> d;
 }

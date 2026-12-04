@@ -3,21 +3,34 @@ digraph Metot {
     charset="UTF-8";
     rankdir=LR;
     ranksep=1.0;
-    nodesep=0.4;
-    node [fontname="Helvetica", fontsize=11];
-    edge [color="#b7791f"];
+    nodesep=0.45;
+    node [fontname="Helvetica", fontsize=11, shape=plaintext];
+    edge [color="#b7791f", penwidth=1.6];
 
     subgraph cluster_takas {
-        label="takas · üstteki kağıt";
+        label="takas metodunun kağıdı (üstte, çalışıyor)";
         fontname="Helvetica"; fontsize=11; style=rounded; color="#b5541c"; fontcolor="#b5541c";
-        t [shape=record, label="<d> d | {i | 0} | {j | 1} | {gecici | 3}"];
+        t [label=<
+            <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+              <tr><td bgcolor="#f2eee6">i</td><td bgcolor="#f2eee6">j</td><td bgcolor="#f2eee6">gecici</td><td bgcolor="#f2eee6"><b>d</b></td></tr>
+              <tr><td>0</td><td>1</td><td>3</td><td port="p"><font color="#b7791f">adres ●</font></td></tr>
+            </table>>];
     }
     subgraph cluster_main {
-        label="main · alttaki kağıt";
+        label="main metodunun kağıdı (altta, bekliyor)";
         fontname="Helvetica"; fontsize=11; style=rounded; color="#34466e"; fontcolor="#34466e";
-        m [shape=record, label="<s> sayilar"];
+        m [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+          <tr><td bgcolor="#f2eee6"><b>sayilar</b></td></tr>
+          <tr><td port="p"><font color="#b7791f">adres ●</font></td></tr>
+        </table>>];
     }
-    dizi [shape=record, color="#b7791f", label="{0 | 7} | {1 | 3}"];
-    t:d -> dizi;
-    m:s -> dizi;
+    dizi [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#b7791f">
+          <tr><td colspan="3" border="0"><font color="#b7791f"><b>bellekteki tek dizi</b></font></td></tr>
+          <tr><td border="0"><font color="#6b7590">indeks</font></td><td bgcolor="#f2eee6">0</td><td bgcolor="#f2eee6">1</td></tr>
+          <tr><td border="0"><font color="#6b7590">değer</font></td><td><b>7</b></td><td><b>3</b></td></tr>
+        </table>>];
+    t:p:e -> dizi;
+    m:p:e -> dizi;
 }

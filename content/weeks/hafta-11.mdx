@@ -140,7 +140,7 @@ Bir **dizi** (array) oluştururken iki şey söylersiniz: Kutulara ne tür değe
 
 Kutulara sıra numarasıyla ulaşırsınız ve bu numaraya **indeks** denir: `notlar[0]` ilk kutudur, `notlar[1]` ikincisi. Köşeli parantezle seçtiğiniz kutu, on haftadır kullandığınız sıradan bir değişken gibi davranır: İçine değer atayabilir, değerini okuyabilir, bir hesabın içinde kullanabilirsiniz.
 
-<Diagram name="h11-dizi" caption="Beş kutuluk bir dizi. Üst satır indeksler, alt satır kutuların içindeki değerler. Saymaya sıfırdan başlandığı için beş kutunun sonuncusunun indeksi 4'tür." dot width="520px" />
+<Diagram name="h11-dizi" caption="Beş kutuluk bir dizi. Soldaki notlar değişkeni dizinin yerini tutuyor; sağdaki dizide üst satır indeksler, alt satır kutuların içindeki değerler. Saymaya sıfırdan başlandığı için beş kutunun sonuncusunun indeksi 4'tür." dot width="520px" />
 
 İki ayrıntı aklınızda kalsın. Birincisi, `new` ile oluşturduğunuz dizinin kutuları boş değildir; Java onları kendiliğinden doldurur: sayılar için `0`, `double` için `0.0`, `boolean` için `false`. İkincisi, bir dizinin boyu oluşturulduğu anda belirlenir ve sonradan değişmez; beş kutuluk bir diziye altıncı kutu eklenemez.
 
@@ -379,7 +379,7 @@ Bu hikayeyi anlayabilmek için önce bir şeyi bilmeniz gerekiyor: Bir değişke
 
 Bunun en şaşırtıcı sonucu atamada ortaya çıkar. `int[] b = a;` satırı yeni bir dizi oluşturmaz; `a`'nın içindeki adresi `b`'ye kopyalar. Artık iki değişken de aynı diziyi gösterir. Bir evin anahtarını çoğaltıp arkadaşınıza vermek gibidir: Anahtar iki tanedir, ev tektir. Arkadaşınız içeri girip duvarı boyarsa, siz kendi anahtarınızla girdiğinizde duvarı boyanmış bulursunuz.
 
-<Diagram name="h11-referans" caption="a ve b aynı diziyi gösteriyor; birinin yaptığı değişikliği diğeri görür. c ise içeriği aynı olan bambaşka bir dizi." dot width="380px" />
+<Diagram name="h11-referans" caption="Solda üç değişken, sağda iki dizi var. a ve b'nin içindeki adres aynı, ikisi de alttaki diziyi gösteriyor; birinin yaptığı değişikliği diğeri görür. c ise içeriği aynı olan bambaşka bir diziyi gösteriyor." dot width="470px" />
 
 Hoare'un hikayesi burada yerine oturuyor. Bir dizi değişkeni hiçbir diziyi göstermiyorsa değeri `null`'dır. `int[] d = null;` yazıp ardından `d[0]`'ı okumaya kalkarsanız, ortada içine bakılacak bir dizi yoktur ve Java programı `NullPointerException` ile durdurur. Meslek hayatınızda en sık göreceğiniz hata mesajı büyük olasılıkla bu olacak.
 
@@ -467,8 +467,6 @@ O halde hiçbir şey döndürmeyen bir metot sizin dizinizi nasıl sıralıyor? 
 
 Bir diziyi metoda verdiğinizde, geçen hafta gördüğünüz şeyin aynısı olur: Metodun kağıdında yeni bir kutu açılır ve argümanın değeri o kutuya kopyalanır. Fark, kutunun içinde ne olduğundadır. Bir `int` değişkenin içinde sayı vardır ve sayı kopyalanır. Bir dizi değişkeninin içinde adres vardır ve **adres** kopyalanır. Dizi kopyalanmaz, yerinden bile oynamaz.
 
-<Diagram name="h11-metot" caption="takas metodu bitmeden hemen önce. İki ayrı kağıtta iki ayrı değişken var, ama içlerindeki adres aynı: İki ok da tek diziyi gösteriyor. Metodun dizide yaptığı değişiklik, kağıdı atıldıktan sonra da yerinde durur." dot width="440px" />
-
 Fotokopi benzetmesine dönelim. Geçen hafta arkadaşınıza ders notunuzun fotokopisini vermiştiniz ve fotokopiyi karalaması defterinizi değiştirmemişti. Bu hafta ona, üstünde evinizin adresi yazan bir kağıdın fotokopisini veriyorsunuz. Kağıdı yırtıp atabilir, üstüne başka bir adres yazabilir; sizin elinizdeki kağıt değişmez. Ama o adrese gidip evin duvarını boyarsa, boyanan sizin evinizdir. Java hâlâ pass by value; yalnızca bu kez değer bir adres.
 
 Bunun bir bedeli de var. Dizinizi verdiğiniz her metot onu değiştirebilir ve bunu size haber vermek zorunda değildir. Bir metodun dizinize dokunup dokunmadığını anlamanın yolu, adına ve gövdesine bakmaktır.
@@ -509,6 +507,12 @@ public class Main {
 ```
 
 </CodeTry>
+
+Şimdi `takas(sayilar, 0, 1)` çağrısı sırasında bellekte ne olduğuna bakalım. `takas` metodunun ilk parametresinin adı `d`; çağrı anında `main`'deki `sayilar` değişkeninin içindeki adres bu `d` kutusuna kopyalanıyor.
+
+<Diagram name="h11-metot" caption="takas metodu bitmeden hemen önce. Üstteki kağıtta metodun dört değişkeni var: i, j, gecici ve d. Alttaki kağıtta main'in tek değişkeni sayilar duruyor. d ile sayilar iki ayrı kutu, ama içlerindeki adres aynı; bu yüzden iki ok da sağdaki tek diziyi gösteriyor. Metot 3 ile 7'yi o dizide yer değiştirdi; kağıdı atıldıktan sonra da dizi 7, 3 olarak kalır." dot width="540px" />
+
+Resimdeki en önemli şey, dizinin iki kağıdın da **dışında** durması. Kağıtlarda yalnızca adresler var. `takas` bittiğinde kağıdı atılır ve `d` kutusu yok olur; ama dizi kağıtta değildi, o yüzden yaptığı değişiklik de kaybolmaz.
 
 Geçen haftanın `zamYap` metodunu hatırlıyorsunuz: `int fiyat` alıyor, ona 10 ekliyor ve hiçbir işe yaramıyordu. Bu haftaki `zamYap` da `void`, o da hiçbir şey döndürmüyor; ama `main`'deki fiyatlar gerçekten artıyor. İki metodun arasındaki tek fark parametrenin tipi: Birine sayının kopyası gitmişti, diğerine dizinin adresinin kopyası gidiyor.
 

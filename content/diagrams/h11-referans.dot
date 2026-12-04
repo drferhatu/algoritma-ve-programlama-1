@@ -2,17 +2,38 @@
 digraph Referans {
     charset="UTF-8";
     rankdir=LR;
-    ranksep=0.9;
-    nodesep=0.35;
-    node [fontname="Helvetica", fontsize=11];
-    edge [color="#6d4bb5"];
-
-    a [shape=box, style=rounded, label="a"];
-    b [shape=box, style=rounded, label="b"];
-    c [shape=box, style=rounded, label="c"];
-    d1 [shape=record, color="#6d4bb5", label="{0 | 99} | {1 | 7}"];
-    d2 [shape=record, color="#6b7590", label="{0 | 99} | {1 | 7}"];
-    a -> d1;
-    b -> d1;
-    c -> d2 [color="#6b7590"];
+    ranksep=1.0;
+    nodesep=0.45;
+    node [fontname="Helvetica", fontsize=11, shape=plaintext];
+    edge [color="#6d4bb5", penwidth=1.6];
+    a [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+          <tr><td bgcolor="#f2eee6"><b>a</b></td></tr>
+          <tr><td port="p"><font color="#6d4bb5">adres ●</font></td></tr>
+        </table>>];
+    b [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+          <tr><td bgcolor="#f2eee6"><b>b</b></td></tr>
+          <tr><td port="p"><font color="#6d4bb5">adres ●</font></td></tr>
+        </table>>];
+    c [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+          <tr><td bgcolor="#f2eee6"><b>c</b></td></tr>
+          <tr><td port="p"><font color="#6b7590">adres ●</font></td></tr>
+        </table>>];
+    d1 [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#6d4bb5">
+          <tr><td colspan="3" border="0"><font color="#6d4bb5"><b>a ile b bu diziyi paylaşıyor</b></font></td></tr>
+          <tr><td border="0"><font color="#6b7590">indeks</font></td><td bgcolor="#f2eee6">0</td><td bgcolor="#f2eee6">1</td></tr>
+          <tr><td border="0"><font color="#6b7590">değer</font></td><td><b>99</b></td><td><b>7</b></td></tr>
+        </table>>];
+    d2 [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#6b7590">
+          <tr><td colspan="3" border="0"><font color="#6b7590"><b>içeriği aynı, ama başka bir dizi</b></font></td></tr>
+          <tr><td border="0"><font color="#6b7590">indeks</font></td><td bgcolor="#f2eee6">0</td><td bgcolor="#f2eee6">1</td></tr>
+          <tr><td border="0"><font color="#6b7590">değer</font></td><td><b>99</b></td><td><b>7</b></td></tr>
+        </table>>];
+    a:p:e -> d1;
+    b:p:e -> d1;
+    c:p:e -> d2 [color="#6b7590"];
 }

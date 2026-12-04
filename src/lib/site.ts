@@ -225,6 +225,7 @@ export const weekHref = (n: number) => href(`/haftalar/${weekSlug(n)}`);
 export const labHref = (n: number) => `${weekHref(n)}#lab`;
 
 export const JAVA_PLAYGROUND = 'https://dev.java/playground/';
+export const ONLINE_GDB = 'https://www.onlinegdb.com/online_java_compiler';
 export const REPO = 'drferhatu/algoritma-ve-programlama-1';
 
 export function moduleOf(id: string): Module {

@@ -10,8 +10,9 @@
  *   </CodeTry>
  * Slot içindeki kod bloğu Shiki ile normal biçimde render edilir; bileşen üstte
  * başlık + "Kopyala" + "Java Playground'da dene ↗" şeridi, altta ipucu ekler.
+ * sinif özelliği olan kutularda ayrıca "OnlineGDB için kopyala ve aç ↗" düğmesi çıkar (kod ek satırsız kopyalanır).
  */
-import { JAVA_PLAYGROUND } from '@/lib/site';
+import { JAVA_PLAYGROUND, ONLINE_GDB } from '@/lib/site';
 interface Props { title?: string; hint?: string; sinif?: boolean; }
 const { title = 'Kodu deneyin', hint, sinif = false } = Astro.props;
 // sinif: kutu tam bir `public class Main` içeriyor. Playground sınıfı tanımlar ama main'i kendiliğinden
@@ -30,10 +31,11 @@ const PLAYGROUND_SUFFIX = 'Main.main(null);';
         <span data-copy-label class="sr-only">Kopyala</span>
       </button>
       <a href={JAVA_PLAYGROUND} target="_blank" rel="noopener" class="codetry-btn" data-playground>{sinif ? "Playground için kopyala ve aç ↗" : "Java Playground'da dene ↗"}</a>
+      {sinif && <a href={ONLINE_GDB} target="_blank" rel="noopener" class="codetry-btn" data-onlinegdb>OnlineGDB için kopyala ve aç ↗</a>}
     </span>
   </figcaption>
   <div class="codetry-body"><slot /></div>
-  {sinif && <p class="border-t border-line bg-accent-soft/40 px-4 py-2.5 text-xs leading-relaxed text-ink-2"><span class="font-semibold text-ink">Playground'da çalıştırmak için:</span> sağ üstteki düğme kodu, sonuna <code>Main.main(null);</code> satırı eklenmiş halde kopyalar ve Playground'u açar; orada yapıştırıp Run'a basmanız yeter. Bu satır yalnızca Playground içindir; kendi bilgisayarınızda <code>Main.java</code> olarak kaydediyorsanız soldaki kopyala düğmesini kullanın.</p>}
+  {sinif && <p class="border-t border-line bg-accent-soft/40 px-4 py-2.5 text-xs leading-relaxed text-ink-2"><span class="font-semibold text-ink">Çalıştırmak için:</span> <strong>Playground</strong> düğmesi kodu, sonuna <code>Main.main(null);</code> satırı eklenmiş halde kopyalar ve Playground'u açar. <strong>OnlineGDB</strong> düğmesi kodu olduğu gibi kopyalar ve OnlineGDB'yi açar; program çökerse Java'nın hata mesajını eksiksiz gösteren ortam odur. İkisinde de editördeki örnek kodu silip yapıştırın ve Run'a basın. Kendi bilgisayarınızda <code>Main.java</code> olarak kaydediyorsanız soldaki kopyala simgesini kullanın.</p>}
   {hint && <p class="border-t border-line bg-paper-2/40 px-4 py-2.5 text-xs leading-relaxed text-ink-2"><span class="font-semibold text-ink">İpucu:</span> {hint}</p>}
 </figure>
 
@@ -49,6 +51,13 @@ const PLAYGROUND_SUFFIX = 'Main.main(null);';
       pg.addEventListener('click', () => {
         // Bağlantı yeni sekmede açılırken kod + son satır panoya yazılır (aynı tıklama içinde).
         navigator.clipboard.writeText(code.innerText.replace(/\n$/, '') + '\n\n' + suffix).catch(() => {});
+      });
+    }
+    const gdb = box.querySelector<HTMLAnchorElement>('[data-onlinegdb]');
+    if (gdb && navigator.clipboard) {
+      // OnlineGDB tam sınıfı kendisi çalıştırır; kod ek satır olmadan kopyalanır.
+      gdb.addEventListener('click', () => {
+        navigator.clipboard.writeText(code.innerText.replace(/\n$/, '')).catch(() => {});
       });
     }
     if (!navigator.clipboard) { btn.hidden = true; return; }

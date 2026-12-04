@@ -2,7 +2,7 @@
 week: 11
 title: "Diziler I: Yüz Kutu, Tek Ad"
 topic: "Dizi tanımlama ve oluşturma, indeks ve length, sınır dışı erişim, for ve for-each ile gezinme, dizi referansı, diziyi metoda vermek, sayaç dizisi"
-description: "140 kişilik bir sınıfın notlarını tutmak için 140 değişken gerekmediğini gösteren yedi deste. Her destede sahadan bir olay, tek cümlelik bir fikir, tek bir kod, bir mülakat sorusu ve sizin sıranız var: Dizi nasıl oluşturulur, neden sıfırdan sayılır, sınırın dışına çıkınca ne olur, bir metot dizinizi nasıl değiştirir ve geçen haftaki pass by value hikayesi nasıl devam eder."
+description: "2024'te sekiz buçuk milyon bilgisayarı çökerten yirmi birinci kutunun hikayesiyle başlayan ve 140 kişilik bir sınıfın notlarını tutmak için 140 değişken gerekmediğini gösteren yedi deste. Her destede sahadan bir olay, tek cümlelik bir fikir, tek bir kod, bir mülakat sorusu ve sizin sıranız var: Dizi nasıl oluşturulur, neden sıfırdan sayılır, sınırın dışına çıkınca ne olur, bir metot dizinizi nasıl değiştirir ve geçen haftaki pass by value hikayesi nasıl devam eder."
 module: m4
 semester: 1
 exam: false
@@ -59,6 +59,20 @@ On haftadır her değişkeniniz tek bir kutuydu ve içine tek bir değer koyuyor
 Bu hafta sayfanın biçimi de değişti. Kapsüller artık birer **deste**: Her destede beş kare var ve aynı anda yalnızca biri görünüyor. İlk karede yazılım dünyasından gerçek bir olay, ikincisinde tek cümlelik fikir, üçüncüsünde tek bir kod, dördüncüsünde bir mülakat sorusu, beşincisinde de sizin sıranız duruyor. Kareler arasında alttaki düğmelerle ya da üstteki şeritten ilerlersiniz; telefonda parmağınızla yana kaydırmanız da yeter. Sınav öncesi her şeyi alt alta görmek isterseniz herhangi bir destenin sağ üstündeki **Düz oku** düğmesine basın.
 
 Yanınızda kağıt ve kalem olsun; bugün iki resim çizeceğiz. Tarayıcınızda [Java Playground](https://dev.java/playground/) açık dursun.
+
+## Günün Hikayesi: Yirmi Birinci Kutu
+
+19 Temmuz 2024 Cuma sabahı dünyanın dört bir yanında ekranlar maviye döndü. Havalimanlarında uçuş tabloları karardı ve görevliler biniş kartlarını elle yazmaya başladı. Hastaneler ameliyatları erteledi, bazı bankalar işlem yapamadı, bazı televizyon kanalları yayına çıkamadı. Microsoft'un sonradan açıkladığı tahmine göre yaklaşık **8,5 milyon** Windows bilgisayar aynı sabah çökmüş ve yeniden başlatıldığında tekrar çöken bir döngüye girmişti. Yalnızca Delta Havayolları beş günde yedi bin dolayında uçuşunu iptal etti. Sigorta analistleri, Amerika'nın en büyük beş yüz şirketinin doğrudan zararını beş milyar doların üstünde hesapladı.
+
+Bu bir siber saldırı değildi. Sorumlu, o bilgisayarları saldırılardan korumak için kurulmuş bir güvenlik yazılımıydı: CrowdStrike firmasının Falcon adlı ürünü. Firma o sabah, Türkiye saatiyle 07.09'da, bütün müşterilerine küçük bir güncelleme dosyası göndermişti. Hatayı fark edip dosyayı geri çekmeleri 78 dakika sürdü; ama o 78 dakikada açık olan her bilgisayar dosyayı çoktan almıştı.
+
+Firma ağustos başında hatanın kök nedenini anlatan bir rapor yayımladı ve neden, bugünkü dersin tam ortasında duruyor. Yazılımın bir parçası, tehditleri tanımak için kendisine bir girdi listesi veriyordu. Listenin tanımı **21 alan** bekliyordu; listeyi dolduran kod ise yalnızca **20 değer** sağlıyordu. Bu uyumsuzluk aylardır oradaydı ve kimseye zarar vermemişti, çünkü o güne kadar gönderilen hiçbir kural yirmi birinci alana bakmıyordu. 19 Temmuz'da gönderilen dosya ilk kez yirmi birinci alanı kullandı. Program, yirmi kutuluk bir dizinin yirmi birinci kutusunu okumaya çalıştı.
+
+Orada bir kutu yoktu. Program, dizinin bittiği yerin ötesindeki belleği okudu ve çöktü. Yazılım işletim sisteminin en derininde, çekirdekte çalıştığı için onunla birlikte bütün bilgisayar çöktü. Düzeltme dosyası hazırdı, ama açılamayan bir bilgisayara güncelleme gönderemezsiniz: Teknisyenler günlerce milyonlarca makinenin başına tek tek gidip dosyayı elle sildi.
+
+Firmanın raporundaki düzeltmelerden biri şuydu: Girdi dizisine erişmeden önce indeksin sınırlar içinde olup olmadığını denetleyen bir kontrol eklendi. Yani birkaç satır. Testler neden yakalamamıştı? Çünkü testlerde yirmi birinci alan hep "ne gelirse kabul et" diye işaretlenmişti ve o kutuya hiç bakılmamıştı. Lab iskeletlerinde her hafta okuduğunuz cümleyi hatırlayın: Bir testin geçmesi, kodun doğru olduğunu kanıtlamaz.
+
+Bu hikayeden bugün için tek bir cümle alıyoruz: **Yirmi kutuluk bir dizinin yirmi birinci kutusu yoktur.** Kulağa çocukça basit geliyor ve dünyanın en büyük bilişim kesintilerinden biri tam olarak bu cümlenin unutulmasıyla başladı. Bugün dizileri öğrenirken ikinci destede bu hatayı kendi ekranınızda, bilerek üreteceksiniz ve Java'nın aynı durumda ne yaptığını göreceksiniz.
 
 ## Haftanın Bulmacası
 
@@ -196,7 +210,7 @@ OpenSSL, C diliyle yazılmıştır ve C, bir dizinin sınırını sizin yerinize
 
 Beş kutuluk bir dizinin indeksleri 0, 1, 2, 3 ve 4'tür. Beşinci kutu vardır ama `notlar[5]` yoktur; son kutunun adı her zaman `notlar[notlar.length - 1]`'dir. İnsanlar birden saymaya o kadar alışıktır ki bu bir eksik, programcılığın en ünlü hata türüne adını vermiştir: **bir eksik bir fazla hatası**, İngilizcesiyle off-by-one.
 
-Java her dizi erişiminde, sizin haberiniz olmadan, indeksin 0 ile `length - 1` arasında olup olmadığına bakar. Değilse sessizce yanlış bir değer vermek yerine programı o satırda durdurur ve `ArrayIndexOutOfBoundsException` hatasını fırlatır. Heartbleed'i mümkün kılan şey bu denetimin yokluğuydu. Java'da ekranınıza gelen kırmızı yazı sizi kızdırabilir; ama o yazı, hatalı programın yanlış veriyle çalışmaya devam etmesinden çok daha iyi bir haberdir.
+Java her dizi erişiminde, sizin haberiniz olmadan, indeksin 0 ile `length - 1` arasında olup olmadığına bakar. Değilse sessizce yanlış bir değer vermek yerine programı o satırda durdurur ve `ArrayIndexOutOfBoundsException` hatasını fırlatır. Heartbleed'i de, dersin başındaki yirmi birinci kutuyu da mümkün kılan şey bu denetimin yokluğuydu. CrowdStrike'ın hatası Java'da yazılmış olsaydı karşınıza şu mesaj çıkardı: `Index 20 out of bounds for length 20`. Java'da ekranınıza gelen kırmızı yazı sizi kızdırabilir; ama o yazı, hatalı programın yanlış veriyle çalışmaya devam etmesinden çok daha iyi bir haberdir.
 
 > [!neden] Neden sıfırdan sayıyoruz?
 > İndeksi "kaçıncı kutu" diye değil, "baştan kaç kutu ötede" diye düşünün. İlk kutu başlangıçtan sıfır adım ötededir, ikincisi bir adım. Bilgisayar bir kutunun bellekteki yerini tam olarak böyle bulur: dizinin başladığı yer artı indeks kadar adım. Edsger Dijkstra 1982'de bu konuda kısa bir not yazmış ve sıfırdan başlamanın, aralıkları ifade etmenin en temiz yolu olduğunu savunmuştu. Sıfırdan başlayınca `i < length` koşulu hem doğru yerde durur hem de tam `length` kez döner.
@@ -717,7 +731,7 @@ Birinci satır derlenir ama çalışırken `ArrayIndexOutOfBoundsException` fır
 
 ## Sahadan Örnekler
 
-- **Sınır denetimi bir güvenlik özelliğidir.** Heartbleed gibi bellek taşması hataları, sınırı denetlemeyen dillerde yazılmış yazılımlardaki güvenlik açıklarının yıllardır en büyük kaynağıdır. Java'nın her dizi erişiminde yaptığı denetim programı biraz yavaşlatır; karşılığında bu hata sınıfının tamamını ortadan kaldırır.
+- **Sınır denetimi bir güvenlik özelliğidir.** 2014'teki Heartbleed ve 2024'teki CrowdStrike kesintisi aynı ailenin iki üyesidir: dizinin sınırı dışını okumak. Bu tür bellek hataları, sınırı denetlemeyen dillerde yazılmış yazılımlardaki güvenlik açıklarının yıllardır en büyük kaynağıdır. Java'nın her dizi erişiminde yaptığı denetim programı biraz yavaşlatır; karşılığında bu hata sınıfının tamamını ortadan kaldırır.
 - **Veri çoğu zaman dizidir.** Bir ses dosyası, bir fotoğraf, bir sensörün son bin ölçümü, bir oyunun puan tablosu: Hepsi numaralı kutulardır ve üstlerindeki işlemlerin çoğu, bugün yazdığınız dört kalıbın büyütülmüş halidir.
 - **Mülakatlar dizilerle başlar.** Teknik mülakatların ilk sorusu çok büyük olasılıkla bir dizi sorusudur, çünkü tek bir soruyla döngüyü, sınır durumlarını ve dikkatli düşünmeyi birlikte yoklar. Antrenman için sıralı bir yol: önce [CodingBat Array-1](https://codingbat.com/java/Array-1), sonra Array-2, ardından LeetCode'un kolay etiketli dizi soruları.
 
@@ -739,15 +753,16 @@ Lab'a gelirken yedi destenin kod kutularını birer kez çalıştırmış ve dö
 
 ## Tartışma Soruları
 
-1. Heartbleed iki yıl boyunca herkesin okuyabildiği açık kaynaklı bir kodun içinde durdu ve kimse fark etmedi. Sizce bu, "çok göz bakarsa hata kalmaz" düşüncesini çürütür mü? Bir kodun okunabilir olması ile gerçekten okunması arasındaki fark nedir?
-2. C dili dizinin sınırını denetlemez ve bu yüzden daha hızlıdır; Java denetler ve bu yüzden daha güvenlidir. Bir kalp pili yazılımı, bir oyun motoru ve bir banka uygulaması için bu takası siz nasıl yapardınız?
-3. Tony Hoare `null`'ı "uygulaması çok kolay olduğu için" eklediğini söylüyor. Kendi portfolyonuzda "şimdilik böyle olsun, kolay" deyip geçtiğiniz bir karar var mı? Altı ay sonra o karar size neye mal olabilir?
-4. Beşinci destede gördünüz: Dizinizi verdiğiniz bir metot onu haber vermeden değiştirebilir. Bir arkadaşınızın yazdığı metoda dizinizi verirken ona güvenmeniz mi gerekir, yoksa metodun adından ve imzasından ne yapacağını anlamanın bir yolu olmalı mı?
-5. Bu hafta sayfanın biçimi değişti: Her kapsül beş kareye bölündü ve sahadan olay en başa geçti. Bu düzen konuyu öğrenmenize yardım etti mi, yoksa bütünü görmenizi zorlaştırdı mı? "Düz oku" düğmesini ne zaman kullandınız?
+1. CrowdStrike'ın testleri geçmişti, çünkü hiçbir test yirmi birinci alana bakmıyordu. Lab iskeletinizdeki testler geçtiğinde metodunuzun doğru olduğundan ne kadar emin olabilirsiniz? Kendi yazdığınız bir metot için, mevcut testlerin bakmadığı bir durum söyleyin.
+2. Heartbleed iki yıl boyunca herkesin okuyabildiği açık kaynaklı bir kodun içinde durdu ve kimse fark etmedi. Sizce bu, "çok göz bakarsa hata kalmaz" düşüncesini çürütür mü? Bir kodun okunabilir olması ile gerçekten okunması arasındaki fark nedir?
+3. C dili dizinin sınırını denetlemez ve bu yüzden daha hızlıdır; Java denetler ve bu yüzden daha güvenlidir. Bir kalp pili yazılımı, bir oyun motoru ve bir banka uygulaması için bu takası siz nasıl yapardınız?
+4. Tony Hoare `null`'ı "uygulaması çok kolay olduğu için" eklediğini söylüyor. Kendi portfolyonuzda "şimdilik böyle olsun, kolay" deyip geçtiğiniz bir karar var mı? Altı ay sonra o karar size neye mal olabilir?
+5. Beşinci destede gördünüz: Dizinizi verdiğiniz bir metot onu haber vermeden değiştirebilir. Bir arkadaşınızın yazdığı metoda dizinizi verirken ona güvenmeniz mi gerekir, yoksa metodun adından ve imzasından ne yapacağını anlamanın bir yolu olmalı mı?
+6. Bu hafta sayfanın biçimi değişti: Her kapsül beş kareye bölündü ve sahadan olay en başa geçti. Bu düzen konuyu öğrenmenize yardım etti mi, yoksa bütünü görmenizi zorlaştırdı mı? "Düz oku" düğmesini ne zaman kullandınız?
 
 ## Haftanın Özeti
 
-Dersi bir bulmacayla açtık: Beş not için yazılmış bir program, 140 kişi için üç yüz satıra çıkıyordu ve notları saklamadan "ortalamanın üstünde kaç kişi var?" sorusu cevaplanamıyordu. Cevap dizideydi: tek bir ad, numaralı kutular. Üç dakikalık bir şarkının yaklaşık sekiz milyon sayıdan oluştuğunu duydunuz ve ilk dizinizi oluşturdunuz. Saymaya neden sıfırdan başladığımızı, son kutunun numarasının neden `length - 1` olduğunu öğrendiniz; sınırı denetlemeyen tek bir satırın 2014'te yarım milyon siteyi nasıl açıkta bıraktığını ve Java'nın aynı hatada programı neden durdurduğunu gördünüz. Sonra bulmacayı çözdünüz: Tek bir döngü bütün kutuları gezdi ve 140 kişi için değişmesi gereken satır sayısı bire indi.
+Dersi 19 Temmuz 2024 sabahıyla açtık: Yirmi kutuluk bir dizinin yirmi birinci kutusunu okumaya çalışan bir güncelleme, sekiz buçuk milyon bilgisayarı aynı anda çökertmişti. Ardından bir bulmaca geldi: Beş not için yazılmış bir program, 140 kişi için üç yüz satıra çıkıyordu ve notları saklamadan "ortalamanın üstünde kaç kişi var?" sorusu cevaplanamıyordu. Cevap dizideydi: tek bir ad, numaralı kutular. Üç dakikalık bir şarkının yaklaşık sekiz milyon sayıdan oluştuğunu duydunuz ve ilk dizinizi oluşturdunuz. Saymaya neden sıfırdan başladığımızı, son kutunun numarasının neden `length - 1` olduğunu öğrendiniz; sınırı denetlemeyen tek bir satırın 2014'te yarım milyon siteyi nasıl açıkta bıraktığını ve Java'nın aynı hatada programı neden durdurduğunu gördünüz. Sonra bulmacayı çözdünüz: Tek bir döngü bütün kutuları gezdi ve 140 kişi için değişmesi gereken satır sayısı bire indi.
 
 Dersin ikinci yarısında dizilerin asıl sırrına geldik. Dizi değişkeninin diziyi değil adresini tuttuğunu, iki değişkenin tek bir diziyi paylaşabildiğini ve hiçbir şeyi göstermeyen bir adresin, mucidinin kendi deyişiyle milyar dolarlık bir hataya dönüştüğünü dinlediniz. Bu bilgiyle geçen haftanın yarım kalan hikayesini bitirdik: Kopya yine gidiyor, ama kopyalanan şey adres olduğu için metot dizinin içini değiştirebiliyor ve geçen hafta yazılamaz dediğimiz takas bu hafta çalışıyor. Son olarak bin yüz yıllık bir fikri tek satıra sığdırdınız: Saymak istediğiniz şeyi indeks yapın.
 

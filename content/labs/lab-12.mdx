@@ -1,0 +1,365 @@
+---
+week: 12
+title: "Lab 12 · Ara, Kopyala, Sırala"
+description: "Bir ikili aramayı, bir kopyayı ve bir sıralamanın ara turunu kağıtta izleyip tahmininizi programa sınatıyor, sonra dersin dört metodunu kendiniz yazıyorsunuz: doğrusal arama, ikili arama, gerçek kopya ve seçmeli sıralama. Tek dosyalık iskelet kendi kendini sınıyor; hiçbir yere dosya yüklenmiyor, her şey lab seansında ekranınızda kontrol ediliyor. KT3 teslimi aynı haftanın Cuma günü."
+status: hazir
+objectives:
+  - "İkili arama, takma ad ile kopya, seçmeli sıralama ve dizi döndüren metot içeren kısa programları kağıtta izler."
+  - "Doğrusal aramayı yazar; bulunamadı durumunu -1 ile bildirir."
+  - "İkili aramayı alt, ust ve orta ile yazar; ilk eleman, son eleman, tek elemanlı dizi ve boş dizi durumlarını sınar."
+  - "Bir dizinin gerçek kopyasını oluşturup metottan döndürür."
+  - "Seçmeli sıralamayı iki yardımcı metotla yazar."
+tools:
+  - "OnlineGDB (çevrimiçi Java derleyicisi) ya da JDK 21"
+  - "Kağıt ve kalem"
+  - "Python Tutor (Java görselleştirici)"
+deliverable: "Lab için dosya teslimi yok: Lab seansında ekranınızdaki sonuç satırı, kağıdınızdaki izleme ve bir bölümü 30 saniyede anlatmanız yeterli. Portfolyo KT3 sürümü ayrıca, 18 Aralık Cuma 23.59'a kadar portfolyo deponuza push edilir."
+milestone: "KT3"
+---
+
+## Ne zaman, nerede, kiminle
+
+| Şube | Tarih | Saat | Yürütücü |
+|---|---|---|---|
+| A | 16 Aralık 2026 Çarşamba | 13.15 | Arş. Gör. Ömer Miraç Kökçam |
+| B | 17 Aralık 2026 Perşembe | 15.15 | Arş. Gör. Ömer Miraç Kökçam |
+
+Bu lab [12. haftanın](/haftalar/hafta-12) yedi destesini uyguluyor. Derste bir dizide değer aradınız, diziyi gerçekten kopyaladınız ve tur tur sıraladınız; bugün aynı dört metodu kendi elinizle yazacaksınız. Bunlar yazılım mülakatlarının en bilinen sorularıdır; bugün lab'dan çıkarken dördünü de bir kez kendiniz yazmış olacaksınız.
+
+> [!uyari] KT3 bu Cuma: 18 Aralık 23.59
+> Portfolyo kilometre taşı **KT3** bu haftanın Cuma günü, **18 Aralık 23.59**'da kapanıyor. Beklenen: Kodunuz metotlara bölünmüş, menü seçenekleri kendi metotlarında; girdi doğrulayan bir metodunuz var; verileriniz bir dizide tutuluyor ve bir dizi alıp tek değer döndüren bir metodunuz var. Kilometre taşı sürümünü **portfolyo deponuza** push edin; push edilmemiş sürüm teslim edilmemiş sayılır. Bugünkü lab'ın kendisi için ise gönderilecek bir şey yok. Şartların ayrıntısı: [Proje](/proje).
+
+> [!not] Her şey lab seansında: hiçbir yere dosya yüklemiyorsunuz
+> Aşağıdaki iskeleti kopyalayıp çalıştıracaksınız; program kendi kendini sınayacak ve en alt satırda kaç testin geçtiğini yazacak. İşiniz bittiğinde lab sorumlu hocanız sonucu **ekranınızda** ve izlemenizi **kağıdınızda** görecek, bir bölümü size anlattıracak ve yoklama listesine işleyecek. **Yanınızda kağıt ve kalem olsun.**
+
+> [!uyari] Yapay zeka: sarı bölge
+> Asistana kavram ve sözdizimi sorabilirsiniz: "ikili arama neden sıralı dizi ister?", "bir metot dizi döndürebilir mi?", "alt, ust'ü geçince ne anlama gelir?" serbest; ders sayfasındaki **Sor** şeritlerinin hepsi serbest. Ama izleme programlarını asistana izletmek ya da "ikiliAra metodunu yaz" demek görevi yaptırmaktır ve yasaktır. Bugünkü dört metot internette ve her asistanın belleğinde hazır durur; tam da bu yüzden lab sorumlu hocanız kodunuzu değil, **sizi** dinleyecek: "Bu döngü neden küçük eşit ile dönüyor?" sorusunun cevabını yalnızca metodu kendi yazan kişi verebilir.
+
+## Nasıl çalışacaksınız
+
+Önerdiğimiz ortam yine **OnlineGDB**; program çöktüğünde Java'nın kırmızı hata mesajını eksiksiz gösteriyor. Aşağıdaki ortamların hepsinde aynı dosya çalışır.
+
+**OnlineGDB (önerilen).** İskelet kutusunun sağ üstündeki **OnlineGDB için kopyala ve aç** düğmesine basın; düğme kodu kopyalar ve [OnlineGDB'nin Java sayfasını](https://www.onlinegdb.com/online_java_compiler) yeni sekmede açar. Hesap açmanız gerekmez. Editördeki örnek kodu silip kendi kopyaladığınızı yapıştırın ve üstteki yeşil **Run** düğmesine basın. Çalışırken kodunuzu ara sıra bir not dosyasına kopyalayın, çünkü sekme kapanırsa yazdıklarınız kaybolur.
+
+**Laboratuvar bilgisayarı ya da kendi bilgisayarınız.** İskeleti kutudaki küçük kopyala simgesiyle alıp `Main.java` adıyla kaydedin, sonra terminalde `javac Main.java` ve ardından `java Main` yazın.
+
+**Codespaces.** Portfolyo deponuzun Codespace'ini kullanıyorsanız iskeleti portfolyo dosyalarınıza karışmaması için `lab12` adında ayrı bir klasöre koyun.
+
+**Java Playground.** Kullanabilirsiniz, ama son tercihiniz olsun: Playground hata mesajını göstermeyebiliyor. Kullanacaksanız **Playground için kopyala ve aç** düğmesine basın.
+
+> [!not] Program hiç bitmiyorsa ya da ortasında çöküyorsa
+> Bu labda iki yeni durumla karşılaşabilirsiniz. Birincisi **sonsuz döngü**: İkili aramada aralığı daraltmayı unutursanız program bir testte takılır, ekrana yeni satır gelmez ve sonuç satırı hiç görünmez. OnlineGDB'de **Stop** düğmesine, terminalde Ctrl+C'ye basın. Takılan metot, son yazılan `GECTI` ya da `KALDI` satırından hemen sonraki testin çağırdığı metottur; `alt` ve `ust`'ün her turda gerçekten değiştiğine bakın. İkincisi tanıdık: Metodunuz dizinin sınırı dışına çıkarsa program kırmızı bir yığın iziyle durur. En üstteki `at` satırı hangi metodun hangi satırında çöktüğünü söyler.
+
+## İskelet
+
+Dosyanın üst kısmında beş görevin metotları, alt kısmında, çizginin altında, hazır kontrol bölümü duruyor. Kontrol bölümüne dokunmayacaksınız; tek istisna, bonusu yaparsanız en sondaki yorum satırlarını açmanız.
+
+<CodeTry title="Lab 12 iskeleti: Main.java" hint="İskeleti hiç değiştirmeden çalıştırırsanız en altta 'Sonuc: 6/24 test gecti' görürsünüz. Tek satır yazmadan altı test geçti: Her şeye -1 diyen bir arama metodu, 'yok' cevabı beklenen testlerden geçer. Bir testin geçmesi, metodun doğru olduğunu kanıtlamaz." sinif>
+
+```java
+import java.util.Arrays;
+
+public class Main {
+
+    // ==================================================================
+    // GOREV 1: Kagitta izleyin. Asagidaki dort izleme metodunu CALISTIRMADAN
+    // kagit kalemle izleyin ve her tahmin metodunda -1 yerine cevabinizi yazin.
+    // ==================================================================
+
+    static int izlemeA() {
+        int[] d = {3, 8, 12, 17, 21, 26, 30};
+        int hedef = 30;
+        int alt = 0;
+        int ust = d.length - 1;
+        int bakis = 0;
+        while (alt <= ust) {
+            int orta = alt + (ust - alt) / 2;
+            bakis++;
+            if (d[orta] == hedef) {
+                return bakis * 10 + orta;
+            }
+            if (d[orta] < hedef) {
+                alt = orta + 1;
+            } else {
+                ust = orta - 1;
+            }
+        }
+        return -1;
+    }
+
+    static int tahminA() {
+        return -1;
+    }
+
+    static int izlemeB() {
+        int[] a = {5, 9, 2};
+        int[] b = a;
+        int[] c = Arrays.copyOf(a, a.length);
+        b[0] = 1;
+        c[1] = 1;
+        return a[0] * 100 + a[1] * 10 + c[1];
+    }
+
+    static int tahminB() {
+        return -1;
+    }
+
+    static int izlemeC() {
+        int[] d = {50, 20, 40, 10, 30};
+        for (int i = 0; i < 2; i++) {
+            int yer = i;
+            for (int j = i + 1; j < d.length; j++) {
+                if (d[j] < d[yer]) {
+                    yer = j;
+                }
+            }
+            int gecici = d[i];
+            d[i] = d[yer];
+            d[yer] = gecici;
+        }
+        return d[0] * 100 + d[3];
+    }
+
+    static int tahminC() {
+        return -1;
+    }
+
+    static int[] ilkIki(int[] d) {
+        int[] yeni = new int[2];
+        yeni[0] = d[0];
+        yeni[1] = d[1];
+        d[0] = 0;
+        return yeni;
+    }
+
+    static int izlemeD() {
+        int[] s = {7, 4, 9};
+        int[] k = ilkIki(s);
+        k[1] = 5;
+        return s[0] + s[1] + k[0] + k[1];
+    }
+
+    static int tahminD() {
+        return -1;
+    }
+
+    // ==================================================================
+    // GOREV 2: Dogrusal arama. hedef dizide varsa ILK gectigi indeksi,
+    // yoksa -1 dondurun. Dizi sirali olmak zorunda degil.
+    // ==================================================================
+
+    static int dogrusalAra(int[] d, int hedef) {
+        return -1;
+    }
+
+    // ==================================================================
+    // GOREV 3: Ikili arama. d dizisi kucukten buyuge SIRALIDIR.
+    // hedef varsa indeksini, yoksa -1 dondurun. Diziyi bastan sona gezmeyin;
+    // alt, ust ve orta kullanin. Arrays.binarySearch cagirmak yok.
+    // ==================================================================
+
+    static int ikiliAra(int[] d, int hedef) {
+        return -1;
+    }
+
+    // ==================================================================
+    // GOREV 4: Gercek kopya. d ile ayni boyda YENI bir dizi olusturun,
+    // elemanlari aktarin ve yeni diziyi dondurun. Arrays.copyOf cagirmak yok.
+    // ==================================================================
+
+    static int[] kopyala(int[] d) {
+        return d;
+    }
+
+    // ==================================================================
+    // GOREV 5: Secmeli siralama. takas hazir; diger ikisini siz yazin.
+    // enKucukIndeks: baslangic numarali kutudan dizinin sonuna kadar olan
+    //   bolumdeki en kucuk degerin INDEKSI.
+    // secmeliSirala: diziyi YERINDE, kucukten buyuge siralar. void; return yok.
+    //   enKucukIndeks ve takas metotlarini cagirsin. Arrays.sort cagirmak yok.
+    // ==================================================================
+
+    static void takas(int[] d, int i, int j) {
+        int gecici = d[i];
+        d[i] = d[j];
+        d[j] = gecici;
+    }
+
+    static int enKucukIndeks(int[] d, int baslangic) {
+        return baslangic;
+    }
+
+    static void secmeliSirala(int[] d) {
+    }
+
+    // BONUS: Ikili aramanin hedefi bulana ya da aralik bosalana kadar kac kutuya
+    // baktigini donduren bakisSay metodunu buraya KENDINIZ yazin.
+    // Imza: static int bakisSay(int[] d, int hedef)
+    // Sonra main'in sonundaki BONUS satirlarinin basindaki // isaretlerini silin.
+
+    // ------------------------------------------------------------------
+    // Buradan asagisi kontrol bolumu. Okuyun ama degistirmeyin.
+    // ------------------------------------------------------------------
+
+    static int gecen = 0;
+    static int testSayisi = 0;
+
+    static void kontrol(String ad, boolean dogru) {
+        testSayisi++;
+        if (dogru) {
+            gecen++;
+            System.out.println("  GECTI  " + ad);
+        } else {
+            System.out.println("  KALDI  " + ad);
+        }
+    }
+
+    static boolean ayni(int[] a, int[] b) {
+        if (a.length != b.length) {
+            return false;
+        }
+        for (int i = 0; i < a.length; i++) {
+            if (a[i] != b[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        int[] bos = {};
+
+        System.out.println("Gorev 1: kagitta izleme");
+        kontrol("tahminA, izlemeA'nin dondurdugu degerle ayni olmali", tahminA() == izlemeA());
+        kontrol("tahminB, izlemeB'nin dondurdugu degerle ayni olmali", tahminB() == izlemeB());
+        kontrol("tahminC, izlemeC'nin dondurdugu degerle ayni olmali", tahminC() == izlemeC());
+        kontrol("tahminD, izlemeD'nin dondurdugu degerle ayni olmali", tahminD() == izlemeD());
+
+        System.out.println("Gorev 2: dogrusal arama");
+        int[] karisik = {417, 203, 588, 131, 203};
+        kontrol("588, 2 numarali kutuda bulunmali", dogrusalAra(karisik, 588) == 2);
+        kontrol("417, 0 numarali kutuda bulunmali", dogrusalAra(karisik, 417) == 0);
+        kontrol("203 iki kez var; ilk gectigi yer 1 olmali", dogrusalAra(karisik, 203) == 1);
+        kontrol("999 dizide yok; -1 donmeli", dogrusalAra(karisik, 999) == -1);
+        kontrol("bos dizide arama -1 donmeli", dogrusalAra(bos, 5) == -1);
+
+        System.out.println("Gorev 3: ikili arama");
+        int[] sirali = {11, 23, 35, 47, 59, 62, 74, 86};
+        kontrol("47, 3 numarali kutuda bulunmali", ikiliAra(sirali, 47) == 3);
+        kontrol("ilk eleman 11, 0 numarali kutuda bulunmali", ikiliAra(sirali, 11) == 0);
+        kontrol("son eleman 86, 7 numarali kutuda bulunmali", ikiliAra(sirali, 86) == 7);
+        kontrol("tek elemanli {35} dizisinde 35 bulunmali", ikiliAra(new int[] {35}, 35) == 0);
+        kontrol("40 dizide yok; -1 donmeli", ikiliAra(sirali, 40) == -1);
+        kontrol("bos dizide arama -1 donmeli", ikiliAra(bos, 5) == -1);
+
+        System.out.println("Gorev 4: gercek kopya");
+        int[] asil = {72, 45, 88};
+        int[] kopya = kopyala(asil);
+        kontrol("kopyanin icerigi asil ile ayni olmali", ayni(kopya, asil));
+        kontrol("kopya YENI bir dizi olmali, takma ad degil", kopya != asil);
+        kopya[0] = 0;
+        kontrol("kopya degisince asil {72, 45, 88} olarak kalmali", ayni(asil, new int[] {72, 45, 88}));
+        kontrol("bos dizinin kopyasi da bos olmali", kopyala(bos).length == 0);
+
+        System.out.println("Gorev 5: secmeli siralama");
+        int[] notlar = {72, 45, 88, 60, 95, 31};
+        kontrol("enKucukIndeks(notlar, 0) 5 olmali", enKucukIndeks(notlar, 0) == 5);
+        kontrol("enKucukIndeks(notlar, 2) 5, enKucukIndeks({4, 1, 9, 6}, 2) 3 olmali",
+                enKucukIndeks(notlar, 2) == 5 && enKucukIndeks(new int[] {4, 1, 9, 6}, 2) == 3);
+        secmeliSirala(notlar);
+        kontrol("notlar siralaninca {31, 45, 60, 72, 88, 95} olmali", ayni(notlar, new int[] {31, 45, 60, 72, 88, 95}));
+        int[] tekrarli = {3, -1, 3, 0, -7};
+        secmeliSirala(tekrarli);
+        kontrol("{3, -1, 3, 0, -7} siralaninca {-7, -1, 0, 3, 3} olmali", ayni(tekrarli, new int[] {-7, -1, 0, 3, 3}));
+        int[] ters = {9, 7, 5, 3, 1};
+        secmeliSirala(ters);
+        kontrol("{9, 7, 5, 3, 1} siralaninca {1, 3, 5, 7, 9} olmali", ayni(ters, new int[] {1, 3, 5, 7, 9}));
+
+        // BONUS testleri: bakisSay metodunu yazdiktan sonra acin.
+        // System.out.println("Bonus: bakisSay");
+        // int[] buyuk = new int[1023];
+        // for (int i = 0; i < buyuk.length; i++) {
+        //     buyuk[i] = i * 2;
+        // }
+        // kontrol("1023 elemanli dizide ortadaki deger 1 bakista bulunmali", bakisSay(buyuk, 1022) == 1);
+        // kontrol("1023 elemanli dizide olmayan bir deger icin 10 bakis yapilmali", bakisSay(buyuk, 7) == 10);
+
+        System.out.println();
+        System.out.println("Sonuc: " + gecen + "/" + testSayisi + " test gecti");
+    }
+}
+```
+
+</CodeTry>
+
+İskeletin en üstündeki `import java.util.Arrays;` satırı yalnızca `izlemeB` içindeki `Arrays.copyOf` çağrısı için orada. Kendi yazacağınız metotlarda `Arrays` sınıfının hiçbir metodunu çağırmayın; bugünün amacı o metotların içini kendiniz yazmak.
+
+## Görev 1 · Kağıtta izle, programa sor (4 test, 12 dk)
+
+İskeletin en üstünde `izlemeA`, `izlemeB`, `izlemeC` ve `izlemeD` adında dört küçük metot var; her biri bir tam sayı döndürüyor. Bu dört metodun döndüreceği değeri **çalıştırmadan, kağıtta** bulun ve bulduğunuz sayıyı hemen altındaki `tahmin` metoduna, `-1`'in yerine yazın. Program size cevabı söylemez; yalnızca tahmininizin tutup tutmadığını söyler.
+
+- **A** bir ikili arama. Kağıdınıza yedi kutuyu indeksleriyle çizin ve her tur için üç sayıyı alt alta yazın: `alt`, `ust`, `orta`. Metot bulduğu anda iki bilgiyi tek sayıda birleştirip döndürüyor: kaçıncı bakışta bulduğunu ve hangi indekste bulduğunu.
+- **B** için dersin dördüncü destesindeki resmi çizin: Üç değişken var; kaç dizi var? Hangi atama hangi diziye yazıyor?
+- **C** bir seçmeli sıralama, ama yarıda kesilmiş: Dış döngü yalnızca **iki tur** dönüyor. Her turun sonunda dizinin halini kağıda yeniden yazın.
+- **D**'de bir metot hem yeni bir dizi döndürüyor hem de kendisine verilen diziye dokunuyor. Derste bunun adını koymuştuk: yan etki. Kağıdınızda iki dizi olmalı; hangi satır hangisini değiştiriyor?
+
+İzlemenizi masanızda tutun; lab sorumlu hocanız onu görmek isteyecek. Tahmininiz tutmadıysa cevabı deneyerek aramayın; kağıda dönün. Takıldığınız izlemeyi [Python Tutor'un Java sayfasında](https://pythontutor.com/java.html) adım adım çalıştırıp kendi kağıdınızla karşılaştırabilirsiniz; ama önce kağıt, sonra araç.
+
+## Görev 2 · `dogrusalAra` (5 test, 6 dk)
+
+Dersin birinci destesinin uygulaması. Metot diziyi baştan sona geziyor, hedefi bulduğu anda indeksini döndürüyor; dizinin sonuna kadar bulamazsa `-1` döndürüyor.
+
+İskeletteki gövde her soruya `-1` cevabını veriyor ve bu haliyle iki testten geçiyor. Üçüncü teste dikkat edin: Dizide 203 iki kez var ve beklenen cevap **ilk** geçtiği yer. Bulduğunuz anda dönüyorsanız bu test kendiliğinden geçer. `return -1;` satırınızın nerede durduğuna bakın; dersin mülakat kartındaki `varMi` hatasını hatırlayın.
+
+## Görev 3 · `ikiliAra` (6 test, 14 dk)
+
+Dersin ikinci ve üçüncü destelerinin uygulaması ve bu labın asıl işi. Dizi sıralı; metodunuz `alt`, `ust` ve `orta` ile aralığı her turda yarıya indirecek.
+
+Yazmadan önce kağıda üç kararınızı not edin, çünkü testler tam bu üç kararı yokluyor:
+
+1. Döngü hangi koşulla dönecek? Tek elemanlı `{35}` dizisinde 35'i arayan test ile son elemanı arayan test, bu kararı yanlış verenleri yakalar.
+2. Ortadaki değer hedeften küçükse `alt` ne olacak, büyükse `ust` ne olacak? Bu kararı yanlış verirseniz programınız bir testte takılıp kalabilir; yukarıdaki not kutusuna bakın.
+3. Orta noktayı nasıl hesaplayacaksınız? Dersin üçüncü destesindeki dokuz yıllık hatayı tekrarlamayın.
+
+Diziyi baştan sona gezen bir döngü yazarsanız testlerin hepsi yine geçer; testler sonuca bakar, yönteme değil. Ama o zaman yazdığınız şey Görev 2'nin kopyasıdır ve lab sorumlu hocanız metodunuzda `alt` ile `ust`'ü görmek isteyecek.
+
+## Görev 4 · `kopyala` (4 test, 6 dk)
+
+Dersin dördüncü destesinin uygulaması. Metot, kendisine verilen dizinin gerçek bir kopyasını oluşturup döndürüyor: aynı boyda yeni bir dizi, aynı elemanlar.
+
+İskeletteki gövdeye bakın: `return d;`. Bu satır kopya döndürmüyor; çağıranın kendi dizisinin adresini geri veriyor. İlk test bu haliyle geçiyor, çünkü bir dizinin içeriği elbette kendisiyle aynıdır. İkinci test ise yakalıyor: `kopya != asil` karşılaştırması, geçen hafta öğrendiğiniz gibi adreslere bakar ve iki değişkenin **farklı** dizileri göstermesini bekler. Üçüncü test, derste kopyanın gerçek olup olmadığını anlamak için yaptığınız denemenin ta kendisi: Kopyayı değiştir, aslına bak.
+
+## Görev 5 · `enKucukIndeks` ve `secmeliSirala` (5 test, 14 dk)
+
+Dersin beşinci destesinin uygulaması. `takas` metodu hazır; geçen hafta Lab 11'de yazdığınız metodun aynısı.
+
+**`enKucukIndeks`**, dizinin `baslangic` numaralı kutusundan sonuna kadar olan bölümündeki en küçük değerin **indeksini** döndürüyor. Geçen haftanın `enBuyukIndeks` metodunun ikizi; iki farkı var: Karşılaştırmanın yönü ve aramanın dizinin başından değil `baslangic`'tan başlaması. İkinci teste bakın: `{4, 1, 9, 6}` dizisinde 2 numaralı kutudan başlayınca cevap 3'tür; dizinin en küçük elemanı olan 1, aranan bölümün dışında kalır.
+
+**`secmeliSirala`** diziyi yerinde sıralıyor. Gövdesi kısa: Bir döngü, her turda `enKucukIndeks` ile kalanların en küçüğünün yerini buluyor ve `takas` ile onu sıradaki kutuya getiriyor. Gövdeniz beş satırı geçiyorsa ya da içinde ikinci bir döngü varsa durun; o iç döngüyü zaten `enKucukIndeks` içinde yazdınız.
+
+Sıralamanız yanlış çıkıyorsa `secmeliSirala` içindeki döngünün sonuna geçici olarak `System.out.println(Arrays.toString(d));` satırını ekleyin ve dizinin tur tur nasıl değiştiğine bakın. Dersteki beş satırlık çıktıyla karşılaştırmak hatayı çoğu zaman ilk bakışta gösterir. İşiniz bitince bu satırı silin.
+
+## Bonus · `bakisSay`: kaç bakışta? (2 test, 8 dk)
+
+Bu labda bir metodu baştan sona, imzasıyla birlikte, kendiniz yazacağınız yer burası. `bakisSay`, ikili aramanın hedefi bulana ya da aralık boşalana kadar **kaç kutuya baktığını** döndürüyor. `ikiliAra` metodunuzun bir kopyasına bir sayaç eklemeniz yeter; tek dikkat edeceğiniz şey, hedef bulunamadığında da sayacı döndürmek.
+
+Metodu yazdıktan sonra `main`'in sonundaki yorum satırlarının başındaki `//` işaretlerini silin; toplam test sayınız 26'ya çıkacak. Testler 1.023 elemanlı bir dizi kullanıyor. Testler geçince kendinize sorun: 1.023 elemanlı dizide olmayan bir değer için neden tam 10 bakış? Dizi 2.047 elemanlı olsaydı kaç olurdu?
+
+## Ekranda kontrol: 30 saniye
+
+En alttaki satır `Sonuc: 18/24` ya da daha fazlasını gösterdiğinde lab sorumlu hocanızı çağırın. Hocanız önce sonuç satırına ve kağıdınızdaki izlemeye bakacak, sonra şu sorulardan birini soracak:
+
+- `dogrusalAra`'da `return -1;` neden döngünün içinde değil?
+- `ikiliAra`'da döngü koşulun ne ve neden öyle? Tek elemanlı dizide ne oluyor?
+- `kopyala`'da `return d;` yazsaydın hangi test kalırdı, neden?
+- `secmeliSirala` altı elemanlı bir dizide kaç tur dönüyor? Neden altı değil?
+
+Cevabınız otuz saniyeyi geçmesin. Hocanız adınızın karşısına sonucu ve anlatımınızı işleyecek; labın kaydı budur.
+
+## Bitiremediyseniz
+
+Görev 1, Görev 2 ve Görev 3'ün testlerinin geçmesi ve bir bölümü anlatmış olmanız bu lab için yeterli. Kalan görevleri evde, kendiniz için tamamlayın; gönderilecek bir şey yok. Önceliğiniz bu hafta KT3 olsun.
+
+## Bitirdiyseniz
+
+Yirmi dört testin hepsi geçtiyse kalan süreyi **KT3**'e ayırın; teslim bu Cuma 23.59. Bugün yazdığınız `dogrusalAra` metodunu portfolyo uygulamanıza taşıyabilirsiniz: Dersin yedinci destesindeki gibi döngüyü `adet`'e kadar dönecek biçimde uyarlayın, bir "ara" seçeneğine bağlayın ve bulunamadı durumunda kullanıcıya anlaşılır bir cümle gösterin. Sonra teslim öncesi üç denemeyi yapın: Hiç işlem yapmadan rapor isteyin, var olmayan bir değeri aratın, menüde olmayan bir seçenek girin. Üçünde de program çökmüyorsa push edin ve lab sorumlu hocanıza gösterin.

@@ -1,0 +1,12 @@
+// Hafta 12: ikili arama; 74 aranırken aralık her bakışta yarıya iner
+digraph Ikili {
+    charset="UTF-8";
+    node [fontname="Helvetica", fontsize=11, shape=plaintext];
+    t [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="7" color="#34466e">
+          <tr><td border="0" align="right"><font color="#6b7590">indeks</font></td><td border="0"><font color="#6b7590">0</font></td><td border="0"><font color="#6b7590">1</font></td><td border="0"><font color="#6b7590">2</font></td><td border="0"><font color="#6b7590">3</font></td><td border="0"><font color="#6b7590">4</font></td><td border="0"><font color="#6b7590">5</font></td><td border="0"><font color="#6b7590">6</font></td><td border="0"><font color="#6b7590">7</font></td></tr>
+          <tr><td border="0" align="right"><font color="#6b7590">1. bakış: 47 küçük, sağa git</font></td><td><b>11</b></td><td><b>23</b></td><td><b>35</b></td><td bgcolor="#e76f00"><font color="#ffffff"><b>47</b></font></td><td><b>59</b></td><td><b>62</b></td><td><b>74</b></td><td><b>86</b></td></tr>
+          <tr><td border="0" align="right"><font color="#6b7590">2. bakış: 62 küçük, sağa git</font></td><td bgcolor="#f2eee6"><font color="#b9b2a4">11</font></td><td bgcolor="#f2eee6"><font color="#b9b2a4">23</font></td><td bgcolor="#f2eee6"><font color="#b9b2a4">35</font></td><td bgcolor="#f2eee6"><font color="#b9b2a4">47</font></td><td><b>59</b></td><td bgcolor="#e76f00"><font color="#ffffff"><b>62</b></font></td><td><b>74</b></td><td><b>86</b></td></tr>
+          <tr><td border="0" align="right"><font color="#6b7590">3. bakış: 74 bulundu</font></td><td bgcolor="#f2eee6"><font color="#b9b2a4">11</font></td><td bgcolor="#f2eee6"><font color="#b9b2a4">23</font></td><td bgcolor="#f2eee6"><font color="#b9b2a4">35</font></td><td bgcolor="#f2eee6"><font color="#b9b2a4">47</font></td><td bgcolor="#f2eee6"><font color="#b9b2a4">59</font></td><td bgcolor="#f2eee6"><font color="#b9b2a4">62</font></td><td bgcolor="#e76f00"><font color="#ffffff"><b>74</b></font></td><td><b>86</b></td></tr>
+        </table>>];
+}

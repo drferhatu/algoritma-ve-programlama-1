@@ -1,0 +1,801 @@
+---
+week: 12
+title: "Diziler II: Ara, Kopyala, Sırala"
+topic: "Doğrusal arama, ikili arama ve taşma hatası, gerçek dizi kopyalama, metottan dizi döndürme, seçmeli sıralama, java.util.Arrays (sort, toString, copyOf, binarySearch), karşılaştırma sayısı"
+description: "Bir başkan adayına sorulan mülakat sorusuyla başlayan yedi deste: Bir dizide aranan değer nasıl bulunur, sıralı dizide bir milyar kayıt neden otuz bakışta taranır, dokuz yıl kimsenin görmediği ikili arama hatası neydi, bir dizi gerçekten nasıl kopyalanır ve geçen hafta void diye geçtiğimiz Arrays.sort'un içinde ne var. Her destede sahadan bir olay, tek cümlelik bir fikir, tek bir kod, bir mülakat sorusu ve sizin sıranız duruyor."
+module: m4
+semester: 1
+exam: false
+status: hazir
+changeNote: "Kapsüller geçen haftaki gibi deste biçiminde. KT3 teslimi gelecek Cuma, 18 Aralık 23.59."
+tags:
+  - "doğrusal arama"
+  - "ikili arama"
+  - "binary search"
+  - "taşma"
+  - "dizi kopyalama"
+  - "seçmeli sıralama"
+  - "selection sort"
+  - "Arrays.sort"
+  - "Arrays.copyOf"
+  - "mülakat"
+objectives:
+  - "Bir dizide değer arayan metodu yazar; bulunamadı durumunu -1 ile bildirir ve döngü içinde erken karar verme hatasını tanır."
+  - "Sıralı bir dizide ikili aramayı kağıtta izler ve Java'da yazar; en kötü bakış sayısını doğrusal aramayla karşılaştırır."
+  - "İkili aramadaki üç sınır kararını (döngü koşulu, aralığı daraltma, orta nokta) açıklar; orta noktayı taşmayacak biçimde hesaplar."
+  - "Takma ad ile gerçek kopyayı bellek çizimiyle ayırır; diziyi döngüyle ve Arrays.copyOf ile kopyalar, metottan dizi döndürür."
+  - "Seçmeli sıralamayı tur tur izler ve yardımcı metotlarla yazar; karşılaştırma sayısını hesaplar."
+  - "Arrays.sort, Arrays.toString, Arrays.copyOf ve Arrays.binarySearch metotlarını yerinde kullanır; bir metodun diziyi değiştirip değiştirmediğini sorgular."
+tools:
+  - "OnlineGDB (Java)"
+  - "Java Playground"
+  - "Python Tutor (Java görselleştirici)"
+  - "Gemini (sohbet modu)"
+  - "JDK 21"
+resources:
+  - title: "Java API: Arrays"
+    url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html"
+    note: "sort, toString, copyOf ve binarySearch; binarySearch'ün açıklamasındaki 'dizi sıralı olmalı' cümlesini kendi gözünüzle okuyun."
+  - title: "Think Java 2, Bölüm 7: Arrays and References"
+    url: "https://chrismayfield.github.io/ThinkJava2/ch07.html"
+    note: "Dizi kopyalama ve dizide arama bölümleri; dördüncü ve birinci destenin kitap karşılığı."
+  - title: "Joshua Bloch: Nearly All Binary Searches and Mergesorts are Broken (2006)"
+    url: "https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/"
+    note: "Üçüncü destedeki hikayenin birinci ağızdan anlatımı; kısa ve İngilizcesi sade."
+  - title: "VisuAlgo: Sıralama algoritmaları"
+    url: "https://visualgo.net/en/sorting"
+    note: "Seçmeli sıralamayı (Selection Sort) çubuklarla adım adım izleyin; beşinci destedeki tur tablosunun hareketli hali."
+  - title: "LeetCode 704: Binary Search"
+    url: "https://leetcode.com/problems/binary-search/"
+    note: "İkili aramayı sıfırdan yazma antrenmanı; mülakatların en bilinen ısınma sorusu."
+  - title: "CodingBat: Array-2"
+    url: "https://codingbat.com/java/Array-2"
+    note: "Tek döngüyle çözülen dizi soruları; geçen haftaki Array-1'in devamı."
+  - title: "Proje sayfası"
+    url: "https://drferhatu.github.io/algoritma-ve-programlama-1/proje"
+    note: "KT3 şartları; teslime bir hafta var."
+---
+
+## Derse Başlamadan Önce
+
+Geçen hafta dizilerle tanıştınız: tek bir ad, numaralı kutular, sınırda duran bir döngü ve diziyi değil adresini tutan bir değişken. Haftayı üç sözle kapatmıştık: Bir dizide belirli bir değeri arayacak, bir diziyi gerçekten kopyalayacak ve elemanlarını sıraya dizecektik. Bir de borcumuz vardı: `Arrays.sort` hiçbir şey döndürmeden dizinizi sıralıyordu ve içinde ne olduğuna bakacağımızı söylemiştik. Bugün dördünü de yapıyoruz.
+
+Bu haftanın konuları, yazılım mülakatlarının en eski ve en sevilen sorularıdır. Sebebi basit: Aramak ve sıralamak, bilgisayarların ilk günden beri en çok yaptığı iki iştir ve ikisinde de "çalışan çözüm" ile "iyi çözüm" arasındaki fark çıplak gözle görülür. Bugün aynı işi yapan iki yöntemden birinin 140 bakışta, ötekinin 8 bakışta bitirdiğini kendi elinizle sayacaksınız.
+
+Sayfa geçen haftaki gibi destelerden oluşuyor. Yanınızda kağıt ve kalem olsun; bugün bir diziyi kağıt üstünde tur tur sıralayacaksınız. Kodları çalıştırmak için [OnlineGDB](https://www.onlinegdb.com/online_java_compiler) açık dursun; hata mesajlarını da gösterdiği için bu hafta ilk tercihimiz o.
+
+## Günün Hikayesi: Başkan Adayına Mülakat Sorusu
+
+Kasım 2007'de Amerika'da başkanlık seçimine bir yıl vardı ve adaylar teknoloji şirketlerini tek tek dolaşıyordu. Illinois senatörü Barack Obama da Google'ın Kaliforniya'daki yerleşkesine geldi. Salon çalışanlarla doluydu; sahnede onu şirketin o günkü genel müdürü Eric Schmidt karşıladı.
+
+Schmidt söyleşiyi bir şakayla açtı. Google'da işe girmenin zor olduğunu, adaylara zorlu sorular sorulduğunu söyledi ve başkanlığın da bir iş başvurusu sayılabileceğini ekleyip gerçek bir mülakat sorusu sordu: Bir milyon tane 32 bitlik tam sayıyı sıralamanın en verimli yolu nedir?
+
+Salon güldü. Bir hukukçunun bu soruya vereceği cevap belliydi: Gülümseyip konuyu değiştirmek. Obama bir an durdu ve şunu söyledi: Bence kabarcık sıralaması yanlış yol olurdu.
+
+Salondaki mühendisler alkışladı, çünkü cevap doğruydu. Kabarcık sıralaması (bubble sort), sıralama öğretilirken gösterilen en basit yöntemlerden biridir ve bir milyon sayı için yapacağı karşılaştırma sayısı yüz milyarlarla ölçülür. Obama'nın bu cevabı önceden hazırlayıp hazırlamadığı bugün hâlâ tartışılır; ama o gün salondaki herkes aynı şeyi anladı: Karşılarındaki kişi, sıralamanın "nasıl yapıldığına göre" çok farklı sürdüğünü biliyordu.
+
+Bu hikayeden bugün için iki soru alıyoruz. Birincisi: Basit bir sıralama yöntemi bir milyon sayıda neden çuvallar? İkincisi: Doğru yol neydi? Beşinci destede basit bir sıralamayı kendiniz yazacak ve kaç karşılaştırma yaptığını sayacaksınız. Altıncı destede Schmidt'in sorusuna Java'nın verdiği cevabı göreceksiniz. Dersin sonunda o salonda olsaydınız siz de alkışlayanlardan olurdunuz.
+
+## Haftanın Bulmacası
+
+<Puzzle title="140 kişilik listede bir numara" kind="bulmaca">
+
+Elinizde bu dersin 140 kişilik sınıf listesi var; her satırda bir öğrenci numarası yazıyor. Size bir numara söylüyorum ve listede olup olmadığını soruyorum. Listeye her bakışınızda yalnızca **tek bir satırı** okuyabiliyorsunuz.
+
+İki dakikanız var, yanınızdaki arkadaşınızla konuşun:
+
+1. Liste karışık sıradaysa, en kötü durumda kaç satıra bakarsınız?
+2. Liste numaraya göre küçükten büyüğe sıralıysa, en kötü durumda kaç satıra bakmanız yeter? Nasıl bir yol izlersiniz?
+3. Liste 140 kişilik değil de bir milyar kişilik olsaydı ikinci sorunun cevabı kaç olurdu? Tahmininizi bir kenara yazın.
+
+<details>
+<summary>Cevap</summary>
+
+Karışık listede elinizden gelen tek şey baştan başlayıp satır satır bakmaktır. Şansınız yoksa aradığınız numara son satırdadır ya da listede hiç yoktur: **140 bakış**.
+
+Sıralı listede çok daha iyisini yapabilirsiniz. Listenin tam ortasındaki satıra bakarsınız. Aradığınız numara oradaki numaradan küçükse alt yarının tamamını, büyükse üst yarının tamamını bir bakışta elemiş olursunuz. Kalan yarıda aynı şeyi yaparsınız. 140 satır her bakışta yarıya iner: 70, 35, 17, 8, 4, 2, 1. En kötü durumda **8 bakış** yeter.
+
+Bir milyar kişilik listede cevap **30**'dur. Yanlış okumadınız: Liste yedi milyon kat büyüdü, bakış sayısı 8'den 30'a çıktı. İkinci destede bu yöntemin adını öğrenecek ve kodunu yazacaksınız; yedinci haftada sayı tahmin oyununu oynarken aslında onu çoktan kullanmıştınız.
+
+</details>
+
+</Puzzle>
+
+## Kapsüller
+
+<Deste n={1} title="Doğrusal arama: baştan başla, bulunca dur" renk="teal">
+
+<Kare tur="kanca" rakam="Bir gece" kaynak="1970'lerin başı, Bell Labs: Ken Thompson ve grep">
+
+Unix işletim sistemini yazan ekipte çalışan Doug McIlroy, bir gün Ken Thompson'a bir ihtiyaçtan söz eder: Dosyaların içinde belirli bir kelimeyi arayan küçük bir araç olsa ne iyi olurdu. Anlatılana göre Thompson "bir gece düşüneyim" der ve ertesi sabah aracı getirir. Aracın adı `grep` olur.
+
+`grep`'in yaptığı iş şaşırtıcı derecede sadedir: Dosyayı ilk satırından başlayarak okur, her satırda aradığınız şeyin geçip geçmediğine bakar, geçiyorsa satırı ekrana yazar. Elli yıl sonra bugün, dünyadaki hemen her yazılımcı günde defalarca bu aracı ya da onun torunlarını kullanır. Kod düzenleyicinizdeki "bütün dosyalarda ara" özelliği, tarayıcınızdaki Ctrl+F, telefonunuzun rehberinde yazdıkça daralan liste: Hepsinin kalbinde aynı fikir vardır. Baştan başla, sırayla bak, bulunca haber ver.
+
+Bu fikrin dizilerdeki adı **doğrusal arama**dır ve bugünkü ilk metodunuz o olacak.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Doğrusal arama dizinin başından başlar ve aradığını bulduğu anda yerini döndürür. Bulunamadı kararını ise ancak dizinin sonuna vardığında verebilir.">
+
+Bir dizide bir değeri aramak için özel bir bilgiye ihtiyacınız yoktur; geçen haftanın döngüsü yeter. `i` sıfırdan başlar, her kutuya bakılır, kutudaki değer aranan değere eşitse metot o kutunun **indeksini** döndürür ve işini bitirir. Dokuzuncu haftadan hatırlayın: `return` yalnızca değer döndürmez, metodu da o satırda bitirir. Aradığınızı üçüncü kutuda bulduysanız kalan kutulara bakmanın anlamı yoktur.
+
+Peki aranan değer dizide yoksa metot ne döndürecek? Bir indeks döndüremez, çünkü ortada bir yer yok. Programcıların yarım yüzyıllık geleneği **-1** döndürmektir: Hiçbir dizide -1 numaralı kutu olmadığı için bu değer geçerli bir indeksle karıştırılamaz ve "bulamadım" anlamına gelir. Java'nın kendi metotları da aynı geleneği izler.
+
+Bu destenin en önemli cümlesi şu: **Bulduğunuzu tek bir kutuya bakarak söyleyebilirsiniz; bulamadığınızı söylemek için bütün kutulara bakmış olmanız gerekir.** Bu yüzden `return -1;` satırı döngünün içinde değil, döngü bittikten sonra durur. Mülakat karesinde bu cümleyi unutan bir kodu inceleyeceksiniz.
+
+</Kare>
+
+<Kare tur="kod">
+
+<CodeTry title="Numara listede mi?" hint="Çıktı üç satır: 131 nerede: 3, 999 nerede: -1 ve Bulundu, indeks 2. 131 dördüncü kutuda duruyor ama indeksi 3; saymaya sıfırdan başladığımızı unutmayın." sinif>
+
+```java
+public class Main {
+
+    static int ara(int[] d, int hedef) {
+        for (int i = 0; i < d.length; i++) {
+            if (d[i] == hedef) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        int[] numaralar = {417, 203, 588, 131, 342};
+
+        System.out.println("131 nerede: " + ara(numaralar, 131));
+        System.out.println("999 nerede: " + ara(numaralar, 999));
+
+        int yer = ara(numaralar, 588);
+        if (yer == -1) {
+            System.out.println("Listede yok");
+        } else {
+            System.out.println("Bulundu, indeks " + yer);
+        }
+    }
+}
+```
+
+</CodeTry>
+
+`ara` metodunu çağıran tarafın ne yaptığına dikkat edin. Dönen değeri bir değişkene alıyor ve onu kullanmadan önce `-1` olup olmadığına bakıyor. Bu denetimi atlar ve dönen değeri doğrudan indeks olarak kullanırsanız, bulunamayan bir değer için `numaralar[-1]` yazmış olursunuz; geçen haftadan bunun nasıl bittiğini biliyorsunuz.
+
+Metot `999` için beş kutunun beşine de baktı ve ancak ondan sonra `-1` dedi. Dizide n kutu varsa doğrusal arama en kötü durumda n kutuya bakar. Beş kutuda bunu fark etmezsiniz; bir milyar kutuda fark edersiniz.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Bir stajyer, bir değerin dizide olup olmadığını söyleyen aşağıdaki metodu yazmış. Dizi 417, 203, 588 iken varMi(dizi, 417), varMi(dizi, 203) ve varMi(dizi, 588) çağrıları sırasıyla ne döndürür? Hata nerede?" kod={"static boolean varMi(int[] d, int hedef) {\n    for (int i = 0; i < d.length; i++) {\n        if (d[i] == hedef) {\n            return true;\n        } else {\n            return false;\n        }\n    }\n    return false;\n}"} kaynak="Kod inceleme sorusu; yeni başlayanların aramada en sık yaptığı hata" ipucu="Döngünün ilk turunu kağıtta izleyin. İkinci tura geçilen bir durum var mı?">
+
+Çağrılar sırasıyla `true`, `false` ve `false` döndürür. 203 ve 588 dizide olduğu halde metot onları bulamaz.
+
+Sebep `else` dalıdır. Döngünün ilk turunda `d[0]` hedefe eşitse metot `true` döndürür; eşit değilse `else` dalına girip hemen `false` döndürür. Her iki durumda da metot ilk turda biter ve döngü ikinci kutuya hiç ulaşmaz. Metodun gerçekte cevapladığı soru "hedef dizide var mı?" değil, "hedef dizinin **ilk** elemanı mı?" sorusudur.
+
+Düzeltmek için `else` dalını silmek yeter. Bir kutunun hedefe eşit olmaması yalnızca o kutu hakkında bilgi verir; "yok" kararı döngünün dışındaki `return false;` satırına aittir.
+
+Mülakatçının duymak istediği cümle fikir karesindeki cümledir: Var demek için bir örnek yeter, yok demek için hepsine bakmak gerekir. Dokuzuncu haftanın `asalMi` metodunda da, geçen haftanın `ayniMi` metodunda da aynı iskeleti gördünüz. Bu hatayı bir kez tanıyan onu bir daha yapmaz.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="Sekiz gönüllü tahtanın önünde sıraya giriyor; her birinin elinde arkası dönük bir kağıtta bir numara var. Bir arama görevlisi seçiyoruz: Soldan başlıyor ve her seferinde yalnızca bir kağıdı açtırabiliyor. Sınıf bakışları yüksek sesle sayıyor. İlk aramada numara dizide var, ikincisinde yok. İkinci aramada kaçıncı bakışta 'yok' diyebildi?" dene="Kutuyu çalıştırın. Sonra ara metodunun içine, if satırından önce bakılan indeksi yazdıran bir satır ekleyin ve 131 ile 999 için kaç bakış yapıldığını sayın. Son olarak numaralar dizisine ikinci bir 131 ekleyin: Metot hangisinin indeksini döndürüyor, neden?" istem="Java'da bir dizide doğrusal arama yapan metot bulunamadı durumunda neden -1 döndürür? 0 ya da false döndürse ne sorun çıkardı? Üç cümleyle anlat, kod yazma. Sonra bana sor: return -1 satırını döngünün içine yazarsam ne olur?" dogrula="0 döndürülemez, çünkü 0 geçerli bir indekstir ve 'ilk kutuda buldum' anlamına gelir. return -1 döngünün içine girerse metot ilk kutudan sonra pes eder; mülakat karesindeki hatanın aynısıdır. Kendiniz deneyin: Satırı döngünün içine taşıyın ve 131'i aratın." />
+
+</Deste>
+
+<Deste n={2} title="İkili arama: her bakışta yarısını ele" renk="emerald">
+
+<Kare tur="kanca" rakam="30 bakış" kaynak="Bir milyar sıralı kaydın içinde tek bir kaydı bulmak için gereken en fazla bakış">
+
+Bankanızın uygulamasına girdiğinizde, sistem milyonlarca müşteri kaydının arasından sizinkini bulur ve bunu siz parmağınızı ekrandan çekmeden yapar. Bunu milyonlarca kayda tek tek bakarak yapsaydı beklerdiniz. Yapmıyor, çünkü veritabanları kayıtları **sıralı** tutan yapılar kullanır ve sıralı bir veride aramak bambaşka bir iştir.
+
+Bulmacada gördünüz: Sıralı bir listede ortaya bakmak, kalan adayların yarısını bir hamlede eler. 140 kayıt 8 bakışta biter. Kayıt sayısını ikiye katlarsanız yalnızca **bir** bakış daha gerekir: 280 kayıt 9 bakış, 560 kayıt 10 bakış. Bu hesabı sürdürürseniz bir milyon kayıtta 20, bir milyar kayıtta 30 bakışa varırsınız. Dünyadaki herkesin sıralı bir listesinde tek bir kişiyi bulmak 33 bakıştır.
+
+Yedinci haftada sayı tahmin oyununu oynarken bu yöntemi kendiliğinizden bulmuştunuz: 1 ile 100 arasındaki sayıyı tahmin ederken 50 diyor, "daha büyük" cevabını alınca 75'e gidiyordunuz. O gün oyun oynuyordunuz; bugün aynı fikirle bir milyar kaydı tarayan metodu yazıyorsunuz.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Dizi sıralıysa ortadaki kutuya bakmak, kalan kutuların yarısını tek hamlede eler. İkili arama, aranan değerin bulunabileceği aralığı her bakışta yarıya indirir.">
+
+**İkili arama** (binary search) iki sınır tutar: `alt`, aranan değerin bulunabileceği aralığın ilk indeksi, `ust` ise son indeksidir. Başlangıçta aralık dizinin tamamıdır. Her turda aralığın ortasındaki kutuya bakılır ve üç şeyden biri olur. Ortadaki değer aranan değerse iş bitmiştir. Ortadaki değer aranandan küçükse, aranan değer ancak sağ tarafta olabilir; `alt` ortanın bir sağına taşınır. Büyükse `ust` ortanın bir soluna taşınır.
+
+<Diagram name="h12-ikili" caption="Sekiz kutuluk sıralı dizide 74 aranıyor. Turuncu kutu o turda bakılan orta kutu, soluk kutular elenmiş olanlar. Birinci bakışta dört, ikinci bakışta iki kutu eleniyor; üçüncü bakışta 74 bulunuyor." dot width="560px" />
+
+Aralık her turda küçülür. Aranan değer dizide yoksa bir noktada `alt`, `ust`'ü geçer; bu, aralıkta hiç kutu kalmadığı anlamına gelir ve metot `-1` döndürür.
+
+Bu hızın bir bedeli var ve bedel peşin ödenir: **Dizi sıralı olmak zorundadır.** Sırasız bir dizide ortadaki kutuya bakmak size hiçbir şey söylemez; aradığınız değer iki yanda da olabilir. İkili arama sırasız dizide hata vermez, çökmez; sessizce yanlış cevap verir. Sıralamanın neden bu kadar önemsendiğinin bir sebebi budur: Bir kez sıralarsınız, sonra her aramayı otuz bakışta yaparsınız.
+
+</Kare>
+
+<Kare tur="kod">
+
+Metot her bakışını ekrana yazıyor ki ne yaptığını izleyebilesiniz. Çalıştırmadan önce diyagrama bakıp 74 için hangi indekslere bakılacağını söyleyin.
+
+<CodeTry title="Ortadan böl" hint="74 için üç bakış: indeks 3 (47), indeks 5 (62), indeks 6 (74), sonra 74 nerede: 6. 40 için de üç bakış: indeks 3 (47), indeks 1 (23), indeks 2 (35), sonra 40 nerede: -1. Sekiz kutuluk dizide olmayan bir değer için bile üç bakış yetti." sinif>
+
+```java
+public class Main {
+
+    static int ikiliAra(int[] d, int hedef) {
+        int alt = 0;
+        int ust = d.length - 1;
+        int bakis = 0;
+        while (alt <= ust) {
+            int orta = (alt + ust) / 2;
+            bakis++;
+            System.out.println(bakis + ". bakis: indeks " + orta + ", deger " + d[orta]);
+            if (d[orta] == hedef) {
+                return orta;
+            }
+            if (d[orta] < hedef) {
+                alt = orta + 1;
+            } else {
+                ust = orta - 1;
+            }
+        }
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        int[] sirali = {11, 23, 35, 47, 59, 62, 74, 86};
+
+        System.out.println("74 nerede: " + ikiliAra(sirali, 74));
+        System.out.println("40 nerede: " + ikiliAra(sirali, 40));
+    }
+}
+```
+
+</CodeTry>
+
+40'ın aranışını satır satır izleyin, çünkü "bulunamadı" kararının nasıl verildiği orada görünüyor. İlk bakışta 47 görülüyor; 40 daha küçük, `ust` 2'ye iniyor. İkinci bakışta 23; 40 daha büyük, `alt` 2'ye çıkıyor. Üçüncü bakışta `alt` ve `ust` aynı kutuyu, 35'i gösteriyor; 40 daha büyük, `alt` 3'e çıkıyor. Artık `alt` 3, `ust` 2: Alt sınır üst sınırı geçti, aralık boşaldı, döngü bitti.
+
+Orta noktanın `(alt + ust) / 2` ile hesaplandığına ve tam sayı bölmesinin kesirli kısmı attığına dikkat edin: 0 ile 7'nin ortası 3 çıkıyor. Bu masum görünen satırı aklınızda tutun; bir sonraki destenin konusu o.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Elinizde bir milyon elemanlı sıralı bir dizi var. Bir değerin bu dizide olup olmadığını doğrusal aramayla ve ikili aramayla bulmak, en kötü durumda kaçar bakış gerektirir? Dizi iki milyon elemana çıkarsa bu sayılar nasıl değişir?" kaynak="Karmaşıklık sezgisini yoklayan klasik soru" ipucu="İkili arama için ters yönden düşünün: 1 kutuyu kaç kez ikiye katlarsanız bir milyonu geçersiniz?">
+
+Doğrusal arama en kötü durumda bütün kutulara bakar: **bir milyon bakış**. İkili arama her bakışta aralığı yarıya indirir; 2'yi 20 kez kendisiyle çarparsanız 1.048.576 eder ve bir milyonu geçer: **20 bakış**.
+
+Dizi iki milyona çıktığında doğrusal arama iki milyon bakışa çıkar; iş iki katına çıkmıştır. İkili arama ise 21 bakışa çıkar; iş yalnızca bir bakış artmıştır.
+
+Mülakatçı burada bir sayı değil, bir davranış duymak ister: Doğrusal aramada iş, veriyle **aynı oranda** büyür. İkili aramada veri iki katına çıktıkça iş **bir adım** büyür. Matematikte bu ikinci davranışın adı logaritmadır ve yazılımcılar bunu "log n" diye söyler. Lisede logaritmayı ne işe yarayacağını bilmeden öğrendiyseniz, cevabı bugün aldınız: Bir milyar kayıtlık sistemi ayakta tutan şey o.
+
+İyi bir aday bir cümle daha ekler: "İkili arama için dizinin sıralı olması gerekir; değilse önce sıralamanın maliyetini de hesaba katmalıyım." Tek bir arama yapacaksanız sıralamaya değmez; binlerce arama yapacaksanız fazlasıyla değer.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="Birinci destedeki sekiz gönüllü bu kez numaralarına göre küçükten büyüğe diziliyor. Arama görevlisi yine her seferinde tek bir kağıdı açtırabiliyor ama istediği kişiden başlayabiliyor. Elenen arkadaşlarınız bir adım geri çekiliyor. Sınıf bakışları sayıyor: Birinci destede kaç bakıştı, şimdi kaç? Sonra iki kişi yer değiştiriyor ve sıra bozuluyor; aynı yöntem hâlâ doğru cevabı veriyor mu?" dene="Kutuyu çalıştırın. Sonra 11'i ve 86'yı, yani iki uçtaki değeri aratın ve bakışları izleyin. Ardından dizideki 62 ile 23'ün yerini değiştirip sıralamayı bozun ve 62'yi aratın: Metot dizide duran bir değer için ne dedi?" istem="Sıralı bir dizide ikili aramayı, kalın bir sözlükte kelime arayan birinin yaptıklarına benzeterek dört cümlede anlat. Kod yazma. Sonra bana sor: 1000 elemanlı sıralı bir dizide en kötü durumda kaç bakış gerekir?" dogrula="Cevap 10'dur, çünkü 2 üzeri 10, 1024 eder ve 1000'i geçer. Bot başka bir sayı söylerse kağıtta 1000'i art arda ikiye bölün ve 1'e inene kadar kaç bölme yaptığınızı sayın." />
+
+</Deste>
+
+<Deste n={3} title="Dokuz yıl saklanan hata" renk="rose">
+
+<Kare tur="kanca" rakam="9 yıl" kaynak="Java'nın kendi ikili arama metodundaki hata; Joshua Bloch'un 2006 tarihli yazısı">
+
+Jon Bentley, yazılımcıların başucu kitaplarından Programming Pearls'ün yazarıdır ve yıllarca profesyonel programcılara aynı deneyi yaptırmıştır: İkili aramayı anlatır, yazmaları için birkaç saat verir, sonra kodları inceler. Kendi anlatımına göre programcıların yaklaşık yüzde doksanı hatalı kod teslim eder. Aynı kitapta bir tarih bilgisi de vardır: İkili arama fikri ilk kez 1946'da yayımlanmış, hatasız çalışan ilk sürümü ise ancak 1962'de yazılabilmiştir.
+
+Bentley'nin Carnegie Mellon'daki öğrencilerinden biri Joshua Bloch'tu. Bloch yıllar sonra Java'nın standart kütüphanesini yazan ekibe girdi ve `Arrays.binarySearch` metodunu, hocasının kitapta doğruluğunu adım adım gösterdiği koddan uyarlayarak yazdı. Metot milyonlarca programda yıllarca sorunsuz çalıştı.
+
+2006'da Bloch bir yazı yayımladı. Başlığı kabaca şöyleydi: Neredeyse bütün ikili aramalar bozuk. Kendi yazdığı metotta, hocasının kitabındaki kodda ve dünyadaki sayısız kopyasında aynı hata vardı ve yaklaşık dokuz yıldır kimse fark etmemişti. Hata tek bir satırdaydı ve o satırı bir önceki destede siz de yazdınız.
+
+</Kare>
+
+<Kare tur="fikir" fikir="İkili aramanın fikri bir cümledir, ama doğruluğu üç küçük karara bağlıdır: Döngü ne zaman biter, aralık nasıl daralır ve orta nokta nasıl hesaplanır.">
+
+Hatalı satır şuydu: `int orta = (alt + ust) / 2;`
+
+Üçüncü haftadan hatırlayın: `int` tipinin tutabildiği en büyük sayı 2.147.483.647'dir ve bu sınır aşıldığında sayı hata vermeden eksiye döner; buna **taşma** demiştik. Dizi küçükken `alt + ust` bu sınırın yanına bile yaklaşmaz. Ama dizide bir milyardan fazla eleman varsa ve aranan değer sona yakınsa, `alt` ile `ust`'ün toplamı sınırı aşar, eksi bir sayıya döner, ikiye bölünür ve ortaya eksi bir indeks çıkar. Programın sonu geçen haftadan tanıdığınız mesajdır: `ArrayIndexOutOfBoundsException`.
+
+Hata dokuz yıl görünmedi, çünkü 1990'larda kimsenin belleğine bir milyar elemanlı dizi sığmıyordu. Veriler büyüdü ve hata ortaya çıktı. Düzeltme, aynı sayıyı toplamadan hesaplamaktır: `int orta = alt + (ust - alt) / 2;`. Aradaki farkın yarısını alt sınıra eklersiniz; hiçbir ara sonuç `ust`'ten büyük olamaz.
+
+Öteki iki karar da aynı titizliği ister. Döngü koşulu `alt <= ust` olmalıdır, çünkü ikisi eşitken aralıkta hâlâ bakılmamış bir kutu vardır. Aralık `orta + 1` ve `orta - 1` ile daraltılmalıdır, çünkü ortadaki kutuya zaten bakılmıştır; onu aralıkta bırakırsanız döngü sonsuza kadar dönebilir. Geçen hafta CrowdStrike hikayesinde söylediğimiz şey burada bir kez daha doğrulanıyor: Testlerin geçmesi ve kodun yıllardır çalışması, doğru olduğunu kanıtlamaz.
+
+</Kare>
+
+<Kare tur="kod">
+
+Bir milyar elemanlı dizi oluşturmanıza gerek yok; hatayı iki sayıyla görebilirsiniz. Çalıştırmadan önce tahmin edin: Bir buçuk milyar ile iki milyarın ortası kaç çıkar?
+
+<CodeTry title="Ortayı bulurken taşmak" hint="Çıktı: alt + ust: -794967296, Hatali orta: -397483648 ve Dogru orta: 1750000000. İki pozitif sayının toplamı eksi çıktı; int'in tavanı aşıldı ve sayı öbür uçtan geri geldi." sinif>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        int alt = 1500000000;
+        int ust = 2000000000;
+
+        int hatali = (alt + ust) / 2;
+        int dogru = alt + (ust - alt) / 2;
+
+        System.out.println("alt + ust: " + (alt + ust));
+        System.out.println("Hatali orta: " + hatali);
+        System.out.println("Dogru orta: " + dogru);
+    }
+}
+```
+
+</CodeTry>
+
+Program hiçbir hata mesajı vermedi; yalnızca yanlış bir sayı yazdı. Taşmanın tehlikesi budur: Sessizdir. Hatalı orta nokta bir dizinin indeksi olarak kullanıldığı anda Java sizi durdurur; ama o ana kadar program her şey yolundaymış gibi çalışır.
+
+Bundan sonra ikili arama yazarken orta noktayı ikinci satırdaki gibi hesaplayın. Ödevlerinizdeki dizilerde iki yazım aynı sonucu verir; fark, doğru alışkanlığı ilk günden edinmenizdir. Bir mülakatta bu satırı doğru yazıp sebebini bir cümleyle söyleyen aday, konuyu ezberlemediğini göstermiş olur.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Aşağıdaki ikili arama metodu derleniyor ve denenen ilk örnekte doğru çalışıyor. 11, 23, 35 dizisinde 23'ü buluyor. Aynı dizide 35'i ve 11'i ararsanız ne döndürür? Hata nerede?" kod={"static int ikiliAra(int[] d, int hedef) {\n    int alt = 0;\n    int ust = d.length - 1;\n    while (alt < ust) {\n        int orta = alt + (ust - alt) / 2;\n        if (d[orta] == hedef) {\n            return orta;\n        }\n        if (d[orta] < hedef) {\n            alt = orta + 1;\n        } else {\n            ust = orta - 1;\n        }\n    }\n    return -1;\n}"} kaynak="LeetCode 704 (Binary Search) çözümlerinde en sık yapılan hata" ipucu="35'i ararken ilk turdan sonra alt ve ust kaç oluyor? Döngü bir tur daha dönüyor mu?">
+
+Metot 23 için `1` döndürür ve doğrudur. 35 ve 11 için `-1` döndürür; ikisi de dizide olduğu halde bulunamaz.
+
+35'in aranışını izleyin. Başta `alt` 0, `ust` 2; orta 1 ve orada 23 var. 35 daha büyük, `alt` 2 olur. Şimdi `alt` da `ust` da 2'dir ve aralıkta tam bir kutu kalmıştır: 35'in durduğu kutu. Ama döngü koşulu `alt < ust` olduğu için `2 < 2` yanlıştır, döngü o kutuya bakmadan biter. Doğrusu `alt <= ust`.
+
+Bu hata sinsi bir hatadır, çünkü metot çoğu değeri bulur; yalnızca aralık tek kutuya indiğinde o son kutuyu atlar. Tek elemanlı bir dizide hiçbir şeyi bulamaz. Geçen hafta dizi sorularında sınayacağınız dört durumu saymıştık: boş dizi, tek elemanlı dizi, ilk eleman, son eleman. Bu metodu o dört durumla sınayan biri hatayı bir dakikada yakalar.
+
+Antrenman için [LeetCode 704](https://leetcode.com/problems/binary-search/) tam bu metodu ister. Çözümünüzü göndermeden önce dört sınır durumunu kendiniz deneyin.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="Bentley'nin deneyini küçük ölçekte yapıyoruz. Ekranı kapatın; beş dakikanız var ve ikili aramayı kağıda, ezberden yazıyorsunuz. Süre bitince kağıdınızı yanınızdaki arkadaşınızla değiştiriyorsunuz ve o, tek elemanlı bir diziyle kodunuzu kağıt üstünde çalıştırıyor. Kaç kişinin kodu ilk seferde doğru çıktı? Sınıfın oranını Bentley'nin yüzde onuyla karşılaştırıyoruz." dene="Kutuyu çalıştırın. Sonra alt ve ust değerlerini 1000000000 ve 1200000000 yapın: Toplam taştı mı? Taşmanın başladığı yeri bulmak için ust'ü yavaş yavaş büyütün. Son olarak ikinci destedeki ikiliAra metodunda orta satırını taşmayan biçimiyle değiştirip aynı çıktıyı aldığınızı görün." istem="Aşağıdaki ikili arama metodunu İNCELE ama düzeltme ve yeniden yazma. Yalnızca şu üç soruyu cevapla: Döngü koşulu tek elemanlı dizide doğru çalışır mı, aralık her turda gerçekten küçülüyor mu, orta nokta hesabı çok büyük dizilerde taşar mı? [KOD]" dogrula="Botun her cevabını kendi gözünüzle sınayın: Tek elemanlı diziyi kağıtta izleyin, alt ve ust'ün her turda değiştiğini görün, orta satırında toplama olup olmadığına bakın. Bot 'kod doğru' dediyse bile dört sınır durumunu çalıştırmadan inanmayın; Bloch'un kodu dokuz yıl boyunca herkese doğru görünmüştü." />
+
+</Deste>
+
+<Deste n={4} title="Gerçek kopya: yeni dizi, yeni kutular" renk="violet">
+
+<Kare tur="kanca" rakam="41 bayt" kaynak="Git'te yeni bir dalın diskte kapladığı yer">
+
+Dönem başından beri portfolyonuzu Git ile saklıyorsunuz. Büyük projelerde yazılımcılar yeni bir özelliğe başlarken bir **dal** (branch) açar: Projenin, ana sürüme dokunmadan üstünde çalışabilecekleri ayrı bir kolu. Milyonlarca satırlık bir projede dal açmak göz açıp kapayıncaya kadar sürer ve diskte neredeyse hiç yer tutmaz.
+
+Sebebi, Git'in dal açarken projeyi kopyalamamasıdır. Bir dal, içinde kırk karakterlik bir kimlik numarası yazan minicik bir dosyadır; satır sonu işaretiyle birlikte 41 bayt eder. O numara, projenin belirli bir anını gösteren bir adrestir. Geçen haftanın diliyle söylersek: Dal bir kopya değil, bir **takma addır**.
+
+Adresi kopyalamak hızlı ve ucuzdur; Java'nın `b = a` satırında diziyi değil adresi kopyalamasının sebebi de budur. Ama bazen gerçekten ikinci bir nüshaya ihtiyacınız olur: Aslına dokunmadan üstünde değişiklik yapabileceğiniz, bağımsız bir kopyaya. Geçen hafta dördüncü destenin sonunda bunu nasıl yapacağınızı sormuş ve cevabı bu haftaya bırakmıştık.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Bir diziyi gerçekten kopyalamak için aynı boyda yeni bir dizi oluşturur ve elemanları tek tek aktarırsınız. Atama işareti yalnızca adresi kopyalar.">
+
+Geçen haftanın resmini hatırlayın: `int[] takmaAd = asil;` satırından sonra bellekte hâlâ tek bir dizi vardır ve iki değişken onu gösterir. Gerçek bir kopya için bellekte **ikinci bir dizinin** oluşması gerekir ve Java'da yeni dizi oluşturmanın yolu `new`'dur. Önce aslıyla aynı boyda boş bir dizi oluşturursunuz, sonra bir döngüyle her kutunun değerini karşısındaki kutuya yazarsınız.
+
+<Diagram name="h12-kopya" caption="asil ve takmaAd aynı diziyi gösteriyor; takmaAd üzerinden yazılan 0, asıl dizinin son kutusuna yazıldı. kopya ise kendi dizisini gösteriyor; onun ilk kutusuna yazılan 0, asıl dizideki 72'ye dokunmadı." dot width="500px" />
+
+Bu iş o kadar sık yapılır ki Java hazır bir metot sunar: `Arrays.copyOf(asil, asil.length)`, aslın elemanlarını taşıyan yepyeni bir dizi oluşturup adresini döndürür. İkinci parametre yeni dizinin boyudur; aslından kısa verirseniz baştan o kadar elemanı alır.
+
+Burada yeni bir şey daha oluyor: **Bir metot dizi döndürebilir.** Dönüş tipine `int[]` yazarsınız, metot içeride `new` ile bir dizi oluşturur ve `return` ile adresini verir. Onuncu haftada metodun yerel değişkenlerinin metot bitince yok olduğunu öğrenmiştiniz; dizi yok olmaz. Yok olan, adresi tutan yerel değişkendir. Adres çağırana döndürüldüğü için dizi yaşamaya devam eder.
+
+</Kare>
+
+<Kare tur="kod">
+
+Aynı diziden üç değişken türetiyoruz: bir takma ad, elle yazılmış bir kopya ve hazır metotla alınmış bir kopya. Çalıştırmadan önce iki çıktı satırını tahmin edin.
+
+<CodeTry title="Takma ad mı, kopya mı?" hint="Çıktı: Kopyalar degisti, asil: [72, 45, 88] ve Takma ad degisti, asil: [72, 45, 0]. İki kopyaya yazılan sıfırlar asıl diziye ulaşmadı; takma ada yazılan sıfır doğrudan asıl diziye yazıldı." sinif>
+
+```java
+import java.util.Arrays;
+
+public class Main {
+
+    static int[] kopyala(int[] d) {
+        int[] yeni = new int[d.length];
+        for (int i = 0; i < d.length; i++) {
+            yeni[i] = d[i];
+        }
+        return yeni;
+    }
+
+    public static void main(String[] args) {
+        int[] asil = {72, 45, 88};
+
+        int[] takmaAd = asil;
+        int[] kopya = kopyala(asil);
+        int[] hazir = Arrays.copyOf(asil, asil.length);
+
+        kopya[0] = 0;
+        hazir[1] = 0;
+        System.out.println("Kopyalar degisti, asil: " + Arrays.toString(asil));
+
+        takmaAd[2] = 0;
+        System.out.println("Takma ad degisti, asil: " + Arrays.toString(asil));
+    }
+}
+```
+
+</CodeTry>
+
+Bu kutuda iki yeni araç var. Birincisi `kopyala` metodunun imzası: `static int[] kopyala(int[] d)`. Dönüş tipi bir dizi; metot içeride oluşturduğu dizinin adresini döndürüyor ve `main` onu `kopya` değişkenine alıyor.
+
+İkincisi `Arrays.toString`. Geçen hafta bir diziyi doğrudan yazdırdığınızda `[I@` ile başlayan bir etiket görmüştünüz ve içini görmek için döngü yazmanız gerektiğini söylemiştik. `Arrays.toString(asil)` o döngüyü sizin yerinize yazar ve diziyi köşeli parantez içinde, virgüllerle ayrılmış bir yazıya çevirir. Bundan sonra hata ayıklarken en çok kullanacağınız satırlardan biri bu olacak. Dosyanın en üstündeki `import java.util.Arrays;` satırını unutmayın; `Scanner` gibi `Arrays` de çağırılmadan gelmez.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Bir ekip arkadaşınız, sunucunun yanıt sürelerinin ortancasını (medyan) bulan aşağıdaki metodu yazmış. Metot doğru değeri döndürüyor. Yine de kod incelemesinde geri çevirdiniz. Neden?" kod={"static int ortanca(int[] d) {\n    Arrays.sort(d);\n    return d[d.length / 2];\n}\n\n// main icinde:\nint[] sure = {42, 17, 65, 8, 30};\nSystem.out.println(ortanca(sure));\nSystem.out.println(sure[0]);"} kaynak="Kod inceleme sorusu: yan etki" ipucu="İkinci println ne yazar? Çağıran kişi, adı ortanca olan bir metottan bunu bekler miydi?">
+
+Program önce `30`, sonra `8` yazar. Ortanca doğru; ama `sure[0]` artık 42 değil, 8.
+
+Geçen hafta beşinci destede öğrendiniz: Metoda dizinin adresi gider ve metot dizinin içini değiştirebilir. `Arrays.sort(d)` çağıranın dizisini sıralar. Yanıt süreleri geliş sırasıyla tutuluyorsa o sıra geri gelmeyecek biçimde kaybolmuştur. Adı `ortanca` olan bir metottan kimse dizisinin karıştırılmasını beklemez; bu tür beklenmedik değişikliğe **yan etki** denir ve bulunması en zor hataların kaynağıdır, çünkü hata, hatalı satırdan çok uzakta, bambaşka bir yerde ortaya çıkar.
+
+Düzeltme bu destenin konusu: Önce kopyala, sonra kopyayı sırala.
+
+```java
+static int ortanca(int[] d) {
+    int[] kopya = Arrays.copyOf(d, d.length);
+    Arrays.sort(kopya);
+    return kopya[kopya.length / 2];
+}
+```
+
+Bu sürüm de `30` döndürür ve `sure[0]` 42 olarak kalır. Mülakatçının duymak istediği kural şudur: **Bir metot, kendisine verilen diziyi değiştirecekse bunu adıyla söylemelidir; söylemiyorsa bir kopya üstünde çalışmalıdır.**
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="Tahtaya üç kutuluk bir dizi çiziyoruz ve bir gönüllü ona iple bağlanıyor: asil. İkinci gönüllü aynı diziye ikinci bir iple bağlanıyor: takmaAd. Üçüncü gönüllü tahtanın öbür ucuna yeni bir dizi çiziyor, sayıları tek tek oraya aktarıyor ve kendi dizisine bağlanıyor: kopya. Sınıf komut veriyor: 'kopya, ilk kutuna 0 yaz', 'takmaAd, son kutuna 0 yaz'. Her komuttan sonra asil'e soruyoruz: Senin dizinde ne yazıyor?" dene="Kutuyu çalıştırın. Sonra aynı kodu Python Tutor'un Java sayfasında adım adım ilerletin: Kaç dizi oluştu, hangi değişken hangisini gösteriyor? Son olarak Arrays.copyOf'un ikinci parametresini 2 ve 5 yapıp hazir dizisini yazdırın: Kısa kopya neyi attı, uzun kopyanın fazla kutularında ne var?" istem="Java'da bir dizinin gerçek kopyasını almanın iki yolunu göster: döngüyle ve Arrays.copyOf ile. Sonra bana sor: int[] b = a; satırı neden kopya sayılmaz ve bir kopyanın gerçek olduğunu tek bir denemeyle nasıl anlarım?" dogrula="Sınama hep aynıdır: Kopyanın bir kutusunu değiştirin ve aslını yazdırın. Asıl değişmediyse kopya gerçektir. Botun verdiği her iki yolu da OnlineGDB'de bu denemeden geçirin." />
+
+</Deste>
+
+<Deste n={5} title="Seçmeli sıralama: en küçüğü bul, öne al" renk="amber">
+
+<Kare tur="kanca" rakam="Yüzde 25" kaynak="1960'larda bilgisayarların çalışma süresinin sıralamaya giden payı; Donald Knuth'un aktardığı üretici tahmini">
+
+Donald Knuth, bilgisayar biliminin en ünlü kitap dizisinin yazarıdır ve dizinin üçüncü cildinin tamamını iki konuya ayırmıştır: sıralamak ve aramak. Kitabın başında bir tahmin aktarır: 1960'larda bilgisayar üreticileri, sattıkları makinelerin çalışma süresinin dörtte birinden fazlasının sıralamaya harcandığını hesaplamıştır. Dünyanın en pahalı makineleri, zamanlarının dörtte birinde bir şeyleri sıraya diziyordu.
+
+Sebebini ikinci destede gördünüz: Sıralı veri, hızlı arama demektir. Ama sıralamanın işi bununla bitmez. Bir sınıf listesini sıraladığınızda en yüksek not, en düşük not ve ortanca kendiliğinden ortaya çıkar; aynı numaranın iki kez yazılıp yazılmadığını görmek için yan yana duranlara bakmak yeter. Bir alışveriş sitesindeki "fiyata göre sırala" düğmesi, sosyal medyadaki akışınız, telefonunuzdaki rehber: Ekranda gördüğünüz hemen her liste bir sıralamadan geçmiştir.
+
+Sıralamanın onlarca yöntemi vardır. Bugün, bir insanın masadaki kartları sıralarken kendiliğinden bulacağı kadar doğal olanını yazıyorsunuz.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Seçmeli sıralama her turda kalan elemanların en küçüğünü bulur ve onu sıradaki yere koyar. Her tur bir elemanı kesin yerine oturtur.">
+
+Masaya karışık dizilmiş altı kart düşünün. Hepsine bakar, en küçüğünü bulur ve en soldaki kartla yerini değiştirirsiniz. Artık en soldaki kart doğru yerindedir ve ona bir daha dokunmazsınız. Sonra kalan beş kartın en küçüğünü bulur, soldan ikinci kartla değiştirirsiniz. Her turda sıralı kısım bir kart büyür, karışık kısım bir kart küçülür. Altı kart için beş tur yeter; beşinci turdan sonra geriye kalan tek kart zaten en büyüğüdür.
+
+Bu yöntemin adı **seçmeli sıralama**dır (selection sort) ve onu yazmak için gereken iki parçayı geçen hafta yazdınız. Birincisi en küçüğü bulmak: Geçen haftanın `enBuyuk` kalıbının ikizi, yalnızca bu kez değeri değil **indeksini** arıyorsunuz ve dizinin başından değil, sıradaki yerden başlıyorsunuz. İkincisi iki kutunun yerini değiştirmek: Beşinci destede yazdığınız `takas` metodu.
+
+Dokuzuncu haftada büyük bir işi küçük metotlara bölmeyi öğrenmiştiniz. Seçmeli sıralama bunun güzel bir örneği: Sıralama metodunun kendisi üç satırlık bir döngüye iner, çünkü zor işleri iki yardımcı metot üstlenir. Sıralama metodu `void`'dir; geçen hafta öğrendiğiniz gibi, diziyi yerinde değiştirir.
+
+</Kare>
+
+<Kare tur="kod">
+
+Metot her turun sonunda diziyi yazdırıyor. Çalıştırmadan önce kağıdınıza `72 45 88 60 95 31` yazın ve ilk iki turu elle yapın.
+
+<CodeTry title="Tur tur sıralama" hint="Beş satır çıkar. 1. tur: [31, 45, 88, 60, 95, 72]; 2. tur aynı kalır, çünkü 45 zaten yerindedir; 3. tur: [31, 45, 60, 88, 95, 72]; 4. tur: [31, 45, 60, 72, 95, 88]; 5. tur: [31, 45, 60, 72, 88, 95]." sinif>
+
+```java
+import java.util.Arrays;
+
+public class Main {
+
+    static void takas(int[] d, int i, int j) {
+        int gecici = d[i];
+        d[i] = d[j];
+        d[j] = gecici;
+    }
+
+    static int enKucukIndeks(int[] d, int baslangic) {
+        int yer = baslangic;
+        for (int i = baslangic + 1; i < d.length; i++) {
+            if (d[i] < d[yer]) {
+                yer = i;
+            }
+        }
+        return yer;
+    }
+
+    static void secmeliSirala(int[] d) {
+        for (int i = 0; i < d.length - 1; i++) {
+            int yer = enKucukIndeks(d, i);
+            takas(d, i, yer);
+            System.out.println((i + 1) + ". tur: " + Arrays.toString(d));
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] notlar = {72, 45, 88, 60, 95, 31};
+        secmeliSirala(notlar);
+    }
+}
+```
+
+</CodeTry>
+
+Çıktıyı satır satır okuyun:
+
+```
+1. tur: [31, 45, 88, 60, 95, 72]
+2. tur: [31, 45, 88, 60, 95, 72]
+3. tur: [31, 45, 60, 88, 95, 72]
+4. tur: [31, 45, 60, 72, 95, 88]
+5. tur: [31, 45, 60, 72, 88, 95]
+```
+
+Birinci turda en küçük eleman olan 31 dizinin sonundaydı; baştaki 72 ile yer değiştirdi. İkinci turda hiçbir şey değişmemiş görünüyor: Kalanların en küçüğü 45'ti ve zaten sıradaki yerde duruyordu; metot onu kendisiyle takas etti. Her satırda soldan itibaren bir eleman daha yerine oturuyor.
+
+`secmeliSirala` içindeki döngünün `d.length - 1`'e kadar döndüğüne dikkat edin. Altı elemanlı dizide beş tur yeterlidir; altıncı tur, tek başına kalmış son elemanı kendisiyle karşılaştırmak olurdu.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Seçmeli sıralama altı elemanlı bir diziyi sıralarken toplam kaç karşılaştırma yapar? Dizi baştan sıralı verilmiş olsaydı bu sayı değişir miydi?" kaynak="Algoritma analizi mülakatlarının ısınma sorusu" ipucu="Karşılaştırmalar enKucukIndeks metodundaki if satırında yapılıyor. Birinci turda o satır kaç kez çalışır, ikinci turda kaç kez?">
+
+Birinci turda sıradaki eleman kalan beş elemanla karşılaştırılır: 5 karşılaştırma. İkinci turda 4, sonra 3, 2 ve 1. Toplam **15**.
+
+Dizi baştan sıralı olsaydı sayı yine **15** olurdu. Seçmeli sıralama dizinin durumuna bakmaz; her turda kalanların hepsini gözden geçirmeden en küçüğün hangisi olduğundan emin olamaz. Birinci destenin cümlesi burada da geçerli: "Daha küçüğü yok" demek için hepsine bakmış olmanız gerekir.
+
+Genel kural şöyle çıkar: n elemanlı dizi için karşılaştırma sayısı (n - 1) + (n - 2) + ... + 1, yani n çarpı (n - 1) bölü 2'dir. Altı eleman için 6 çarpı 5 bölü 2, on beş eder. Bu formüldeki asıl haber n'nin **kendisiyle çarpılmasıdır**: Eleman sayısı on katına çıkınca iş yaklaşık yüz katına çıkar.
+
+İyi bir aday yöntemin iyi yanını da söyler: Seçmeli sıralama çok az **takas** yapar; her turda en fazla bir tane, toplamda en fazla n - 1. Yazmanın pahalı, okumanın ucuz olduğu durumlarda bu bir üstünlüktür. Büyük dizilerde ise karşılaştırma sayısı onu kullanılmaz kılar; bir sonraki destede bunun ne demek olduğunu sayıyla göreceksiniz.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="Altı gönüllü ellerinde birer notla karışık sırada diziliyor. Bir 'el' görevlisi seçiyoruz: Her turda kalanların üstünden yürüyüp en küçüğü buluyor ve sıradaki kişiyle yer değiştirtiyor; yerine oturan arkadaşınız bir adım öne çıkıyor. Sınıfın yarısı karşılaştırmaları, öbür yarısı takasları sayıyor. Sonra aynı altı kişi baştan sıralı diziliyor ve her şeyi tekrarlıyoruz: Hangi sayı değişti, hangisi değişmedi?" dene="Kutuyu çalıştırın. Sonra enKucukIndeks içindeki küçüktür işaretini büyüktür yapın ve çıktıya bakın: Dizi hangi sırada dizildi? Ardından işareti geri alın ve diziyi baştan sıralı verin: Kaç tur yazıldı, kaçında dizi değişti?" istem="Seçmeli sıralamayı (selection sort) 72, 45, 88, 60, 95, 31 dizisi üstünde tur tur göster: Her turda hangi eleman en küçük seçildi, hangi iki kutu takas edildi ve dizi ne hale geldi? Kod yazma, yalnızca tabloyu ver." dogrula="Botun tablosunu kod kutusunun beş satırlık çıktısıyla karşılaştırın; her tur birebir aynı olmalı. Farklıysa bot büyük olasılıkla başka bir yöntemi, örneğin kabarcık sıralamasını anlatıyordur. Yapay zeka araçları adım adım iz sürmede sık sık hata yapar; bu yüzden elinizde gerçek çıktı olması önemlidir." />
+
+</Deste>
+
+<Deste n={6} title="Arrays.sort'un içi: aynı iş, farklı fatura" renk="brand">
+
+<Kare tur="kanca" rakam="500 milyar" kaynak="Bir milyon sayıyı seçmeli sıralamayla dizmek için gereken karşılaştırma sayısı">
+
+Günün hikayesine dönüyoruz. Schmidt bir milyon sayıyı sıralamanın en verimli yolunu sormuştu ve Obama kabarcık sıralamasının yanlış yol olduğunu söylemişti. Artık bunun neden doğru olduğunu hesaplayabilirsiniz.
+
+Bir önceki destenin formülünü alın: n çarpı (n - 1) bölü 2. Bir milyon eleman için sonuç 499.999.500.000 eder: yarım trilyon, yani beş yüz milyar karşılaştırma. Kabarcık sıralaması da aynı ailedendir ve aynı büyüklükte iş yapar. Saniyede bir milyar karşılaştırma yapabilen bir bilgisayar bile bu işle dakikalarca uğraşır.
+
+İyi sıralama yöntemleri aynı diziyi yaklaşık yirmi milyon karşılaştırmayla sıralar. Aradaki fark yirmi beş bin kattır. Aynı bilgisayar, aynı dizi, aynı sonuç; biri göz açıp kapayana kadar biter, öteki çay demleyecek kadar zaman bırakır. O gün salondaki mühendislerin alkışladığı şey buydu: Yazılımda **nasıl** yaptığınız, **neyle** yaptığınızdan çoğu zaman daha önemlidir.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Aynı işi yapan iki yöntemin yaptığı iş miktarı binlerce kat farklı olabilir. Gerçek programlarda diziyi Java'nın hazır metotlarıyla sıralar ve ararsınız; kendi yazdıklarınız onların nasıl çalıştığını anlamanız içindir.">
+
+Geçen hafta `Arrays.sort`'un dönüş tipinin `void` olduğunu görmüş ve içine bakmaya söz vermiştik. İçinde, bugün yazdığınız seçmeli sıralamanın çok daha kurnaz bir akrabası var.
+
+Java, `int` dizilerini **quicksort** ailesinden bir yöntemle sıralar. Quicksort'u 1960 dolaylarında Tony Hoare bulmuştu; geçen hafta `null` için sahneden özür dileyen aynı kişi. Fikri ikili aramayla akrabadır: Diziyi her adımda parçalara böler ve parçaları ayrı ayrı sıralar; bölerek ilerlediği için iş miktarı n'nin karesiyle değil, çok daha yavaş büyür. Java'nın bugün kullandığı sürüm 2009'da Vladimir Yaroslavskiy'nin önerdiği çift eksenli quicksort'tur ve Java 7'den beri kütüphanededir. Nasıl çalıştığını bu dönem yazmayacaksınız; ileriki yıllarda alacağınız Veri Yapıları dersinin konusu.
+
+Bundan çıkan pratik kural açık: Gerçek bir programda diziyi sıralamak için kendi sıralamanızı yazmazsınız, `Arrays.sort` çağırırsınız. Sıralı dizide aramak için de `Arrays.binarySearch` hazırdır; üçüncü destede hikayesini dinlediğiniz metot. Peki bugün neden elle yazdınız? Çünkü hazır metodu doğru kullanmak, içinde ne olduğunu bilmeyi gerektirir. `binarySearch`'ün sırasız dizide neden yanlış cevap verdiğini, `sort`'un dizinizi neden değiştirdiğini ve yüz bin elemanlı bir dizide iç içe iki döngünün neden yavaşladığını artık biliyorsunuz. Mülakatlar da tam bunu yoklar.
+
+</Kare>
+
+<Kare tur="kod">
+
+Önce seçmeli sıralamanın kaç karşılaştırma yaptığını üç farklı boy için sayıyoruz; metot sıralama yapmıyor, yalnızca iç içe döngülerin kaç kez döndüğünü sayıyor. Sonra aynı işi Java'nın hazır metotlarına bırakıyoruz.
+
+<CodeTry title="On kat eleman, yüz kat iş" hint="Çıktı: 140 eleman: 9730, 1400 eleman: 979300, 14000 eleman: 97993000, sonra [31, 45, 60, 72, 88, 95] ve 88 nerede: 4. İlk üç satırı birbirine bölün: Eleman sayısı her seferinde on katına çıkıyor, iş yaklaşık yüz katına." sinif>
+
+```java
+import java.util.Arrays;
+
+public class Main {
+
+    static long karsilastirmaSay(int n) {
+        long sayac = 0;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = i + 1; j < n; j++) {
+                sayac++;
+            }
+        }
+        return sayac;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("140 eleman: " + karsilastirmaSay(140));
+        System.out.println("1400 eleman: " + karsilastirmaSay(1400));
+        System.out.println("14000 eleman: " + karsilastirmaSay(14000));
+
+        int[] notlar = {72, 45, 88, 60, 95, 31};
+        Arrays.sort(notlar);
+        System.out.println(Arrays.toString(notlar));
+        System.out.println("88 nerede: " + Arrays.binarySearch(notlar, 88));
+    }
+}
+```
+
+</CodeTry>
+
+İlk üç satır bu destenin fikrini sayıya döküyor. Bu sınıfın 140 kişilik listesini seçmeli sıralamayla dizmek 9.730 karşılaştırma ister; bilgisayar bunu fark etmezsiniz bile. Bir fakültenin 1.400 kişilik listesi 979.300, bir üniversitenin 14.000 kişilik listesi 97.993.000 karşılaştırma ister. Liste yüz kat büyüdü, iş on bin kat büyüdü. Sayacın tipinin `long` olmasının sebebi de bu: Biraz daha büyük bir n'de sonuç `int`'e sığmaz ve üçüncü destedeki taşma sizi bulur.
+
+Son üç satırda bugün elle yazdığınız üç şeyin hazır halleri duruyor: `Arrays.sort` sıralıyor, `Arrays.toString` yazdırıyor, `Arrays.binarySearch` arıyor. `binarySearch`'ü `sort`'tan **sonra** çağırdığımıza dikkat edin; sırasız dizide çağırsaydık sonuca güvenemezdik. Bir ayrıntı daha: Bu metot bulamadığı değer için her zaman `-1` döndürmez, **eksi bir sayı** döndürür. Sonucu `== -1` ile değil, `< 0` ile sınayın.
+
+</Kare>
+
+<Kare tur="mulakat">
+
+<Mulakat soru="Bir öğrenci numaraları dizisinde aynı numaranın iki kez yazılıp yazılmadığını söyleyen bir metot yazın. İç içe iki döngüyle çözmek kolay; daha az işle çözebilir misiniz?" kaynak="LeetCode 217 (Contains Duplicate); teknik mülakatların en sık sorulan ilk on sorusundan" ipucu="Dizi sıralı olsaydı, birbirinin aynısı olan iki numara dizide nerede dururdu?">
+
+İlk akla gelen çözüm her elemanı kendisinden sonraki bütün elemanlarla karşılaştırmaktır. Doğrudur, ama kod kutusunda saydığınız iştir: 14.000 numara için yaklaşık yüz milyon karşılaştırma.
+
+Daha iyisi sıralamadan yararlanır. Sıralı bir dizide aynı olan iki değer **yan yana** durmak zorundadır. Diziyi sıralar, sonra tek bir döngüyle her elemanı bir öncekiyle karşılaştırırsınız:
+
+```java
+static boolean tekrarVarMi(int[] d) {
+    int[] kopya = Arrays.copyOf(d, d.length);
+    Arrays.sort(kopya);
+    for (int i = 1; i < kopya.length; i++) {
+        if (kopya[i] == kopya[i - 1]) {
+            return true;
+        }
+    }
+    return false;
+}
+```
+
+Bu metotta bugünün üç dersi bir arada duruyor. Önce kopya alınıyor, çünkü adı `tekrarVarMi` olan bir metot çağıranın dizisini sıralamamalı; dördüncü destenin kuralı. Döngü 1'den başlıyor, çünkü ilk elemanın bir öncesi yok; `i - 1` ile sınırın dışına çıkmamak geçen haftanın dersi. Ve "tekrar yok" kararı döngünün dışında veriliyor; birinci destenin dersi.
+
+Mülakatçı çoğu zaman bir adım daha ister: "Daha da hızlısı var mı?" Vardır ve geçen hafta altıncı destede gördüğünüz fikre dayanır: Sayaç dizisi. Numaralar küçük bir aralıktaysa her numarayı indeks yapıp saymak, sıralamaya bile gerek bırakmaz.
+
+</Mulakat>
+
+</Kare>
+
+<Kare tur="sira" sinifta="Yansıda kod kutusunun ilk üç çıktı satırı var. Sınıfa soruyoruz: Türkiye'de yaklaşık yedi milyon üniversite öğrencisi var; hepsinin listesini seçmeli sıralamayla dizmek kaç karşılaştırma ister? Hesap makinesi serbest, formül tahtada. Bulduğunuz sayıyı saniyede bir milyar karşılaştırmaya bölün: Kaç saat ediyor? Sonra aynı soruyu iyi bir sıralama için, yaklaşık 160 milyon karşılaştırmayla cevaplıyoruz." dene="Kutuyu çalıştırın. Sonra Arrays.sort satırını silip programı yeniden çalıştırın ve binarySearch'ün sırasız dizide 88 için ne döndürdüğüne bakın. Son olarak sort'u geri koyun ve dizide olmayan 50'yi aratın: Dönen sayı -1 mi?" istem="Java'da Arrays.sort bir int dizisini hangi algoritmayla sıralar ve bu algoritma Java'ya hangi sürümde girmiştir? Kaynağını da söyle. Sonra bana sor: Arrays.sort dizinin kendisini mi sıralar, yoksa sıralı bir kopya mı döndürür?" dogrula="Dizinin kendisini sıralar; dönüş tipi void'dir. Algoritma bilgisini Oracle'ın Arrays sayfasında sort(int[]) metodunun açıklamasından doğrulayın: 'Dual-Pivot Quicksort' yazdığını göreceksiniz. Bot kaynak olarak bir bağlantı verdiyse açın; açılmıyorsa uydurmuş olabilir." />
+
+</Deste>
+
+<Deste n={7} title="Portfolyonuz arıyor ve sıralıyor" renk="accent">
+
+<Kare tur="kanca" rakam="7 gün" kaynak="KT3: 18 Aralık Cuma 23.59">
+
+Bankanızın uygulamasındaki hesap hareketleri ekranını yeniden açın. En üstte bir arama kutusu vardır: Bir tutar ya da bir mağaza adı yazarsınız, uygulama o işlemi bulur. Yanında bir sıralama düğmesi durur: Hareketleri tarihe göre ya da tutara göre dizer. Sıraladığınızda bir şey dikkatinizi çeker: Tutara göre dizilmiş listeyi kapattığınızda hareketleriniz yine tarih sırasıyla karşınıza gelir. Uygulama asıl kaydı bozmamış, sıralamayı bir kopya üstünde yapmıştır.
+
+Geçen hafta portfolyo uygulamanıza bir hafıza kazandırdınız: bir `islemler` dizisi ve yanında bir `adet` sayacı. Bugün öğrendikleriniz o hafızayı kullanışlı kılar. KT3'e yedi gün var ve şartlardan biri bir dizi alıp tek değer döndüren bir metot. Geçen haftanın `toplam` ve `enBuyuk` metotları bu şartı karşılıyordu; bugünün `ara` metodu da karşılıyor ve kullanıcıya gerçekten işe yarar bir özellik veriyor.
+
+</Kare>
+
+<Kare tur="fikir" fikir="Dizinizin yalnızca adet kadar kutusu doluysa, aramanız da kopyanız da sıralamanız da adet ile sınırlı kalmalıdır. Asıl kaydı sıralamayın; kopyasını sıralayın.">
+
+Geçen haftanın tuzağı bu hafta daha da önem kazanıyor. Elli kutuluk `islemler` dizinizin üç kutusu doluysa kalan kırk yedi kutuda sıfır vardır. Bu diziyi olduğu gibi `Arrays.sort`'a verirseniz kırk yedi sıfır başa geçer ve üç işleminiz dizinin sonuna itilir; üstelik `adet` sayacınız artık yanlış kutuları gösterir. Aynı diziyi baştan sona ararsanız, hiç yapılmamış 0 TL'lik bir işlemi "buldum" diye bildirirsiniz.
+
+Çözüm, dördüncü destede gördüğünüz `Arrays.copyOf`'un ikinci parametresinde duruyor: `Arrays.copyOf(islemler, adet)` yalnızca dolu kutuları taşıyan, tam `adet` boyunda yeni bir dizi verir. Onu gönül rahatlığıyla sıralayabilirsiniz: İçinde boş kutu yoktur ve asıl kaydınıza dokunmamış olursunuz. Asıl kayıt, işlemlerin **yapılış sırasını** saklar; o sıra bir kez bozulursa geri getiremezsiniz.
+
+</Kare>
+
+<Kare tur="kod" etiket="Kod">
+
+Geçen haftaki kırtasiye uygulamasına iki metot ekliyoruz. Menü ve klavyeden okuma yine çıkarıldı; yalnızca yeni olan kısım görünüyor.
+
+```java
+import java.util.Arrays;
+
+public class Uygulama {
+
+    static int ara(int[] tutarlar, int adet, int hedef) {
+        for (int i = 0; i < adet; i++) {
+            if (tutarlar[i] == hedef) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    static int[] siraliKopya(int[] tutarlar, int adet) {
+        int[] kopya = Arrays.copyOf(tutarlar, adet);
+        Arrays.sort(kopya);
+        return kopya;
+    }
+
+    public static void main(String[] args) {
+        int[] islemler = new int[50];
+        int adet = 0;
+
+        islemler[adet] = 45;
+        adet++;
+        islemler[adet] = 120;
+        adet++;
+        islemler[adet] = 30;
+        adet++;
+
+        System.out.println("120 TL'lik islem: " + ara(islemler, adet, 120) + ". sirada");
+        System.out.println("75 TL'lik islem: " + ara(islemler, adet, 75));
+
+        int[] sirali = siraliKopya(islemler, adet);
+        System.out.println("Kucukten buyuge: " + Arrays.toString(sirali));
+        System.out.println("Yapilis sirasi: " + islemler[0] + " " + islemler[1] + " " + islemler[2]);
+    }
+}
+```
+
+Program şunu yazar:
+
+```
+120 TL'lik islem: 1. sirada
+75 TL'lik islem: -1
+Kucukten buyuge: [30, 45, 120]
+Yapilis sirasi: 45 120 30
+```
+
+`ara` metodu birinci destedeki metodun aynısı; tek farkı döngünün `tutarlar.length`'e değil `adet`'e kadar dönmesi. `siraliKopya` bir dizi döndürüyor ve asıl kayda dokunmuyor: Son satır, işlemlerin hâlâ yapılış sırasıyla durduğunu gösteriyor. Sıralı kopya elinizdeyken en küçük işlem `sirali[0]`, en büyük işlem `sirali[sirali.length - 1]`, ortanca da tam ortadaki kutudur; üç ayrı metot yazmanıza gerek kalmaz.
+
+Kendi uygulamanızda `ara`'nın döndürdüğü değeri kullanıcıya göstermeden önce `-1` olup olmadığına bakın ve bulunamadıysa anlaşılır bir cümle yazdırın. Ekranda "-1" görmek kullanıcıya hiçbir şey söylemez.
+
+</Kare>
+
+<Kare tur="sira" sinifta="Örnek kırtasiye uygulamasının menüsüne birlikte yeni bir seçenek ekliyoruz: 'İşlem ara'. Sınıfa soruyoruz: Kullanıcıdan tutarı hangi metotla okumalıyız, ara metodunu nerede çağırmalıyız ve hiç işlem yapılmadan arama istenirse ne olur? Sonra siraliKopya'daki adet'i bilerek islemler.length ile değiştirip çıktıya bakıyoruz: Sıfırlar nereden geldi?" dene="Bu hafta kendi Uygulama.java dosyanızda KT3'ün son parçasını tamamlayın: Geçen hafta eklediğiniz diziyi alan ve tek değer döndüren bir metot yazın (toplam, enBuyuk ya da ara) ve bir menü seçeneğine bağlayın. Derleyin, üç işlem yapın, yeni seçeneği deneyin, 0 ile çıkın. Çalışıyorsa push edin." istem="Aşağıda portfolyo uygulamam var. Kodu DEĞİŞTİRME ve yeni kod yazma. Yalnızca şunları söyle: Dizi alan metotlarımın hangileri diziyi değiştiriyor, hangileri yalnızca okuyor? Döngülerimden length'e kadar dönen var mı, olmalı mıydı? Bulunamadı durumunu kullanıcıya düzgün gösteriyor muyum? [KOD]" dogrula="Botun 'değiştiriyor' dediği her metodu açın ve içinde bir kutuya atama yapan satırı (d[i] = ...) ya da Arrays.sort çağrısını kendi gözünüzle bulun. Bulamıyorsanız bot yanılıyor. Sonra kendiniz sınayın: Metodu çağırmadan önce ve sonra diziyi Arrays.toString ile yazdırın." />
+
+</Deste>
+
+## Hata Avı
+
+Bugünkü desteleri bitirdiyseniz aşağıdaki numaralı dört satırın her birinde ne olacağını söyleyebilirsiniz. Önce tahmin edin, sonra deneyin; dördüncü satırı denerken ötekileri bozmasın diye onu en son ekleyin.
+
+```java
+int[] a = {5, 3, 8};
+int[] b = a;                                        // 1: kopya mi?
+Arrays.sort(b);
+System.out.println(a[0]);                           // 2
+
+int[] karisik = {9, 7, 2};
+System.out.println(Arrays.binarySearch(karisik, 9)); // 3
+
+int[] c = Arrays.sort(a);                           // 4
+```
+
+Birinci satır kopya almaz; `b`, `a`'nın takma adıdır. Bu yüzden ikinci satır `3` yazar: `b` sıralanırken sıralanan dizi `a`'nın da gösterdiği dizidir. Üçüncü satır `-4` yazar; 9 dizinin ilk kutusunda durduğu halde metot onu bulamaz, çünkü dizi sıralı değildir ve ikili arama yanlış yarıya gider. Hata mesajı yok, uyarı yok; yalnızca yanlış bir cevap. Dördüncü satır derlenmez: `Arrays.sort` hiçbir şey döndürmez ve `void` bir değişkene atanamaz.
+
+## Temel Kavramlar
+
+- **Doğrusal arama**: Diziyi baştan sona gezip aranan değeri bulduğu anda indeksini döndüren arama. En kötü durumda n bakış.
+- **-1 geleneği**: Arama metotlarının "bulunamadı" demek için geçersiz bir indeks döndürmesi.
+- **İkili arama (binary search)**: Sıralı dizide ortadaki kutuya bakıp aralığı her seferinde yarıya indiren arama. Bir milyon elemanda 20, bir milyar elemanda 30 bakış. Dizi sıralı değilse sessizce yanlış cevap verir.
+- **alt, ust, orta**: İkili aramanın üç indeksi. Döngü `alt <= ust` sürdükçe döner; orta nokta `alt + (ust - alt) / 2` ile hesaplanır.
+- **Taşma**: Bir hesabın sonucunun tipin sınırını aşıp hata vermeden yanlış bir değere dönmesi. `(alt + ust) / 2` çok büyük dizilerde taşar.
+- **Takma ad ile kopya**: `b = a` adresi kopyalar, dizi tektir. Gerçek kopya için `new` ile yeni dizi oluşturulur ve elemanlar aktarılır; hazır yolu `Arrays.copyOf(a, a.length)`.
+- **Dizi döndüren metot**: Dönüş tipi `int[]` olan metot; içeride oluşturduğu dizinin adresini döndürür.
+- **Yan etki**: Bir metodun, adından beklenmeyen bir şeyi değiştirmesi; örneğin ortancayı bulurken çağıranın dizisini sıralaması.
+- **Seçmeli sıralama (selection sort)**: Her turda kalanların en küçüğünü bulup sıradaki yere koyan sıralama. n elemanda n çarpı (n - 1) bölü 2 karşılaştırma, en fazla n - 1 takas.
+- **Arrays.sort**: Diziyi yerinde sıralar; dönüş tipi `void`. `int` dizilerinde çift eksenli quicksort kullanır.
+- **Arrays.toString**: Diziyi `[31, 45, 60]` biçiminde yazıya çevirir.
+- **Arrays.binarySearch**: Sıralı dizide ikili arama yapar; bulamazsa eksi bir sayı döndürür.
+
+## Sahadan Örnekler
+
+- **Veritabanı indeksleri.** Bir veritabanı tablosunda bir sütuna indeks eklediğinizde sistem o sütunun değerlerini sıralı bir yapıda tutmaya başlar. Milyonlarca satırlık tabloda bir kaydı bulmak saniyelerden milisaniyelere iner. İkinci destede saydığınız otuz bakış, her gün kullandığınız uygulamaların hızının arkasındaki hesaptır.
+- **Git bisect.** Bir projede bin commit önce çalışan bir özellik bugün bozuksa, hatayı getiren commit'i bulmak için bin commit'i tek tek denemezsiniz. `git bisect` komutu ortadaki commit'i açar ve size "bu çalışıyor mu?" diye sorar; cevabınıza göre yarısını eler. Bin commit'in içindeki suçlu on denemede bulunur. İkili arama yalnızca dizilerde değil, sıralı olan her şeyde çalışır.
+- **Hazır kütüphane, bilinçli kullanıcı.** Sektörde kimse kendi sıralamasını yazmaz; dillerin kütüphanelerindeki sıralama metotları onlarca yılın birikimidir. Python için 2002'de Tim Peters'ın yazdığı Timsort, bugün Java'da nesne dizilerini de sıralar. Mülakatlarda sıralama ve arama sorulmasının sebebi bunları her gün yazacak olmanız değil, hazır aracın bedelini ve sınırını bilip bilmediğinizin anlaşılmasıdır.
+
+## Portfolyo
+
+Önünüzdeki durak **KT3, 18 Aralık Cuma 23.59**; bir hafta kaldı. Şartları bir kez daha sayalım: Kodunuz metotlara bölünmüş ve menü seçenekleriniz kendi metotlarına taşınmış olacak; girdi doğrulayan bir metodunuz olacak; verileriniz bir dizide tutulacak ve bir dizi alıp tek değer döndüren bir metodunuz bulunacak.
+
+Geçen hafta diziyi ve sayacı eklediyseniz bu hafta yapacağınız iş bir metot yazıp onu bir menü seçeneğine bağlamak. `toplam`, `enBuyuk` ve `ara`'nın üçü de şartı karşılar; uygulamanıza en çok yakışanı seçin. Sıralı rapor göstermek isterseniz yedinci destedeki `siraliKopya` kalıbını kullanın ve asıl kaydınızı sıralamayın.
+
+Teslimden önce şu üç denemeyi kendi uygulamanızda yapın: Hiç işlem yapmadan rapor ya da arama isteyin; var olmayan bir değeri aratın; menüde olmayan bir seçenek girin. Üçünde de programınız çökmeden anlaşılır bir cümle yazıyorsa hazırsınız. Kilometre taşı sürümünü portfolyo deponuza push etmeyi son geceye bırakmayın.
+
+Yapay zeka portfolyoda yeşil bölgede. Asistandan dizi kullanan bir metot aldığınızda bugünün sorusunu sorun: Bu metot dizimi değiştiriyor mu ve değiştiriyorsa bunu adı söylüyor mu?
+
+## Laboratuvara Hazırlık
+
+Lab 12, A şubesi **16 Aralık Çarşamba 13.15**, B şubesi **17 Aralık Perşembe 15.15**, yürütücüsü Arş. Gör. Ömer Miraç Kökçam. Düzen aynı: Hiçbir yere dosya yüklemiyorsunuz; her şey lab seansında oluyor. Sayfadaki tek dosyalık iskeleti çalıştırıyorsunuz, program kendi kendini sınıyor ve lab sorumlu hocanız sonucu ekranınızda görüp bir bölümü size anlattırıyor.
+
+Lab yine kağıtla başlıyor: Bir ikili aramanın bakışlarını, bir takma ad ile bir kopyanın sonucunu ve bir sıralamanın ara turunu kağıtta izleyip tahmininizi programa sınatacaksınız. Sonraki görevlerde bugünün metotlarını kendiniz yazacaksınız: doğrusal arama, ikili arama, kopyalama ve seçmeli sıralama.
+
+Lab'a gelirken ikili aramayı bir kez ezberden, kağıda yazmayı deneyin ve tek elemanlı bir diziyle sınayın. Üçüncü destedeki üç kararı kendi elinizle bir kez vermiş olmanız, lab'da size yarım saat kazandırır. Ayrıntı ve iskelet: [Lab 12](/laboratuvar/lab-12).
+
+## Tartışma Soruları
+
+1. Joshua Bloch'un ikili araması dokuz yıl boyunca bütün testlerden geçti, çünkü kimse bir milyar elemanlı diziyle denemedi. "Şu an bu kadar büyük veri yok" demek bir hatayı görmezden gelmek için geçerli bir gerekçe midir? Kendi portfolyonuzda "o kadar olmaz" diyerek sınamadığınız bir durum var mı?
+2. Bentley'nin deneyinde profesyonel programcıların çoğu ikili aramayı hatalı yazdı. Fikri bir cümlede anlatılabilen bir yöntemin kodu neden bu kadar zor? "Anladım" demekle "yazabilirim" demek arasındaki fark sizce nerede?
+3. Sıralı tutulan bir listede aramak çok hızlıdır, ama listeye her yeni kayıt eklendiğinde sırayı korumak gerekir. Hangi tür uygulamalarda veriyi sıralı tutmaya değer, hangilerinde değmez? Bir kütüphane kataloğu ile bir mesajlaşma uygulamasını karşılaştırın.
+4. `Arrays.sort` verdiğiniz diziyi yerinde sıralar; bazı dillerdeki sıralama işlevleri ise dizinize dokunmayıp sıralı bir kopya döndürür. Hangi tasarım daha güvenli, hangisi daha hızlı? Siz bir kütüphane yazsaydınız hangisini seçerdiniz?
+5. Schmidt'in sorusundaki "32 bitlik" ayrıntısı bir ipucuydu: Sayıların alabileceği değerler sınırlıysa, karşılaştırmaya dayanmayan yöntemler de kullanılabilir. Geçen haftanın sayaç dizisi bu fikrin küçük bir örneğiydi. 0 ile 100 arasındaki bir milyon notu sıralamak için hiç karşılaştırma yapmayan bir yol düşünebilir misiniz?
+6. Bugün iki aracı hem elle yazdınız hem de hazırını kullandınız. Yapay zeka asistanları da bir tür hazır araç. "İçinde ne olduğunu bilmeden kullanmak" ile "bilerek kullanmak" arasındaki fark, asistanla çalışırken nasıl ortaya çıkıyor?
+
+## Haftanın Özeti
+
+Dersi 2007'de sorulan bir mülakat sorusuyla açtık: Bir milyon sayıyı sıralamanın en verimli yolu neydi ve bir başkan adayı kabarcık sıralamasının yanlış yol olduğunu nereden biliyordu? Ardından 140 kişilik bir listede tek bir numarayı aradınız ve listenin sıralı olmasının 140 bakışı 8'e indirdiğini gördünüz. İlk destede doğrusal aramayı yazdınız ve bir cümleyi cebinize koydunuz: Var demek için bir örnek yeter, yok demek için hepsine bakmak gerekir. İkinci destede ikili aramayla bir milyar kaydın otuz bakışta tarandığını saydınız. Üçüncü destede o metodun tek bir satırında dokuz yıl saklanan hatayı, taşmayı ve doğru yazımı öğrendiniz.
+
+Dersin ikinci yarısında dizinin kendisine döndük. Geçen hafta adresin kopyalandığını görmüştünüz; bu hafta yeni bir dizi oluşturup elemanları aktararak gerçek bir kopya aldınız, bir metottan dizi döndürdünüz ve adı masum bir metodun dizinizi nasıl bozabileceğini gördünüz. Sonra bir diziyi kağıtta ve kodda tur tur sıraladınız, kaç karşılaştırma yaptığınızı saydınız ve açılıştaki soruyu cevapladınız: Bir milyon sayı için basit bir sıralama beş yüz milyar karşılaştırma ister; Java'nın `Arrays.sort`'u aynı işi bunun binlerce kat azıyla yapar. Geçen haftanın sorusu da böylece kapandı: O `void` metodun içinde, bugün yazdığınız sıralamanın çok daha hızlı bir akrabası çalışıyor.
+
+Gelecek hafta dizilere ikinci bir boyut ekliyoruz. Bir sınıfın tek bir sınav notu bir satırdır; bütün sınavların notları bir tablodur. Satırları ve sütunları olan veriyi, yani bir not çizelgesini, bir satranç tahtasını ya da bir fotoğrafın piksellerini tutmayı öğreneceksiniz. Aynı gün KT3'ün teslim günü. Cuma günü görüşürüz.

@@ -1,0 +1,10 @@
+// Hafta 13: 3 satır 4 sütunluk not tablosu; notlar[1][2] hücresi vurgulu
+digraph Tablo {
+    charset="UTF-8";
+    node [fontname="Helvetica", fontsize=11, shape=plaintext];
+    t [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="8" color="#34466e">
+          <tr><td border="0"></td><td border="0"></td><td border="0"><font color="#6b7590">sütun 0</font></td><td border="0"><font color="#6b7590">sütun 1</font></td><td border="0"><font color="#6b7590">sütun 2</font></td><td border="0"><font color="#6b7590">sütun 3</font></td></tr><tr><td border="0" align="right"><font color="#6b7590">1. öğrenci</font></td><td border="0"><font color="#6b7590">satır 0</font></td><td><b>72</b></td><td><b>45</b></td><td bgcolor="#f6e3d0"><b>88</b></td><td><b>60</b></td></tr><tr><td border="0" align="right"><font color="#6b7590">2. öğrenci</font></td><td border="0"><font color="#6b7590">satır 1</font></td><td bgcolor="#f6e3d0"><b>95</b></td><td bgcolor="#f6e3d0"><b>31</b></td><td bgcolor="#e76f00"><font color="#ffffff"><b>77</b></font></td><td bgcolor="#f6e3d0"><b>54</b></td></tr><tr><td border="0" align="right"><font color="#6b7590">3. öğrenci</font></td><td border="0"><font color="#6b7590">satır 2</font></td><td><b>66</b></td><td><b>80</b></td><td bgcolor="#f6e3d0"><b>49</b></td><td><b>91</b></td></tr>
+          <tr><td border="0" colspan="6"><font color="#e76f00"><b>notlar[1][2]</b></font><font color="#6b7590">: önce satır 1, sonra sütun 2</font></td></tr>
+        </table>>];
+}

@@ -1,0 +1,409 @@
+---
+week: 13
+title: "Lab 13 · Tablolar: Topla, Komşuya Bak, Doğrula"
+description: "Dört küçük tablo programını kareli kağıtta izleyip tahmininizi programa sınatıyor, sonra dersin metotlarını kendiniz yazıyorsunuz: satır ve sütun toplamı, toplamı en büyük satır, komşu sayma ve bir sudoku çözümünü doğrulayan dört denetçi. Tek dosyalık iskelet kendi kendini sınıyor; hiçbir yere dosya yüklenmiyor, her şey lab seansında ekranınızda kontrol ediliyor."
+status: hazir
+objectives:
+  - "İndeksleme, satır takma adı, iç içe döngü ve düzensiz dizi içeren kısa programları tablo çizerek kağıtta izler."
+  - "Bir satırın ve bir sütunun toplamını döndüren metotlar yazar; ikisinin döngülerinin farkını açıklar."
+  - "Bir hücrenin komşularını sınır denetimiyle sayar."
+  - "Bir sudoku çözümünü satır, sütun ve kutu denetçilerine bölerek doğrular."
+tools:
+  - "OnlineGDB (çevrimiçi Java derleyicisi) ya da JDK 21"
+  - "Kareli kağıt ve kalem"
+  - "Python Tutor (Java görselleştirici)"
+deliverable: "Dosya teslimi yok. Lab seansında ekranınızdaki sonuç satırı, kağıdınızdaki tablolar ve bir bölümü 30 saniyede anlatmanız yeterli; lab sorumlu hocanız yoklama listesine işler."
+---
+
+## Ne zaman, nerede, kiminle
+
+| Şube | Tarih | Saat | Yürütücü |
+|---|---|---|---|
+| A | 23 Aralık 2026 Çarşamba | 13.15 | Arş. Gör. Ömer Miraç Kökçam |
+| B | 24 Aralık 2026 Perşembe | 15.15 | Arş. Gör. Ömer Miraç Kökçam |
+
+Bu lab [13. haftanın](/haftalar/hafta-13) yedi destesini uyguluyor. Derste tabloları oluşturdunuz, gezdiniz, kenarından düşmeden komşularına baktınız ve bir sudoku çözümünü doğruladınız; bugün aynı metotları kendi elinizle yazacaksınız. Lab bittiğinde elinizde, mülakatlarda en çok sorulan iki boyutlu dizi sorusunun kendi yazdığınız çözümü olacak.
+
+> [!not] Her şey lab seansında: hiçbir yere dosya yüklemiyorsunuz
+> Aşağıdaki iskeleti kopyalayıp çalıştıracaksınız; program kendi kendini sınayacak ve en alt satırda kaç testin geçtiğini yazacak. İşiniz bittiğinde lab sorumlu hocanız sonucu **ekranınızda** ve tablolarınızı **kağıdınızda** görecek, bir bölümü size anlattıracak ve yoklama listesine işleyecek. **Yanınızda kareli kağıt ve kalem olsun.**
+
+> [!uyari] Yapay zeka: sarı bölge
+> Asistana kavram ve sözdizimi sorabilirsiniz: "t.length ile t[0].length farkı ne?", "iç içe for-each nasıl yazılır?", "kısa devre ne demek?" serbest; ders sayfasındaki **Sor** şeritlerinin hepsi serbest. Ama izleme programlarını asistana izletmek ya da "komsuSay metodunu yaz" demek görevi yaptırmaktır ve yasaktır. Lab sorumlu hocanız kağıdınızdaki tabloya bakıp "bu döngüde hangi indeks yürüyor?" diye soracak; cevabı yalnızca metodu kendi yazan kişi verebilir.
+
+> [!uyari] KT4 bu Cuma: 25 Aralık 23.59
+> Portfolyonun son teslimi bu haftanın Cuma günü. Deponuzda eksiksiz bir README, doldurulmuş `AI-BEYANI.md`, çalışan son sürüm ve çekirdek algoritmanızın Python ile C çevirileri bulunacak. Bugünkü lab için gönderilecek bir şey yok; ama lab'ı erken bitirirseniz kalan süre portfolyonuzun. Şartların ayrıntısı: [Proje](/proje).
+
+## Nasıl çalışacaksınız
+
+Önerdiğimiz ortam yine **OnlineGDB**; program çöktüğünde Java'nın kırmızı hata mesajını eksiksiz gösteriyor ve bugün o mesajı birkaç kez göreceksiniz.
+
+**OnlineGDB (önerilen).** İskelet kutusunun sağ üstündeki **OnlineGDB için kopyala ve aç** düğmesine basın; düğme kodu kopyalar ve [OnlineGDB'nin Java sayfasını](https://www.onlinegdb.com/online_java_compiler) yeni sekmede açar. Editördeki örnek kodu silip kendi kopyaladığınızı yapıştırın ve üstteki yeşil **Run** düğmesine basın. Çalışırken kodunuzu ara sıra bir not dosyasına kopyalayın, çünkü sekme kapanırsa yazdıklarınız kaybolur.
+
+**Laboratuvar bilgisayarı ya da kendi bilgisayarınız.** İskeleti kutudaki küçük kopyala simgesiyle alıp `Main.java` adıyla kaydedin, sonra terminalde `javac Main.java` ve ardından `java Main` yazın.
+
+**Codespaces.** Portfolyo deponuzun Codespace'ini kullanıyorsanız iskeleti portfolyo dosyalarınıza karışmaması için `lab13` adında ayrı bir klasöre koyun.
+
+**Java Playground.** Kullanabilirsiniz, ama son tercihiniz olsun: Playground hata mesajını göstermeyebiliyor.
+
+> [!not] Program ortasında çökerse
+> İki boyutlu dizilerde en sık göreceğiniz mesaj tanıdık: `Index ... out of bounds for length ...`. Mesajdaki ikinci sayıya bakın: Tablonuzun satır sayısına eşitse satır indeksiniz, bir satırın boyuna eşitse sütun indeksiniz taşmıştır. Çoğu zaman sebep ikisinden biridir: Satır ile sütunu yer değiştirmişsinizdir ya da bir döngü `t.length` yerine `t[s].length`'e, ya da tersine, kadar dönüyordur. Yığın izinin en üstündeki `at` satırı hangi metodunuzun hangi satırında çöktüğünü söyler.
+
+## İskelet
+
+Dosyanın üst kısmında beş görevin metotları, alt kısmında, çizginin altında, hazır kontrol bölümü duruyor. Kontrol bölümüne dokunmayacaksınız; tek istisna, bonusu yaparsanız en sondaki yorum satırlarını açmanız.
+
+<CodeTry title="Lab 13 iskeleti: Main.java" hint="İskeleti hiç değiştirmeden çalıştırırsanız en altta 'Sonuc: 2/24 test gecti' görürsünüz. Her şeye 'geçersiz' diyen bir denetçi, bozuk tabloları yakalayan iki testten geçer. Bir testin geçmesi, metodun doğru olduğunu kanıtlamaz." sinif>
+
+```java
+public class Main {
+
+    // ==================================================================
+    // GOREV 1: Kagitta izleyin. Asagidaki dort izleme metodunu CALISTIRMADAN
+    // kagit kalemle izleyin ve her tahmin metodunda -1 yerine cevabinizi yazin.
+    // ==================================================================
+
+    static int izlemeA() {
+        int[][] t = {
+            {3, 1, 4},
+            {1, 5, 9}
+        };
+        return t[1].length * 1000 + t.length * 100 + t[1][0] * 10 + t[0][2];
+    }
+
+    static int tahminA() {
+        return -1;
+    }
+
+    static int izlemeB() {
+        int[][] t = {
+            {1, 2},
+            {3, 4}
+        };
+        int[] s = t[0];
+        s[1] = 7;
+        t[1] = t[0];
+        t[1][0] = 5;
+        return t[0][0] * 100 + t[0][1] * 10 + t[1][1];
+    }
+
+    static int tahminB() {
+        return -1;
+    }
+
+    static int izlemeC() {
+        int[][] t = {
+            {1, 2, 3},
+            {4, 5, 6},
+            {7, 8, 9}
+        };
+        int toplam = 0;
+        for (int s = 0; s < t.length; s++) {
+            for (int k = s; k < t[s].length; k++) {
+                toplam = toplam + t[s][k];
+            }
+        }
+        return toplam;
+    }
+
+    static int tahminC() {
+        return -1;
+    }
+
+    static int izlemeD() {
+        int[][] t = {
+            {2, 4},
+            {6},
+            {1, 3, 5}
+        };
+        int toplam = 0;
+        for (int s = 0; s < t.length; s++) {
+            toplam = toplam + t[s][t[s].length - 1];
+        }
+        return toplam * 10 + t[2].length;
+    }
+
+    static int tahminD() {
+        return -1;
+    }
+
+    // ==================================================================
+    // GOREV 2: Satir toplami ve sutun toplami.
+    // satirToplam: s numarali satirdaki butun hucrelerin toplami.
+    // sutunToplam: k numarali sutundaki butun hucrelerin toplami.
+    // ==================================================================
+
+    static int satirToplam(int[][] t, int s) {
+        return 0;
+    }
+
+    static int sutunToplam(int[][] t, int k) {
+        return 0;
+    }
+
+    // ==================================================================
+    // GOREV 3: Toplami en buyuk olan satirin INDEKSI. Esitlik varsa ILK satir.
+    // satirToplam metodunu CAGIRIN; toplama dongusunu yeniden yazmayin.
+    // ==================================================================
+
+    static int enBuyukSatir(int[][] t) {
+        return -1;
+    }
+
+    // ==================================================================
+    // GOREV 4: Komsu sayma. Tabloda 1 canli, 0 olu hucre demektir.
+    // [s][k] hucresinin cevresindeki sekiz hucreden kacinin 1 oldugunu dondurun.
+    // Hucrenin kendisi sayilmaz. Tablonun disina dusen komsulara BAKMAYIN.
+    // ==================================================================
+
+    static int komsuSay(int[][] t, int s, int k) {
+        return 0;
+    }
+
+    // ==================================================================
+    // GOREV 5: Sudoku denetcisi. Tablo 9 satir, 9 sutun; hucreler 1..9.
+    // satirGecerli: s numarali satirda tekrar eden rakam yoksa true.
+    // sutunGecerli: k numarali sutunda tekrar eden rakam yoksa true.
+    // kutuGecerli: sol ust kosesi [ustSatir][solSutun] olan 3x3 kutuda tekrar yoksa true.
+    // gecerliMi: 9 satir, 9 sutun ve 9 kutunun hepsi gecerliyse true.
+    //            Ustteki uc metodu CAGIRSIN.
+    // ==================================================================
+
+    static boolean satirGecerli(int[][] t, int s) {
+        return false;
+    }
+
+    static boolean sutunGecerli(int[][] t, int k) {
+        return false;
+    }
+
+    static boolean kutuGecerli(int[][] t, int ustSatir, int solSutun) {
+        return false;
+    }
+
+    static boolean gecerliMi(int[][] t) {
+        return false;
+    }
+
+    // BONUS: Hayat Oyunu'nun bir turunu oynatan sonrakiTur metodunu buraya KENDINIZ yazin.
+    // Imza: static int[][] sonrakiTur(int[][] t)
+    // Ayni boyda YENI bir tablo dondurun; verilen tabloyu degistirmeyin.
+    // Kural: canli hucre 2 ya da 3 canli komsusu varsa yasar, yoksa olur;
+    //        olu hucre tam 3 canli komsusu varsa canlanir. komsuSay metodunu cagirin.
+    // Sonra main'in sonundaki BONUS satirlarinin basindaki // isaretlerini silin.
+
+    // ------------------------------------------------------------------
+    // Buradan asagisi kontrol bolumu. Okuyun ama degistirmeyin.
+    // ------------------------------------------------------------------
+
+    static int gecen = 0;
+    static int testSayisi = 0;
+
+    static void kontrol(String ad, boolean dogru) {
+        testSayisi++;
+        if (dogru) {
+            gecen++;
+            System.out.println("  GECTI  " + ad);
+        } else {
+            System.out.println("  KALDI  " + ad);
+        }
+    }
+
+    static boolean ayni(int[][] a, int[][] b) {
+        if (a.length != b.length) {
+            return false;
+        }
+        for (int s = 0; s < a.length; s++) {
+            if (a[s].length != b[s].length) {
+                return false;
+            }
+            for (int k = 0; k < a[s].length; k++) {
+                if (a[s][k] != b[s][k]) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    static int[][] cozulmusSudoku() {
+        int[][] t = {
+            {5, 3, 4, 6, 7, 8, 9, 1, 2},
+            {6, 7, 2, 1, 9, 5, 3, 4, 8},
+            {1, 9, 8, 3, 4, 2, 5, 6, 7},
+            {8, 5, 9, 7, 6, 1, 4, 2, 3},
+            {4, 2, 6, 8, 5, 3, 7, 9, 1},
+            {7, 1, 3, 9, 2, 4, 8, 5, 6},
+            {9, 6, 1, 5, 3, 7, 2, 8, 4},
+            {2, 8, 7, 4, 1, 9, 6, 3, 5},
+            {3, 4, 5, 2, 8, 6, 1, 7, 9}
+        };
+        return t;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Gorev 1: kagitta izleme");
+        kontrol("tahminA, izlemeA'nin dondurdugu degerle ayni olmali", tahminA() == izlemeA());
+        kontrol("tahminB, izlemeB'nin dondurdugu degerle ayni olmali", tahminB() == izlemeB());
+        kontrol("tahminC, izlemeC'nin dondurdugu degerle ayni olmali", tahminC() == izlemeC());
+        kontrol("tahminD, izlemeD'nin dondurdugu degerle ayni olmali", tahminD() == izlemeD());
+
+        int[][] notlar = {
+            {72, 45, 88, 60},
+            {95, 31, 77, 54},
+            {66, 80, 49, 91}
+        };
+        int[][] duzensiz = {
+            {5},
+            {1, 2, 3},
+            {4, 4}
+        };
+
+        System.out.println("Gorev 2: satir ve sutun toplami");
+        kontrol("satirToplam(notlar, 0) 265 olmali", satirToplam(notlar, 0) == 265);
+        kontrol("satirToplam(notlar, 2) 286 olmali", satirToplam(notlar, 2) == 286);
+        kontrol("duzensiz tabloda 1 numarali satirin toplami 6 olmali", satirToplam(duzensiz, 1) == 6);
+        kontrol("sutunToplam(notlar, 1) 156 olmali", sutunToplam(notlar, 1) == 156);
+        kontrol("sutunToplam(notlar, 3) 205 olmali", sutunToplam(notlar, 3) == 205);
+
+        System.out.println("Gorev 3: toplami en buyuk satir");
+        kontrol("enBuyukSatir(notlar) 2 olmali", enBuyukSatir(notlar) == 2);
+        kontrol("duzensiz tabloda toplami en buyuk satir 2 olmali", enBuyukSatir(duzensiz) == 2);
+        int[][] esit = {
+            {-4, -1},
+            {-2, -3},
+            {-9, -9}
+        };
+        kontrol("esitlikte ILK satir: {-4,-1}, {-2,-3}, {-9,-9} icin 0 olmali", enBuyukSatir(esit) == 0);
+
+        System.out.println("Gorev 4: komsu sayma");
+        int[][] tahta = {
+            {1, 1, 0, 0, 1},
+            {0, 1, 0, 0, 0},
+            {1, 0, 0, 1, 1}
+        };
+        kontrol("ortadaki [1][1] hucresinin 3 canli komsusu olmali", komsuSay(tahta, 1, 1) == 3);
+        kontrol("sol ust kose [0][0] icin 2 olmali", komsuSay(tahta, 0, 0) == 2);
+        kontrol("sag alt kose [2][4] icin 1 olmali", komsuSay(tahta, 2, 4) == 1);
+        kontrol("ust kenardaki [0][3] icin 1 olmali", komsuSay(tahta, 0, 3) == 1);
+
+        System.out.println("Gorev 5: sudoku denetcisi");
+        int[][] dogru = cozulmusSudoku();
+        kontrol("cozulmus tabloda 0 numarali satir gecerli olmali", satirGecerli(dogru, 0));
+        kontrol("cozulmus tabloda 8 numarali sutun gecerli olmali", sutunGecerli(dogru, 8));
+        kontrol("cozulmus tabloda [6][6] kosesinden baslayan kutu gecerli olmali", kutuGecerli(dogru, 6, 6));
+        kontrol("cozulmus tablonun tamami gecerli olmali", gecerliMi(dogru));
+        int[][] bozuk = cozulmusSudoku();
+        bozuk[4][4] = bozuk[4][0];
+        kontrol("[4][4] bozulunca 4 numarali satir gecersiz olmali", !satirGecerli(bozuk, 4));
+        kontrol("[4][4] bozulunca 4 numarali sutun ve ortadaki kutu gecersiz olmali",
+                !sutunGecerli(bozuk, 4) && !kutuGecerli(bozuk, 3, 3));
+        kontrol("[4][4] bozulunca 0 numarali satir hala gecerli olmali", satirGecerli(bozuk, 0));
+        int[][] takas = cozulmusSudoku();
+        int gecici = takas[0][0];
+        takas[0][0] = takas[1][1];
+        takas[1][1] = gecici;
+        kontrol("ayni kutudaki iki hucre takas edilince tablo gecersiz olmali",
+                kutuGecerli(takas, 0, 0) && !gecerliMi(takas));
+
+        // BONUS testleri: sonrakiTur metodunu yazdiktan sonra acin.
+        // System.out.println("Bonus: Hayat Oyunu");
+        // int[][] cubuk = {
+        //     {0, 0, 0},
+        //     {1, 1, 1},
+        //     {0, 0, 0}
+        // };
+        // int[][] dik = {
+        //     {0, 1, 0},
+        //     {0, 1, 0},
+        //     {0, 1, 0}
+        // };
+        // int[][] sonraki = sonrakiTur(cubuk);
+        // kontrol("yatay cubuk bir tur sonra dikey olmali", ayni(sonraki, dik));
+        // kontrol("verilen tablo degismemeli, iki tur sonra cubuk yine yatay olmali",
+        //         cubuk[1][0] == 1 && ayni(sonrakiTur(sonraki), cubuk));
+
+        System.out.println();
+        System.out.println("Sonuc: " + gecen + "/" + testSayisi + " test gecti");
+    }
+}
+```
+
+</CodeTry>
+
+Kontrol bölümünde `cozulmusSudoku` adında bir yardımcı metot göreceksiniz: Her çağrıldığında aynı dolu tablonun **yeni bir kopyasını** oluşturup döndürüyor. Testler tabloyu bilerek bozduğu için her test grubunun kendi tablosu olmalı; bir metottan dizi döndürmenin işe yaradığı yerlerden biri.
+
+## Görev 1 · Kağıtta izle, programa sor (4 test, 12 dk)
+
+İskeletin en üstünde `izlemeA`, `izlemeB`, `izlemeC` ve `izlemeD` adında dört küçük metot var; her biri bir tam sayı döndürüyor. Bu dört metodun döndüreceği değeri **çalıştırmadan, kağıtta** bulun ve bulduğunuz sayıyı hemen altındaki `tahmin` metoduna, `-1`'in yerine yazın. Program size cevabı söylemez; yalnızca tahmininizin tutup tutmadığını söyler.
+
+- **A** için tabloyu kareli kağıda çizin, satırları ve sütunları sıfırdan numaralayın. Dört ifadenin her birini ayrı ayrı bulun: Hangisi tabloya, hangisi bir satıra soruluyor?
+- **B** dersin ikinci destesinin resmi. Tabloyu tek bir ızgara olarak değil, **üç ayrı kutu grubu** olarak çizin ve okları koyun. `t[1] = t[0];` satırından sonra kaç satır dizisine ok gidiyor? Sahipsiz kalan bir dizi var mı?
+- **C**'de iç döngünün başlangıcına dikkat edin: `k`, sıfırdan değil `s`'den başlıyor. Tablonuzda bu döngünün uğradığı hücreleri işaretleyin; ortaya çıkan şekil ne?
+- **D** düzensiz bir tablo. Her satırın boyu farklı; `t[s].length - 1` her satırda hangi hücreyi gösteriyor?
+
+Çizdiğiniz tabloları masanızda tutun; lab sorumlu hocanız onları görmek isteyecek. Tahmininiz tutmadıysa cevabı deneyerek aramayın; kağıda dönün. Takıldığınız izlemeyi [Python Tutor'un Java sayfasında](https://pythontutor.com/java.html) adım adım çalıştırabilirsiniz; ama önce kağıt, sonra araç.
+
+## Görev 2 · `satirToplam` ve `sutunToplam` (5 test, 8 dk)
+
+Dersin dördüncü destesinin uygulaması. İki metodun gövdesi neredeyse aynı; yazmadan önce kendinize tek soru sorun: Hangi indeks yerinde duruyor, hangisi yürüyor?
+
+`satirToplam`'ın üçüncü testi düzensiz bir tablo kullanıyor: Satırların boyları 1, 3 ve 2. Döngünüz `t[0].length`'e kadar dönüyorsa bu test kalır ya da programınız çöker; bulunduğunuz satırın boyunu o satıra sorun.
+
+`sutunToplam`'da döngü satırlar boyunca aşağı iner. Testlerde not tablosu üç satırlı ve dört sütunlu; döngünüz yanlış sınıra kadar dönüyorsa `sutunToplam(notlar, 3)` testi bunu yakalar.
+
+## Görev 3 · `enBuyukSatir` (3 test, 6 dk)
+
+Dersin dördüncü destesindeki mülakat sorusunun kardeşi: Toplamı en büyük olan satırın **indeksini** döndürüyor. On birinci haftanın `enBuyukIndeks` kalıbı, yalnızca karşılaştırılan şey tek bir eleman değil, bir satırın toplamı.
+
+Toplama döngüsünü yeniden yazmayın; az önce yazdığınız `satirToplam`'ı çağırın. Üçüncü teste dikkat edin: Tablodaki bütün sayılar eksi ve iki satırın toplamı eşit. Adayınızı 0 toplamıyla değil ilk satırla başlatmanız ve eşitlikte ilk satırı korumanız gerekiyor; karşılaştırmada `>` mi `>=` mi yazdığınız bu testi belirler.
+
+## Görev 4 · `komsuSay` (4 test, 12 dk)
+
+Dersin beşinci destesinin uygulaması. Metot, verilen hücrenin çevresindeki sekiz hücreden kaçının 1 olduğunu sayıyor.
+
+Yazmadan önce kareli kağıda dersin komşu resmini çizin: Ortada `[s][k]`, çevresinde sekiz hücre ve her birinin indeksi. Sonra aynı resmi tablonun sol üst köşesi için çizin ve tablonun dışında kalan hücrelerin üstünü karalayın. Kodunuzun bakmaması gereken yerler onlar.
+
+Testlerdeki tablo üç satırlı ve beş sütunlu; kare değil. Satır sınırı ile sütun sınırını karıştırırsanız köşe ve kenar testleri kalır ya da program çöker. Dört sınır koşulunuzu hücreye erişen ifadeden **önce** yazın; dersin mülakat kartındaki sıra hatasını hatırlayın.
+
+## Görev 5 · Sudoku denetçisi (8 test, 16 dk)
+
+Dersin altıncı destesinin uygulaması ve bu labın asıl işi. Dört metot var; ilk üçü birer küçük denetçi, dördüncüsü onları çağıran yönetici.
+
+**`satirGecerli`** ve **`sutunGecerli`** için fikir aynı: On kutuluk bir `boolean` dizisi oluşturun ve her rakamı gördüğünüzde kutusunu işaretleyin. İşaretli bir kutuya ikinci kez geldiyseniz tekrar var demektir. İki metodun farkı, Görev 2'deki farkın aynısı.
+
+**`kutuGecerli`** sol üst köşesi verilen üçe üçlük kutuyu denetliyor. Döngüleriniz sıfırdan değil köşeden başlamalı ve üç adım gitmeli.
+
+**`gecerliMi`** hiçbir hücreye kendisi bakmasın; yalnızca üç denetçiyi çağırsın: dokuz satır, dokuz sütun ve dokuz kutu. Kutuların köşelerini gezen döngünün sayacı kaçar kaçar artmalı?
+
+Son teste bakın: Aynı kutunun içindeki iki hücre takas edilmiş. Kutu denetçiniz bu tabloya "geçerli" demeli, çünkü kutu hâlâ dokuz farklı rakam içeriyor; ama `gecerliMi` "geçersiz" demeli. Bu test, üç denetçinin de gerçekten çağrıldığını yokluyor.
+
+İskeletteki denetçilerin hepsi `false` döndürüyor ve bu haliyle iki test geçiyor. İlk işiniz bittiğinde bu iki testin **hâlâ** geçtiğine ve artık doğru sebeple geçtiğine bakın.
+
+## Bonus · `sonrakiTur`: Hayat Oyunu (2 test, 10 dk)
+
+Bu labda bir metodu baştan sona, imzasıyla birlikte, kendiniz yazacağınız yer burası. `sonrakiTur`, Conway'in Hayat Oyunu'nun bir turunu oynatıyor: Bir tablo alıyor ve bir sonraki kuşağı içeren **yeni** bir tablo döndürüyor.
+
+Kurallar derste gördüğünüz gibi: Canlı bir hücre iki ya da üç canlı komşusu varsa yaşar, yoksa ölür; ölü bir hücre tam üç canlı komşusu varsa canlanır. Komşu sayısını Görev 4'te yazdığınız metot veriyor.
+
+Tek tuzak şu: Yeni durumları **aynı tabloya** yazarsanız, sonraki hücrelerin komşu sayıları bozulur, çünkü kuralın gereği bütün hücreler aynı anda, eski tabloya bakarak karar vermelidir. Aynı boyda yeni bir tablo oluşturun, eski tablodan okuyun, yenisine yazın. Geçen haftanın "asıl kaydı bozma, kopya üstünde çalış" dersinin iki boyutlu hali.
+
+Metodu yazdıktan sonra `main`'in sonundaki yorum satırlarının başındaki `//` işaretlerini silin; toplam test sayınız 26'ya çıkacak. Testler geçince kendi deseninizi deneyin: Beşe beşlik bir tabloya birkaç canlı hücre koyun, bir döngüyle on tur oynatın ve her turu ekrana yazdırın.
+
+## Ekranda kontrol: 30 saniye
+
+En alttaki satır `Sonuc: 18/24` ya da daha fazlasını gösterdiğinde lab sorumlu hocanızı çağırın. Hocanız önce sonuç satırına ve kağıdınızdaki tablolara bakacak, sonra şu sorulardan birini soracak:
+
+- `satirToplam` ile `sutunToplam`'ın döngüleri nerede bitiyor? Neden farklı?
+- `izlemeB`'de `t[1] = t[0];` satırından sonra kağıdında kaç ok aynı diziyi gösteriyor?
+- `komsuSay` sol üst köşede neden çökmüyor? Koşullarının sırasını değiştirsen ne olurdu?
+- `gecerliMi`'de kutuları gezen döngü neden üçer üçer artıyor?
+
+Cevabınız otuz saniyeyi geçmesin. Hocanız adınızın karşısına sonucu ve anlatımınızı işleyecek; labın kaydı budur.
+
+## Bitiremediyseniz
+
+Görev 1, Görev 2, Görev 3 ve Görev 4'ün testlerinin geçmesi ve bir bölümü anlatmış olmanız bu lab için yeterli. Sudoku denetçisini evde, kendiniz için tamamlayın; gönderilecek bir şey yok, ama finalde iki boyutlu dizi sorusu görürseniz en iyi hazırlığınız o olur. Bu hafta önceliğiniz KT4.
+
+## Bitirdiyseniz
+
+Yirmi dört testin hepsi geçtiyse kalan süreyi portfolyonuza ayırın; **KT4 bu Cuma 23.59**. README dosyanızı açın ve uygulamanızı hiç görmemiş birinin onu çalıştırabileceği kadar açık yazıp yazmadığınıza bakın. `AI-BEYANI.md` dosyanızı güncelleyin. Çekirdek algoritmanızın Python ve C çevirilerinde takıldığınız bir yer varsa lab sorumlu hocanıza şimdi sorun; Cuma gecesi sormak için geç olur.

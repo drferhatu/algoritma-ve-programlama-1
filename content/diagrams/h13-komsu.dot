@@ -1,0 +1,9 @@
+// Hafta 13: bir hücrenin sekiz komşusunun indeksleri
+digraph Komsu {
+    charset="UTF-8";
+    node [fontname="Helvetica", fontsize=11, shape=plaintext];
+    t [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="10" color="#34466e">
+          <tr><td>[s - 1][k - 1]</td><td>[s - 1][k]</td><td>[s - 1][k + 1]</td></tr><tr><td>[s][k - 1]</td><td bgcolor="#e76f00"><font color="#ffffff"><b>[s][k]</b></font></td><td>[s][k + 1]</td></tr><tr><td>[s + 1][k - 1]</td><td>[s + 1][k]</td><td>[s + 1][k + 1]</td></tr>
+        </table>>];
+}

@@ -1,0 +1,35 @@
+// Hafta 13: iki boyutlu dizi dizilerin dizisidir; t bir adres dizisini, onun her kutusu bir satırı gösterir
+digraph DizilerDizisi {
+    charset="UTF-8";
+    rankdir=LR;
+    ranksep=0.9;
+    nodesep=0.5;
+    node [fontname="Helvetica", fontsize=11, shape=plaintext];
+    edge [color="#6a4fb3", penwidth=1.6];
+    t [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+          <tr><td bgcolor="#f2eee6"><b>t</b></td></tr>
+          <tr><td port="p"><font color="#6a4fb3">adres ●</font></td></tr>
+        </table>>];
+    dis [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#6a4fb3">
+          <tr><td colspan="2" border="0"><font color="#6a4fb3"><b>satırların adresleri</b></font></td></tr>
+          <tr><td bgcolor="#f2eee6">t[0]</td><td port="a"><font color="#1f7a4d">adres ●</font></td></tr>
+          <tr><td bgcolor="#f2eee6">t[1]</td><td port="b"><font color="#be3a5a">adres ●</font></td></tr>
+        </table>>];
+    s0 [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#1f7a4d">
+          <tr><td colspan="4" border="0"><font color="#1f7a4d"><b>satır 0</b></font></td></tr>
+          <tr><td border="0"><font color="#6b7590">indeks</font></td><td bgcolor="#f2eee6">0</td><td bgcolor="#f2eee6">1</td><td bgcolor="#f2eee6">2</td></tr>
+          <tr><td border="0"><font color="#6b7590">değer</font></td><td><b>1</b></td><td><b>2</b></td><td><b>3</b></td></tr>
+        </table>>];
+    s1 [label=<
+        <table border="0" cellborder="1" cellspacing="0" cellpadding="6" color="#be3a5a">
+          <tr><td colspan="4" border="0"><font color="#be3a5a"><b>satır 1</b></font></td></tr>
+          <tr><td border="0"><font color="#6b7590">indeks</font></td><td bgcolor="#f2eee6">0</td><td bgcolor="#f2eee6">1</td><td bgcolor="#f2eee6">2</td></tr>
+          <tr><td border="0"><font color="#6b7590">değer</font></td><td><b>4</b></td><td><b>5</b></td><td><b>6</b></td></tr>
+        </table>>];
+    t:p:e -> dis:w;
+    dis:a:e -> s0 [color="#1f7a4d"];
+    dis:b:e -> s1 [color="#be3a5a"];
+}

@@ -1,0 +1,265 @@
+---
+week: 14
+title: "Lab 14 · Metin, Şifre ve Nehir"
+description: "Dönemin son labı: Üç küçük metin programını kağıtta izliyor, sayma, ters çevirme, palindrom ve Sezar şifresi metotlarını yazıyor, sonra ilk haftanın nehir bulmacasının çözümünü denetleyen programı tamamlıyorsunuz. Tek dosyalık iskelet kendi kendini sınıyor; sonunda portfolyonuzun bir metodunu 30 saniyede anlatıyorsunuz."
+status: hazir
+objectives:
+  - "indexOf, substring, karakter aritmetiği ve değişmezlik içeren kısa programları kağıtta izler."
+  - "Karakter sayma, ters çevirme ve palindrom denetimini birer metot olarak yazar."
+  - "Karakter aritmetiği ve kalan işleciyle Sezar şifresini yazar."
+  - "Nehir bulmacasının kısıtını ve bir hamle dizisinin çözüm olup olmadığını denetleyen metotları yazar."
+  - "Portfolyo uygulamasının bir metodunu lab sorumlu hocasına 30 saniyede anlatır."
+tools:
+  - "OnlineGDB (çevrimiçi Java derleyicisi) ya da JDK 21"
+  - "Kağıt ve kalem"
+deliverable: "Dosya teslimi yok. Lab seansında ekranınızdaki sonuç satırı ve portfolyonuzun bir metodunu 30 saniyede anlatmanız yeterli; lab sorumlu hocanız yoklama listesine işler."
+milestone: "KT4"
+---
+
+## Ne zaman, nerede, kiminle
+
+| Şube | Tarih | Yürütücü |
+|---|---|---|
+| A | 30 Aralık 2026 Çarşamba, 13.15 | Arş. Gör. Ömer Miraç Kökçam |
+| B | 31 Aralık 2026 Perşembe | Arş. Gör. Ömer Miraç Kökçam |
+
+Bu lab [14. haftanın](/haftalar/hafta-14) panolarını uyguluyor ve dönemin son labı. İki işiniz var: metin metotlarını ve nehir bulmacasını bitirmek, sonra kendi portfolyonuzdan bir metodu anlatmak.
+
+> [!not] Her şey lab seansında: hiçbir yere dosya yüklemiyorsunuz
+> İskeleti kopyalayıp çalıştıracaksınız; program kendi kendini sınayacak ve en alt satırda kaç testin geçtiğini yazacak. Lab sorumlu hocanız sonucu **ekranınızda** görecek ve yoklama listesine işleyecek. Yanınızda kağıt ve kalem olsun.
+
+> [!uyari] Yapay zeka: sarı bölge
+> Asistana kavram ve sözdizimi sorabilirsiniz: "charAt ne döndürür?", "char'a sayı eklenince ne olur?" serbest. Ama izleme programlarını asistana izletmek ya da "sezar metodunu yaz" demek görevi yaptırmaktır ve yasaktır. Final kırmızı bölge; bugün kendi başınıza yazdığınız her metot finalin provasıdır.
+
+## Nasıl çalışacaksınız
+
+Önerdiğimiz ortam yine **OnlineGDB**: İskelet kutusunun sağ üstündeki **OnlineGDB için kopyala ve aç** düğmesine basın, editördeki örnek kodu silip kendi kopyaladığınızı yapıştırın ve **Run** düğmesine basın. Kendi bilgisayarınızda çalışıyorsanız dosyayı `Main.java` adıyla kaydedip `javac Main.java` ve `java Main` yazın.
+
+> [!not] Program ortasında çökerse
+> Bugün göreceğiniz mesaj büyük olasılıkla `StringIndexOutOfBoundsException`: Bir metnin olmayan karakterini istediniz. Mesajdaki `index` ve `length` sayılarına bakın; çoğu zaman döngü `length()` yerine bir fazlasına kadar dönüyordur ya da sondan başlayan döngü `length() - 1` yerine `length()`'ten başlıyordur.
+
+## İskelet
+
+Dosyanın üst kısmında beş görevin metotları, çizginin altında hazır kontrol bölümü duruyor. Kontrol bölümüne dokunmayacaksınız; tek istisna, bonusu yaparsanız en sondaki yorum satırlarını açmanız.
+
+<CodeTry title="Lab 14 iskeleti: Main.java" hint="İskeleti hiç değiştirmeden çalıştırırsanız en altta 'Sonuc: 5/20 test gecti' görürsünüz. Her şeye 'hayır' diyen bir metot, cevabı zaten 'hayır' olan testlerden geçer. Bir testin geçmesi, metodun doğru olduğunu kanıtlamaz." sinif>
+
+```java
+public class Main {
+
+    // ============ GOREV 1: Kagitta izle, tahminini yaz ============
+
+    static int izlemeA() {
+        String s = "ALGORITMA";
+        return s.indexOf("RIT") + s.substring(2, 5).length();
+    }
+
+    static int tahminA() {
+        return -1;   // izlemeA ne dondurur? -1 yerine yazin
+    }
+
+    static int izlemeB() {
+        char c = 'D';
+        int fark = c - 'A';
+        char d = (char) ('a' + fark + 1);
+        return d - 'a';
+    }
+
+    static int tahminB() {
+        return -1;   // izlemeB ne dondurur?
+    }
+
+    static int izlemeC() {
+        String s = "kedi";
+        s.toUpperCase();
+        String t = s + "ler";
+        t = t.substring(1);
+        return s.length() * 10 + t.length();
+    }
+
+    static int tahminC() {
+        return -1;   // izlemeC ne dondurur?
+    }
+
+    // ============ GOREV 2: Say ve cevir ============
+
+    // metin icinde harf kac kez geciyor?
+    static int harfSay(String metin, char harf) {
+        return 0;
+    }
+
+    // metnin tersini YENI bir String olarak dondurur
+    static String tersCevir(String metin) {
+        return "";
+    }
+
+    // ============ GOREV 3: Palindrom ============
+
+    // metin tersinden de ayni okunuyorsa true (bos metin ve tek harf palindromdur)
+    static boolean palindromMu(String metin) {
+        return false;
+    }
+
+    // ============ GOREV 4: Sezar sifresi ============
+
+    // Buyuk harfleri (A-Z) alfabede kaydir kadar ileri tasir; Z'den sonra A'ya doner.
+    // Buyuk harf olmayan karakterler (bosluk, rakam) oldugu gibi kalir.
+    // kaydir 0 ile 25 arasindadir.
+    static String sezar(String metin, int kaydir) {
+        return "";
+    }
+
+    // ============ GOREV 5: Nehir bulmacasi ============
+
+    // kiyi[0] ciftci, kiyi[1] tilki, kiyi[2] tavuk, kiyi[3] misir
+    // false: baslangic kiyisinda, true: karsi kiyida
+
+    // Tilki tavukla ya da tavuk misirla ciftcisiz kaldiysa false
+    static boolean guvenliMi(boolean[] kiyi) {
+        return false;
+    }
+
+    // Ciftci karsiya gecer; kim 0 degilse o da onunla gecer (HAZIR, dokunmayin)
+    static void tasi(boolean[] kiyi, int kim) {
+        kiyi[0] = !kiyi[0];
+        if (kim != 0) {
+            kiyi[kim] = !kiyi[kim];
+        }
+    }
+
+    // hamleler bulmacayi cozuyorsa true:
+    //  - her hamlede tasinan sey ciftciyle AYNI kiyida olmali (kim 0 ise bu kosul aranmaz)
+    //  - her hamleden sonra durum guvenli olmali
+    //  - sonunda dordu de karsi kiyida olmali
+    static boolean cozumMu(int[] hamleler) {
+        return false;
+    }
+
+    // ============ BONUS: anagramMi metodunu buraya, imzasiyla birlikte siz yazin ============
+
+
+
+    // ------------------------------------------------------------------
+    // Buradan asagisi KONTROL BOLUMU. Degistirmeyin.
+    // (Bonusu yaptiysaniz yalnizca en sondaki yorum satirlarini acin.)
+    // ------------------------------------------------------------------
+
+    static int testSayisi = 0;
+    static int gecen = 0;
+
+    static void kontrol(String ad, boolean dogru) {
+        testSayisi++;
+        if (dogru) {
+            gecen++;
+            System.out.println("  GECTI  " + ad);
+        } else {
+            System.out.println("  KALDI  " + ad);
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Gorev 1: izleme");
+        kontrol("tahminA", tahminA() == izlemeA());
+        kontrol("tahminB", tahminB() == izlemeB());
+        kontrol("tahminC", tahminC() == izlemeC());
+
+        System.out.println("Gorev 2: say ve cevir");
+        kontrol("harfSay(\"algoritma\", 'a')", harfSay("algoritma", 'a') == 2);
+        kontrol("harfSay(\"java\", 'z')", harfSay("java", 'z') == 0);
+        kontrol("tersCevir(\"java\")", tersCevir("java").equals("avaj"));
+        kontrol("tersCevir(\"a\") ve bos metin", tersCevir("a").equals("a") && tersCevir("").equals(""));
+
+        System.out.println("Gorev 3: palindrom");
+        kontrol("palindromMu(\"kabak\")", palindromMu("kabak"));
+        kontrol("palindromMu(\"kitap\") ve \"kabuk\"", !palindromMu("kitap") && !palindromMu("kabuk"));
+        kontrol("palindromMu: bos metin, \"a\" ve \"anna\"", palindromMu("") && palindromMu("a") && palindromMu("anna"));
+
+        System.out.println("Gorev 4: sezar");
+        kontrol("sezar(\"ABC\", 3)", sezar("ABC", 3).equals("DEF"));
+        kontrol("sezar(\"XYZ\", 3)", sezar("XYZ", 3).equals("ABC"));
+        kontrol("sezar(\"JAVA 21\", 1)", sezar("JAVA 21", 1).equals("KBWB 21"));
+        kontrol("sifrele, sonra geri coz", sezar(sezar("MERHABA", 7), 19).equals("MERHABA") && !sezar("MERHABA", 7).equals("MERHABA"));
+
+        System.out.println("Gorev 5: nehir");
+        kontrol("baslangic guvenli", guvenliMi(new boolean[] {false, false, false, false}));
+        kontrol("tilki ile tavuk yalniz", !guvenliMi(new boolean[] {true, false, false, true}));
+        kontrol("tavuk ile misir karsida yalniz", !guvenliMi(new boolean[] {false, false, true, true}));
+        kontrol("tilki ile misir yalniz kalabilir", guvenliMi(new boolean[] {false, true, false, true}));
+        kontrol("yedi hamlelik cozum", cozumMu(new int[] {2, 0, 1, 2, 3, 0, 2}));
+        kontrol("bozuk cozumler", !cozumMu(new int[] {1, 0, 2}) && !cozumMu(new int[] {2, 0, 1}) && !cozumMu(new int[] {2, 1}));
+
+        // Bonusu yaptiysaniz asagidaki iki satirin basindaki // isaretlerini silin:
+        // kontrol("anagramMi(\"KALEM\", \"MELAK\")", anagramMi("KALEM", "MELAK") && anagramMi("ABBA", "BABA"));
+        // kontrol("anagram olmayanlar", !anagramMi("KALEM", "KALE") && !anagramMi("AAB", "ABB"));
+
+        System.out.println();
+        System.out.println("Sonuc: " + gecen + "/" + testSayisi + " test gecti");
+    }
+}
+```
+
+</CodeTry>
+
+## Görev 1 · Kağıtta izle, programa sor (3 test, 10 dk)
+
+`izlemeA`, `izlemeB` ve `izlemeC` metotlarının döndüreceği değeri **çalıştırmadan, kağıtta** bulun ve hemen altlarındaki `tahmin` metotlarına, `-1`'in yerine yazın. Program cevabı söylemez; yalnızca tahmininizin tutup tutmadığını söyler.
+
+- **A** için kelimeyi dersteki gibi kutulara yazın ve altına indeksleri koyun. `substring(2, 5)` hangi kutuda başlıyor, hangisinden önce duruyor?
+- **B** için harflerin sırasını yazın: A sıfırıncı, B birinci. `c - 'A'` size ne veriyor?
+- **C**'de her satırdan sonra `s` ve `t`'nin değerini yazın. İkinci satır `s`'yi değiştiriyor mu?
+
+## Görev 2 · `harfSay` ve `tersCevir` (4 test, 8 dk)
+
+Dersin yedinci panosundaki iki kalıp. Sayfayı kapatıp kendiniz yazmayı deneyin; takılırsanız bakın. `tersCevir`'de döngünün nereden başlayıp nerede bittiğine dikkat edin; boş metin için de çalışmalı.
+
+## Görev 3 · `palindromMu` (3 test, 6 dk)
+
+İki uçtan ortaya yürüyen döngü. Üçüncü teste bakın: Boş metin ve tek harfli metin de palindromdur; döngünüz hiç dönmeden doğru cevabı vermeli. İkinci testteki `kabuk` sözcüğü, yalnızca ilk ve son harfe bakan bir çözümü yakalar.
+
+## Görev 4 · `sezar` (4 test, 14 dk)
+
+Bilinen en eski şifrelerden biri: Her harf alfabede sabit sayıda ileri kaydırılır. Üç kaydırmayla A, D olur; B, E olur. Dersin beşinci panosundaki karakter hesabının uygulaması.
+
+Metot yalnızca büyük harfleri kaydırıyor; boşluk ve rakamlar olduğu gibi kalıyor. Bir karakterin büyük harf olup olmadığını iki karşılaştırmayla anlarsınız: `c >= 'A' && c <= 'Z'`.
+
+Asıl mesele alfabenin sonu: Z'den sonra A gelmeli. Önce harfin alfabedeki sırasını bulun (`c - 'A'`), kaydırmayı ekleyin, sonra sonucu 0 ile 25 arasına geri sarın. Hangi işleç bir sayıyı sarar? Altıncı haftadan beri kullanıyorsunuz. Son adımda sırayı yeniden karaktere çevirmeyi ve `(char)` yazmayı unutmayın.
+
+Son test bir şeyi gösteriyor: 7 kaydırmayla şifrelenen metin, 19 kaydırmayla çözülüyor. Neden 19?
+
+## Görev 5 · Nehir bulmacası (6 test, 16 dk)
+
+Dönemi başladığı yerde bitiriyoruz. `tasi` metodu hazır; siz iki metot yazacaksınız.
+
+**`guvenliMi`** dersin onuncu panosundaki iki `if`. Kağıda dört kutu çizin ve testlerdeki dört durumu tek tek işaretleyin; hangisinde kim kiminle yalnız?
+
+**`cozumMu`** bir hamle dizisi alıyor ve bulmacayı gerçekten çözüp çözmediğini söylüyor. Metodun içinde dört kutuluk yeni bir `kiyi` dizisi oluşturun ve hamleleri sırayla oynatın. Üç şeyi denetleyeceksiniz:
+
+1. Çiftçi yanına ancak kendi kıyısındaki birini alabilir. Taşımadan **önce** bakın.
+2. Her hamleden **sonra** durum güvenli olmalı.
+3. Döngü bittiğinde dördü de karşıda olmalı.
+
+Son testteki üç bozuk çözümün her biri bu üç kuraldan birini çiğniyor. Hangisi hangisini?
+
+## Bonus · `anagramMi` (2 test, 10 dk)
+
+Bir metodu baştan sona, imzasıyla birlikte, kendiniz yazacağınız yer. `anagramMi` iki metin alıyor ve biri ötekinin harflerinin yeniden dizilişiyse `true` döndürüyor: KALEM ile MELAK gibi. Metinlerin yalnızca büyük harflerden oluştuğunu varsayabilirsiniz.
+
+İpucu: Yirmi altı kutuluk bir sayaç dizisi ve `c - 'A'` yeterli; sıralamaya gerek yok. Son teste dikkat edin: `AAB` ile `ABB` aynı harfleri içerir ama anagram değildir. Metodu yazdıktan sonra `main`'in sonundaki iki yorum satırını açın; toplam test sayınız 22'ye çıkacak.
+
+## Ekranda kontrol: portfolyonuzdan 30 saniye
+
+En alttaki satır `Sonuc: 15/20` ya da daha fazlasını gösterdiğinde lab sorumlu hocanızı çağırın. Bu kez soru labdan değil, **portfolyonuzdan** gelecek: Deponuzu açın, hocanız bir metodunuzu seçecek ve şunlardan birini soracak:
+
+- Bu metot ne alıyor, ne döndürüyor?
+- Şu girdiyle çağırsam hangi satırlar çalışır, sonuç ne olur?
+- Bu metodun Python sürümünde hangi satır farklı yazıldı?
+
+Cevabınız otuz saniyeyi geçmesin. Finaldeki on beş puanlık portfolyo sorusu tam olarak bu türden; bugünkü anlatım onun provası.
+
+## Bitiremediyseniz
+
+Görev 1, 2, 3 ve 4'ün testlerinin geçmesi ve portfolyo anlatımı bu lab için yeterli. Nehir bulmacasını evde, kendiniz için tamamlayın; gönderilecek bir şey yok.
+
+## Bitirdiyseniz
+
+Yirmi testin hepsi geçtiyse final için en verimli çalışma şu: Önceki labların izleme sorularına dönün ve her birini yeniden, kağıtta çözün. Sonra kendi portfolyonuzdaki her metodu küçük bir girdiyle kağıtta izleyin. Dönem boyunca emeğiniz için teşekkürler.

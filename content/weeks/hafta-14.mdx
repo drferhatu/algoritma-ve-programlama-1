@@ -1,0 +1,536 @@
+---
+week: 14
+title: "Son Ders: Metin, Nehir ve Üç Dil"
+topic: "String ve char, length/charAt/substring/indexOf, değişmezlik, == ile equals farkı, karakter sayma, ters çevirme ve palindrom; nehir bulmacasının durum dizisiyle kodu; aynı algoritmanın Java, Python ve C sürümleri; dönemin özeti ve KT4"
+description: "Dönemin son dersi on yedi panoda: Metnin aslında bir karakter dizisi olduğunu görüyor, ilk haftada kağıtta çözdüğünüz nehir bulmacasını bu kez koda döküyor ve aynı algoritmayı üç ayrı dilde yan yana okuyoruz. Sonunda KT4 kontrol listesi, dönemin haritası ve final için son sözler var."
+module: m4
+semester: 1
+exam: false
+status: hazir
+changeNote: "Bu hafta ders panolarla ilerliyor: Sunum Modu düğmesi panoları tam ekran açar. KT4 son teslimi bugün, 25 Aralık Cuma 23.59."
+milestone: "KT4"
+tags:
+  - "String"
+  - "char"
+  - "charAt"
+  - "substring"
+  - "equals"
+  - "palindrom"
+  - "nehir bulmacası"
+  - "Python"
+  - "C"
+  - "KT4"
+objectives:
+  - "Bir String'i karakter karakter gezer; length, charAt, substring ve indexOf metotlarını kullanır."
+  - "char ile int ilişkisini, String'in değişmezliğini ve == ile equals farkını açıklar."
+  - "Karakter sayma, ters çevirme ve palindrom denetimini birer metot olarak yazar."
+  - "Nehir bulmacasının durumunu bir boolean dizisiyle tutar ve kısıtı denetleyen metodu okur."
+  - "Aynı algoritmanın Java, Python ve C sürümlerinde değişen ve değişmeyen kısımları ayırır; çeviriyi aynı girdiyle sınar."
+tools:
+  - "OnlineGDB (Java, Python, C)"
+  - "Gemini (sohbet modu)"
+  - "JDK 21"
+resources:
+  - title: "Java API: String"
+    url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html"
+    note: "Bugünkü dört metodun ve onlarcasının resmî listesi; finalden önce length, charAt, substring ve equals açıklamalarına bir kez bakın."
+  - title: "Think Java 2, Bölüm 6: Loops and Strings"
+    url: "https://chrismayfield.github.io/ThinkJava2/ch06.html"
+    note: "String'i döngüyle gezme, ters çevirme ve equals; üçüncü ile yedinci panoların kitap karşılığı."
+  - title: "CodingBat: String-1"
+    url: "https://codingbat.com/java/String-1"
+    note: "Döngüsüz kısa String soruları; final öncesi en hızlı antrenman."
+  - title: "LeetCode 125: Valid Palindrome"
+    url: "https://leetcode.com/problems/valid-palindrome/"
+    note: "Yedinci panodaki iki uçtan yürüyen döngünün mülakat hali."
+  - title: "OnlineGDB"
+    url: "https://www.onlinegdb.com/"
+    note: "Sağ üstteki dil menüsünden Java, Python 3 ve C seçilir; üç dil sürümünüzü aynı yerde sınayabilirsiniz."
+  - title: "Proje sayfası"
+    url: "https://drferhatu.github.io/algoritma-ve-programlama-1/proje"
+    note: "KT4 şartları; teslim bu gece 23.59."
+---
+
+## Derse Başlamadan Önce
+
+Bugün dönemin son dersi ve üç kısa durağımız var: metin, nehir, üç dil. Hazırlık gerekmiyor. İlk haftada nehir bulmacasını çözdüğünüz kağıt duruyorsa yanınıza alın; yoksa dert değil.
+
+Bu hafta sayfa panolardan oluşuyor. Aşağıdaki **Sunum Modu** düğmesi panoları tam ekran açar; ok tuşlarıyla ilerler, Esc ile kapanır. Düğmeye basmadan da panoları alt alta okuyabilirsiniz.
+
+## Panolar
+
+<Panolar>
+
+<Pano baslik="Son ders: üç durak">
+
+On dört hafta önce bir nehir kıyısında, kağıt kalemle başladık. Bugün aynı kıyıya geri dönüyoruz; ama bu kez elinizde değişkenler, döngüler, metotlar ve diziler var.
+
+<Hat ogeler={[
+  ['🔤', 'Metin', 'Aylardır tırnak içinde yazdığınız şeyin içine bakıyoruz.'],
+  ['🚣', 'Nehir', 'İlk haftanın bulmacasını bu kez program çözüyor.'],
+  ['🌍', 'Üç dil', 'Aynı algoritmayı Java, Python ve C ile yan yana okuyoruz.'],
+  ['🏁', 'Kapanış', 'KT4 bu gece. Sonra dönemin haritası ve final.'],
+]} />
+
+</Pano>
+
+<Pano baslik="On bir satır" etiket="Sahadan">
+
+22 Mart 2016 günü dünyanın dört bir yanında yazılım ekipleri aynı hatayı aldı: Projeleri artık derlenmiyordu. Facebook'un, Netflix'in, Spotify'ın kullandığı araçlar bir anda durmuştu.
+
+<Kutular ogeler={[
+  ['📦', 'Ne oldu?', 'Azer Koçulu adında Türk bir yazılımcı, bir isim anlaşmazlığı yüzünden kendi yazdığı paketleri ortak depodan sildi.', '', ''],
+  ['✂️', 'Silinenlerden biri', 'Adı <code>left-pad</code>: Bir metnin soluna, istenen uzunluğa gelene kadar boşluk ekleyen küçük bir fonksiyon.', '', 'kotu'],
+  ['🧱', 'Neden çöktü?', 'Binlerce proje, zincirleme biçimde bu küçük pakete bağlıydı. Tuğla çekilince duvar indi.', '', ''],
+]} />
+
+<Vurgu tur="sonuc">Bütün paket <em>11 satırdı</em>: bir döngü ve bir metin birleştirme.</Vurgu>
+
+<Vurgu>Bugün yazacağınız metotlar o on bir satırla aynı boyda ve aynı türden. Metin işlemek küçük iş gibi görünür; ama yazılımın neredeyse tamamı metin taşır: adlar, adresler, parolalar, mesajlar, kodun kendisi.</Vurgu>
+
+</Pano>
+
+<Pano baslik="Metin, bir karakter dizisidir">
+
+On birinci haftadan beri dizileri biliyorsunuz. `String` de aynı fikirdir: Yan yana duran, sıfırdan numaralanan karakterler.
+
+<Harfler metin="MERHABA" />
+
+<Kutular ogeler={[
+  ['📏', 'length()', 'Kaç karakter var? Dizideki <code>length</code>in aksine burada parantez var.', '7', ''],
+  ['👆', 'charAt(i)', 'i numaralı karakter. Dizideki <code>d[i]</code> yerine bunu yazarsınız.', "charAt(0) → 'M'", ''],
+  ['✂️', 'substring(a, b)', 'a numaralı karakterden başlar, b numaralı karakterden <b>önce</b> durur.', 'substring(3, 6) → "HAB"', ''],
+  ['🔎', 'indexOf(parça)', 'Parçanın başladığı indeks; yoksa -1. On ikinci haftanın araması.', 'indexOf("HABA") → 3', ''],
+]} />
+
+<Vurgu>Son karakterin indeksi yine `length() - 1`. Sınırın dışına çıkarsanız tanıdık hatanın kardeşini görürsünüz: `StringIndexOutOfBoundsException`.</Vurgu>
+
+</Pano>
+
+<Pano baslik="String'i gezmek" etiket="Kod">
+
+Diziyi gezen döngünün aynısı; yalnızca `d.length` yerine `ad.length()`, `d[i]` yerine `ad.charAt(i)`.
+
+<CodeTry title="Harf harf" hint="Çıktı: Uzunluk: 7, Ilk harf: M, Son harf: A, sonra M-E-R-H-A-B-A-, Parca: HAB ve HABA nerede: 3." sinif>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        String ad = "MERHABA";
+
+        System.out.println("Uzunluk: " + ad.length());
+        System.out.println("Ilk harf: " + ad.charAt(0));
+        System.out.println("Son harf: " + ad.charAt(ad.length() - 1));
+
+        for (int i = 0; i < ad.length(); i++) {
+            System.out.print(ad.charAt(i) + "-");
+        }
+        System.out.println();
+
+        System.out.println("Parca: " + ad.substring(3, 6));
+        System.out.println("HABA nerede: " + ad.indexOf("HABA"));
+    }
+}
+```
+
+</CodeTry>
+
+<Vurgu tur="soru">`ad.substring(3, 6)` neden dört değil üç harf verdi?</Vurgu>
+
+</Pano>
+
+<Pano baslik="char aslında bir sayıdır">
+
+Bilgisayar harf bilmez; her karakterin bir numarası vardır. `char` tipi o numarayı tutar ve bu yüzden karakterlerle hesap yapılabilir. Tek tırnak tek karakter, çift tırnak metin demektir.
+
+<CodeTry title="Harflerle hesap" hint="Çıktı: A'nin kodu: 65, Bir sonraki harf: B, Kucuk hali: a ve Rakamin degeri: 8." sinif>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        char harf = 'A';
+        int kod = harf;
+        System.out.println("A'nin kodu: " + kod);
+
+        char sonraki = (char) (harf + 1);
+        System.out.println("Bir sonraki harf: " + sonraki);
+
+        char kucuk = (char) (harf + 32);
+        System.out.println("Kucuk hali: " + kucuk);
+
+        int rakam = '7' - '0';
+        System.out.println("Rakamin degeri: " + (rakam + 1));
+    }
+}
+```
+
+</CodeTry>
+
+<Vurgu>Harfler tabloda sırayla durur: A 65, B 66, C 67. Büyük harfle küçüğünün arası hep 32'dir. `'7' - '0'` hilesi bir rakam karakterini gerçek sayıya çevirir. Sezar şifresi bu hesabın üstüne kuruludur; bu haftanın labında yazacaksınız.</Vurgu>
+
+</Pano>
+
+<Pano baslik="İki tuzak: değişmezlik ve ==">
+
+String'in dizilerden iki önemli farkı var ve ikisi de sınavların, mülakatların gözdesidir.
+
+<Kutular ogeler={[
+  ['🧊', 'String değişmez', 'Bir String oluştuktan sonra içi değiştirilemez. <code>toUpperCase()</code> gibi metotlar eskisine dokunmaz, <b>yeni</b> bir String döndürür. Sonucu atamazsanız kaybolur.', 'ad = ad.toUpperCase();', ''],
+  ['⚖️', '== içeriğe bakmaz', 'On birinci haftadan biliyorsunuz: <code>==</code> adresleri karşılaştırır. İçerik için <code>equals</code> yazılır.', 'a.equals(b)', 'kotu'],
+]} />
+
+<CodeTry title="Atamayı unutma, equals yaz" hint="Çıktı: Atama yok: java, Atama var: JAVA, a == b: false ve a.equals(b): true." sinif>
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        String ad = "java";
+
+        ad.toUpperCase();
+        System.out.println("Atama yok: " + ad);
+
+        ad = ad.toUpperCase();
+        System.out.println("Atama var: " + ad);
+
+        String a = "java";
+        String b = new String("java");
+        System.out.println("a == b: " + (a == b));
+        System.out.println("a.equals(b): " + a.equals(b));
+    }
+}
+```
+
+</CodeTry>
+
+<Vurgu>İlki onuncu haftanın cümlesi: Döndürülen değeri almazsanız hiçbir şey değişmez. İkincisi on birinci haftanın cümlesi: İki ayrı nesnenin içeriği aynı olsa da adresleri farklıdır.</Vurgu>
+
+</Pano>
+
+<Pano baslik="Üç kalıp: say, çevir, karşılaştır" etiket="Kod">
+
+Metin sorularının büyük bölümü bu üç kalıbın çeşitlemesidir ve üçü de bildiğiniz döngülerdir.
+
+<CodeTry title="Üç küçük metot" hint="Çıktı: a sayisi: 2, Tersi: amtirogla, kabak: true ve kitap: false." sinif>
+
+```java
+public class Main {
+
+    static int harfSay(String metin, char harf) {
+        int sayac = 0;
+        for (int i = 0; i < metin.length(); i++) {
+            if (metin.charAt(i) == harf) {
+                sayac++;
+            }
+        }
+        return sayac;
+    }
+
+    static String tersCevir(String metin) {
+        String ters = "";
+        for (int i = metin.length() - 1; i >= 0; i--) {
+            ters = ters + metin.charAt(i);
+        }
+        return ters;
+    }
+
+    static boolean palindromMu(String metin) {
+        int sol = 0;
+        int sag = metin.length() - 1;
+        while (sol < sag) {
+            if (metin.charAt(sol) != metin.charAt(sag)) {
+                return false;
+            }
+            sol++;
+            sag--;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("a sayisi: " + harfSay("algoritma", 'a'));
+        System.out.println("Tersi: " + tersCevir("algoritma"));
+        System.out.println("kabak: " + palindromMu("kabak"));
+        System.out.println("kitap: " + palindromMu("kitap"));
+    }
+}
+```
+
+</CodeTry>
+
+<Vurgu>`harfSay` on birinci haftanın sayma kalıbı. `tersCevir` sondan başa yürüyen döngü. `palindromMu` iki uçtan ortaya yürür ve on ikinci haftanın kuralına uyar: "Değil" demek için tek fark yeter, "evet" demek için ortaya kadar gelmek gerekir. Karakterler `==` ile karşılaştırılabilir, çünkü `char` bir sayıdır.</Vurgu>
+
+</Pano>
+
+<Pano baslik="Çalışıyor ama cevap vermiyor" etiket="Mülakat">
+
+<Mulakat soru="Bir stajyerin yazdığı program kullanıcıya devam etmek isteyip istemediğini soruyor. Kullanıcı evet yazıyor ama program her seferinde Gule gule yazıyor. Neden?" kod={"Scanner giris = new Scanner(System.in);\nString cevap = giris.nextLine();\n\nif (cevap == \"evet\") {\n    System.out.println(\"Devam\");\n} else {\n    System.out.println(\"Gule gule\");\n}"} kaynak="Java mülakatlarının en bilinen String sorusu" ipucu="Klavyeden okunan metin ile kodun içine yazılmış metin bellekte aynı nesne mi?">
+
+`==` iki String'in **aynı nesne** olup olmadığına bakar. Klavyeden okunan `cevap`, program çalışırken oluşturulmuş yeni bir nesnedir; koddaki `"evet"` ise başka bir nesne. İçerikleri harfi harfine aynıdır ama adresleri farklıdır, koşul yanlış çıkar.
+
+Doğrusu: `if (cevap.equals("evet"))`.
+
+Bu hatanın sinsi yanı, bazen çalışıyor görünmesidir: Kodun içine yazılmış iki aynı metni Java tek nesnede birleştirir ve `==` doğru çıkar. Program testte geçer, gerçek kullanıcıda bozulur. Kural basit: **Metinleri her zaman `equals` ile karşılaştırın.**
+
+</Mulakat>
+
+</Pano>
+
+<Pano baslik="Nehir geri döndü">
+
+İlk hafta bir çiftçi, bir tilki, bir tavuk ve bir çuval mısırla nehrin kıyısındaydınız. O gün dört kelime öğrenmiştiniz. Bugün her birinin koddaki karşılığını biliyorsunuz.
+
+<Kutular ogeler={[
+  ['📍', 'Durum', 'Kim hangi kıyıda? Dört kutuluk bir <code>boolean</code> dizisi.', 'boolean[] kiyi', ''],
+  ['🚣', 'Hamle', 'Çiftçi karşıya geçer, yanında biri olabilir. Diziyi değiştiren bir metot.', 'tasi(kiyi, kim)', ''],
+  ['⛔', 'Kısıt', 'Tilki tavukla, tavuk mısırla yalnız kalamaz. İki <code>if</code>.', 'guvenliMi(kiyi)', 'kotu'],
+  ['🏁', 'Hedef', 'Dördü de karşıda mı? Dört koşul, üç <code>&&</code>.', 'kiyi[0] && kiyi[1] && ...', 'iyi'],
+]} />
+
+<Vurgu>`false` başlangıç kıyısı, `true` karşı kıyı. Dizi `new` ile oluşturulduğunda dört kutu da `false` gelir: Herkes başlangıçta. Bir canlıyı karşıya geçirmek, kutusundaki değeri `!` ile tersine çevirmektir.</Vurgu>
+
+</Pano>
+
+<Pano baslik="Kısıt: iki if">
+
+Bulmacanın bütün zorluğu tek bir metoda sığıyor. Tehlike, iki canlının **aynı kıyıda** ve çiftçinin **başka kıyıda** olmasıdır.
+
+```java
+static boolean guvenliMi(boolean[] kiyi) {
+    if (kiyi[1] == kiyi[2] && kiyi[0] != kiyi[1]) {
+        return false;                // tilki ile tavuk yalniz
+    }
+    if (kiyi[2] == kiyi[3] && kiyi[0] != kiyi[2]) {
+        return false;                // tavuk ile misir yalniz
+    }
+    return true;
+}
+```
+
+<Kutular ogeler={[
+  ['🦊🐔', 'kiyi[1] == kiyi[2]', 'Tilki ile tavuk aynı kıyıda.', '', ''],
+  ['👨‍🌾', 'kiyi[0] != kiyi[1]', 'Çiftçi o kıyıda değil.', '', ''],
+  ['💥', 'İkisi birden', 'Tavuk yenir. Durum güvenli değil.', '', 'kotu'],
+]} />
+
+<Vurgu tur="soru">Tilki ile mısır için neden üçüncü bir `if` yok?</Vurgu>
+
+</Pano>
+
+<Pano baslik="Yedi hamle" etiket="Kod">
+
+İlk hafta kağıda yazdığınız çözüm artık bir dizi: Her sayı, o hamlede kimin taşındığını söylüyor. Program çözümünüzü hamle hamle oynatıyor ve her adımın güvenli olup olmadığını denetliyor.
+
+<CodeTry title="Nehir bulmacası" hint="Yedi hamlenin hepsinde guvenli: true yazar, son satır Hepsi karsida: true olur. hamleler dizisini yalnızca 1 içerecek biçimde değiştirirseniz, yani önce tilkiyi götürürseniz, ilk satır guvenli: false çıkar." sinif>
+
+```java
+public class Main {
+
+    // kiyi[0] ciftci, kiyi[1] tilki, kiyi[2] tavuk, kiyi[3] misir
+    // false: baslangic kiyisinda, true: karsi kiyida
+
+    static boolean guvenliMi(boolean[] kiyi) {
+        if (kiyi[1] == kiyi[2] && kiyi[0] != kiyi[1]) {
+            return false;
+        }
+        if (kiyi[2] == kiyi[3] && kiyi[0] != kiyi[2]) {
+            return false;
+        }
+        return true;
+    }
+
+    static void tasi(boolean[] kiyi, int kim) {
+        kiyi[0] = !kiyi[0];
+        if (kim != 0) {
+            kiyi[kim] = !kiyi[kim];
+        }
+    }
+
+    public static void main(String[] args) {
+        String[] adlar = {"yalniz", "tilki", "tavuk", "misir"};
+        boolean[] kiyi = new boolean[4];
+        int[] hamleler = {2, 0, 1, 2, 3, 0, 2};
+
+        for (int i = 0; i < hamleler.length; i++) {
+            tasi(kiyi, hamleler[i]);
+            System.out.println((i + 1) + ". hamle: " + adlar[hamleler[i]] + ", guvenli: " + guvenliMi(kiyi));
+        }
+
+        boolean bitti = kiyi[0] && kiyi[1] && kiyi[2] && kiyi[3];
+        System.out.println("Hepsi karsida: " + bitti);
+    }
+}
+```
+
+</CodeTry>
+
+<Vurgu>Bu kırk satırda dönemin tamamı var: değişken, tip, koşul, döngü, iki metot, üç dizi ve bir metin dizisi. `tasi` metodu `void` ama diziyi değiştiriyor; on birinci haftanın dersi. İlk hafta bu programı yapay zekaya yazdırıp okumaya çalışmıştınız. Bugün her satırını siz açıklayabilirsiniz.</Vurgu>
+
+</Pano>
+
+<Pano baslik="Aynı algoritma, üç dil">
+
+Sekizinci haftada Öklid'in EBOB algoritmasını yazmıştınız. Aşağıda aynı algoritma üç ayrı dilde duruyor. Önce benzerliklere, sonra farklara bakın.
+
+<Yan kolon={3}>
+
+```java
+// Java
+static int ebob(int a, int b) {
+    while (b != 0) {
+        int kalan = a % b;
+        a = b;
+        b = kalan;
+    }
+    return a;
+}
+```
+
+```python
+# Python
+def ebob(a, b):
+    while b != 0:
+        kalan = a % b
+        a = b
+        b = kalan
+    return a
+```
+
+```c
+// C
+int ebob(int a, int b) {
+    while (b != 0) {
+        int kalan = a % b;
+        a = b;
+        b = kalan;
+    }
+    return a;
+}
+```
+
+</Yan>
+
+<Vurgu tur="sonuc">Üçü de `ebob(48, 18)` için <em>6</em> verir.</Vurgu>
+
+<Vurgu>Döngü aynı, koşul aynı, üç atama aynı sırada. Değişen yalnızca yazım. Bu dönem Java öğrenmediniz; **algoritma kurmayı** öğrendiniz ve onu Java ile yazdınız. Yeni bir dil, bildiğiniz düşünceye yeni bir yazım demektir.</Vurgu>
+
+</Pano>
+
+<Pano baslik="Ne değişti, ne değişmedi?">
+
+| | Java | Python | C |
+|---|---|---|---|
+| Tip bildirimi | `int kalan` | yok, çalışırken belirlenir | `int kalan` |
+| Blok nasıl belli olur | süslü parantez | girinti | süslü parantez |
+| Satır sonu | noktalı virgül | yok | noktalı virgül |
+| Nasıl çalışır | derlenir, sonra sanal makinede çalışır | satır satır yorumlanır | makine koduna derlenir |
+| Dizi sınırı | denetler, programı durdurur | denetler, programı durdurur | **denetlemez** |
+
+<Vurgu>Son satır tanıdık gelmeli. On birinci haftadaki iki hikayenin, CrowdStrike'ın ve Heartbleed'in geçtiği dil C ailesiydi: Sınırı denetlemeyen dilde, denetimi programcı yazar.</Vurgu>
+
+<Vurgu tur="don">Yazım değişir, algoritma kalır.</Vurgu>
+
+</Pano>
+
+<Pano baslik="Çeviriyi doğrulamak">
+
+KT4 için çekirdek algoritmanızı yapay zekaya Python'a ve C'ye çevirteceksiniz. Çeviri birkaç saniye sürer; işiniz ondan sonra başlar. Aynı ifade üç dilde aynı sonucu vermeyebilir:
+
+<Kutular ogeler={[
+  ['☕', 'Java', '<code>7 / 2</code>', '3', ''],
+  ['🐍', 'Python', '<code>7 / 2</code>', '3.5', 'kotu'],
+  ['⚙️', 'C', '<code>7 / 2</code>', '3', ''],
+]} />
+
+<Vurgu>Python'da `/` her zaman kesirli böler; tam sayı bölmesi `//` ile yazılır. Ortalama, ikili aramanın orta noktası, sudokunun kutu köşesi: Bu dönem tam sayı bölmesine dayanan her kod, çeviride sessizce bozulabilir.</Vurgu>
+
+```text
+Aşağıdaki Java metodunu Python'a ve C'ye çevir. Algoritmayı DEĞİŞTİRME,
+değişken adlarını koru. Sonra iki dilde de Java'dan farklı davranabilecek
+satırları tek tek göster: tam sayı bölmesi, dizi sınırı, metin karşılaştırma.
+[METOT]
+```
+
+<Vurgu tur="sonuc">Doğrulama kuralı: <em>aynı girdi, aynı çıktı</em>. Üç sürümü de aynı üç girdiyle çalıştırın.</Vurgu>
+
+</Pano>
+
+<Pano baslik="KT4: bu gece 23.59">
+
+Portfolyonuzun son durağı. Finaldeki on beş puanlık soru, bu gece deponuzda duran sürümden gelecek. Push etmeden önce listeyi birlikte işaretleyelim:
+
+<Onay muhur="TESLİM" ogeler={[
+  'Uygulamam derleniyor ve menünün her seçeneği çalışıyor.',
+  'Menüde olmayan bir seçenek ya da harf girildiğinde program çökmüyor.',
+  'README dosyam uygulamanın ne yaptığını ve nasıl çalıştırıldığını anlatıyor.',
+  '<code>AI-BEYANI.md</code> dosyam dolu: hangi araç, ne için, hangi kısım benim.',
+  '<code>uc-dil/</code> klasöründe çekirdek algoritmamın Python ve C sürümleri var.',
+  'Üç sürümü aynı girdiyle çalıştırdım, aynı çıktıyı aldım; farkları bir paragrafta yazdım.',
+  'Son sürümü portfolyo depoma push ettim.',
+]} />
+
+</Pano>
+
+<Pano baslik="Dönemin haritası">
+
+<Kutular ogeler={[
+  ['🧭', 'Hafta 1–3', 'Algoritma nedir, değişken, tip, işleç. Nehir kıyısında kağıt kalem.', 'temel', ''],
+  ['🔀', 'Hafta 4–5', 'Karar vermek: <code>if</code>, <code>else</code>, <code>switch</code>, mantıksal işleçler.', 'seçim', ''],
+  ['🔁', 'Hafta 6–8', 'Tekrar etmek: <code>while</code>, <code>for</code>, iç içe döngü, ilk gerçek algoritmalar.', 'döngü', ''],
+]} />
+
+<Kutular ogeler={[
+  ['🧩', 'Hafta 9–10', 'Büyük işi bölmek: metot, parametre, dönüş değeri. Kopya gider, asıl kalır.', 'metot', ''],
+  ['🗃️', 'Hafta 11–13', 'Çok veriyi tutmak: dizi, arama, sıralama, tablo.', 'dizi', ''],
+  ['🏁', 'Hafta 14', 'Metin, nehir bulmacasının kodu ve üç dil.', 'bugün', 'iyi'],
+]} />
+
+<Vurgu tur="sonuc">Dört yapı taşı: <em>sıra, seçim, tekrar, soyutlama</em>. Göreceğiniz her program bunlardan kurulur.</Vurgu>
+
+</Pano>
+
+<Pano baslik="Final ve sonrası">
+
+<Kutular ogeler={[
+  ['📝', 'Final', 'On beş puanlık bir soru kendi portfolyonuzdan gelir: Bir metodunuzu okuyup ne yaptığını, bir girdide ne döndürdüğünü yazarsınız. Sınav kırmızı bölge: yapay zeka yok.', '', ''],
+  ['🧪', 'Lab 14', 'A şubesi 30 Aralık Çarşamba 13.15, B şubesi 31 Aralık Perşembe. Metin metotları ve portfolyonuzun 30 saniyelik anlatımı.', '', ''],
+  ['🚀', 'Algo-II', 'Bahar döneminde nesneler, sınıflar ve veri yapıları. Bugünkü <code>String</code> ilk nesnenizdi.', '', ''],
+]} />
+
+<Vurgu>Finale en iyi hazırlık, on haftadır lablarda yaptığınız şeydir: Kodu kağıtta, küçük bir girdiyle, satır satır izlemek. Yazabildiğiniz kadar değil, **okuyup anlatabildiğiniz** kadar bilirsiniz.</Vurgu>
+
+<Vurgu tur="soru">İlk hafta okuyamadığınız kırk satırı bugün siz anlattınız. Emeğinize sağlık.</Vurgu>
+
+</Pano>
+
+</Panolar>
+
+## Temel Kavramlar
+
+- **String**: Karakter dizisi tutan nesne. İndeksler sıfırdan başlar; uzunluk `length()` ile alınır.
+- **charAt(i)**: i numaralı karakteri verir.
+- **substring(a, b)**: a dahil, b hariç aralıktaki parçayı yeni bir String olarak verir.
+- **indexOf(parça)**: Parçanın ilk geçtiği indeks; yoksa -1.
+- **char**: Tek karakter; aslında bir sayıdır. `'A'` 65'tir, `'7' - '0'` 7 eder.
+- **Değişmezlik (immutability)**: Bir String oluştuktan sonra değişmez; metotlar yeni String döndürür.
+- **equals**: İçerik karşılaştırması. `==` adresleri karşılaştırır.
+- **Palindrom**: Tersinden okunuşu kendisiyle aynı olan metin.
+- **Durum dizisi**: Bir problemin o anki halini tutan dizi; nehir bulmacasında kimin hangi kıyıda olduğu.
+- **Sözdizimi ve algoritma**: Dilden dile değişen yazım ve değişmeyen düşünce.
+- **Derleme ve yorumlama**: C ve Java çalışmadan önce derlenir; Python satır satır yorumlanır.
+
+## Laboratuvara Hazırlık
+
+Lab 14, A şubesi **30 Aralık Çarşamba 13.15**, B şubesi **31 Aralık Perşembe**, yürütücüsü Arş. Gör. Ömer Miraç Kökçam. Düzen aynı: Tek dosyalık iskelet kendi kendini sınıyor, hiçbir yere dosya yüklenmiyor. Bu kez iki iş var: bugünkü metin metotlarını yazmak ve portfolyonuzun bir metodunu lab sorumlu hocanıza 30 saniyede anlatmak. Ayrıntı ve iskelet: [Lab 14](/laboratuvar/lab-14).
+
+## Tartışma Soruları
+
+1. On bir satırlık bir paketin silinmesi binlerce projeyi durdurdu. Başkasının yazdığı küçük bir koda bağımlı olmak ne zaman akıllıca, ne zaman risklidir? Portfolyonuzda yapay zekanın yazdığı bir metot aynı türden bir bağımlılık mı?
+2. Nehir programı sizin verdiğiniz yedi hamleyi denetliyor ama çözümü kendisi bulmuyor. Çözümü bulan bir program nasıl çalışırdı? Geçen haftanın "denetlemek kolay, çözmek zor" cümlesi burada da geçerli mi?
+3. Üç dildeki EBOB neredeyse aynı. Öyleyse neden bu kadar çok programlama dili var?
+4. Dönemin başında "yapay zeka kod yazıyorsa ben neden öğreniyorum?" diye sormuş olabilirsiniz. On dört hafta sonra cevabınız ne?
+
+## Haftanın Özeti
+
+Metin bir karakter dizisidir; nehir bulmacası bir durum dizisi ve iki koşuldur; aynı algoritma üç dilde aynı algoritmadır. Dönem boyunca öğrendiğiniz şey bir dilin kuralları değil, bir problemi adım adım çözülebilir hale getirmekti.
+
+Ders burada bitiyor. Kalan iki iş: Bu gece 23.59'a kadar KT4 ve gelecek hafta Lab 14. Finalde başarılar; bahar döneminde Algoritma ve Programlama II'de görüşürüz.

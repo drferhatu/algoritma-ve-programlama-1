@@ -108,11 +108,18 @@ Bu formül çalışır ve bilgisayarın içinde olan şey de aşağı yukarı bu
 
 </Puzzle>
 
-## Kapsüller
+## Panolar
 
-<Deste n={1} title="Tablo: önce satır, sonra sütun" renk="teal">
+Aşağıdaki **Sunum Modu** düğmesi panoları tam ekran açar; ok tuşlarıyla ilerler, Esc ile kapanır. Düğmeye basmadan da panoları alt alta okuyabilirsiniz. Her panonun sağ üstündeki etiket, hangi desteye ait olduğunu söyler.
 
-<Kare tur="kanca" rakam="254 × 63" kaynak="1979, VisiCalc: ilk elektronik hesap tablosunun satır ve sütun sayısı">
+<Panolar>
+
+
+<Pano baslik="Tablo: önce satır, sonra sütun" etiket="Deste 1 · Sahadan">
+
+<Vurgu tur="sonuc"><em>254 × 63</em></Vurgu>
+
+<Vurgu tur="don">1979, VisiCalc: ilk elektronik hesap tablosunun satır ve sütun sayısı</Vurgu>
 
 1978'de Harvard'da işletme okuyan Dan Bricklin, bir derste hocasının tahtaya çizdiği mali tabloyu izliyordu. Hoca bir hücredeki sayıyı değiştirdiğinde ona bağlı bütün hücreleri silip yeniden hesaplamak zorunda kalıyor, bir tanesini atladığında bütün tablo yanlış çıkıyordu. Bricklin o derste bir şey hayal etti: sayıları kendiliğinden yeniden hesaplanan bir tahta.
 
@@ -120,9 +127,11 @@ Arkadaşı Bob Frankston ile birlikte programı yazdılar ve 1979'da Apple II bi
 
 Bugün Excel dosyalarınız, veritabanı tablolarınız, bir derin öğrenme modelinin ağırlıkları, ekranınızdaki piksel ızgarası: Hepsi aynı fikrin torunudur. Bir değere iki numarayla ulaşırsınız: hangi satır, hangi sütun.
 
-</Kare>
+</Pano>
 
-<Kare tur="fikir" fikir="İki boyutlu dizi, satır ve sütunlardan oluşan bir tablodur. Bir hücreye iki indeksle ulaşırsınız ve sıra hiç değişmez: önce satır, sonra sütun.">
+<Pano baslik="Tablo: önce satır, sonra sütun" etiket="Deste 1 · Fikir">
+
+<Vurgu tur="soru">İki boyutlu dizi, satır ve sütunlardan oluşan bir tablodur. Bir hücreye iki indeksle ulaşırsınız ve sıra hiç değişmez: önce satır, sonra sütun.</Vurgu>
 
 Tek boyutlu dizide tipin yanına bir çift köşeli parantez koyuyordunuz; iki boyutlu dizide iki çift koyarsınız. `int[][] notlar = new int[3][4];` satırı "üç satırlı, dört sütunlu bir tam sayı tablosu oluştur" demektir. İlk sayı satır sayısı, ikinci sayı sütun sayısıdır ve on iki hücrenin hepsi, on birinci haftada öğrendiğiniz gibi, sıfırla dolu gelir.
 
@@ -134,9 +143,9 @@ Değerleri baştan biliyorsanız iç içe süslü parantez kullanırsınız: Dı
 
 "Önce satır, sonra sütun" cümlesini bugün yüksek sesle birkaç kez söyleyin. Matematikteki koordinat düzleminde önce yatay, sonra dikey söylemeye alışkınsınız; tablolarda sıra tersinedir ve iki boyutlu dizi hatalarının büyük bölümü bu ikisinin karışmasından doğar.
 
-</Kare>
+</Pano>
 
-<Kare tur="kod">
+<Pano baslik="Tablo: önce satır, sonra sütun" etiket="Deste 1 · Kod">
 
 <CodeTry title="İlk tablonuz" hint="Çıktı beş satır: Bos hucre: 0, Yazilan hucre: 88, 2. ogrencinin 3. sinavi: 77, Satir sayisi: 3 ve Sutun sayisi: 4." sinif>
 
@@ -167,9 +176,9 @@ Son iki satıra dikkat edin, çünkü günün geri kalanı onların üstüne kur
 
 Bulmacadaki tek sıralık diziyle karşılaştırın: Orada 77'ye ulaşmak için `1 * 4 + 2` hesabını siz yapıyordunuz. Burada `hazir[1][2]` yazıyorsunuz ve niyetiniz kodun üstünde okunuyor.
 
-</Kare>
+</Pano>
 
-<Kare tur="mulakat">
+<Pano baslik="Tablo: önce satır, sonra sütun" etiket="Deste 1 · Mülakat">
 
 <Mulakat soru="Aşağıdaki tablo için dört soruyu çalıştırmadan cevaplayın: Kaç hücresi var? m.length kaç? m[0].length kaç? m[1][2] ve m[2][1] erişimlerinden hangisi geçerli?" kod={"int[][] m = new int[2][3];"} kaynak="İki boyutlu dizilere giriş sorusu; satır ve sütunu karıştıranı ilk dakikada ayırır" ipucu="Kağıda iki satırlı, üç sütunlu bir tablo çizin ve satırları 0'dan, sütunları 0'dan numaralayın.">
 
@@ -181,15 +190,31 @@ Mülakatçı bu sorunun son kısmını bilerek böyle kurar. `[1][2]` ile `[2][1
 
 </Mulakat>
 
-</Kare>
+</Pano>
 
-<Kare tur="sira" sinifta="Sınıfın kendisi bir tablo. Sıraları önden arkaya satır, soldan sağa sütun diye numaralıyoruz; ikisi de sıfırdan başlıyor. Hoca bir hücre söylüyor: 'sinif[2][4]'. O hücrede oturan arkadaşınız ayağa kalkıyor. Sonra tersini yapıyoruz: Hoca birini gösteriyor, o kişi kendi indeksini söylüyor. Son komut: 'sinif[4][2]'. Az önce kalkan kişiyle aynı kişi mi kalktı?" dene="Kutuyu çalıştırın. Sonra hazir tablosuna dördüncü bir öğrenci satırı ekleyin ve yeniden çalıştırın: Satir sayisi kendiliğinden değişti mi? Ardından hazir[3][4] ve hazir[4][3] hücrelerini yazdırmayı deneyin ve iki hata mesajındaki sayıları karşılaştırın." istem="Java'da int[][] notlar = new int[3][4]; satırını, hiç programlama bilmeyen birine sinema salonundaki koltuk numaraları benzetmesiyle üç cümlede anlat. Sonra bana sor: notlar[3][0] hücresi var mı ve bu tablonun sütun sayısını hangi ifade verir?" dogrula="notlar[3][0] yoktur; satırlar 0, 1 ve 2'dir. Sütun sayısını notlar[0].length verir; notlar.length satır sayısıdır. Bot ikisini ters söylerse kod kutusundaki son iki satırı çalıştırıp kendi gözünüzle görün." />
+<Pano baslik="Tablo: önce satır, sonra sütun" etiket="Deste 1 · Sıra sizde">
 
-</Deste>
+**Sınıfta.** Sınıfın kendisi bir tablo. Sıraları önden arkaya satır, soldan sağa sütun diye numaralıyoruz; ikisi de sıfırdan başlıyor. Hoca bir hücre söylüyor: 'sinif[2][4]'. O hücrede oturan arkadaşınız ayağa kalkıyor. Sonra tersini yapıyoruz: Hoca birini gösteriyor, o kişi kendi indeksini söylüyor. Son komut: 'sinif[4][2]'. Az önce kalkan kişiyle aynı kişi mi kalktı?
 
-<Deste n={2} title="Dizilerin dizisi: her satır kendi başına bir dizi" renk="violet">
+**Dene.** Kutuyu çalıştırın. Sonra hazir tablosuna dördüncü bir öğrenci satırı ekleyin ve yeniden çalıştırın: Satir sayisi kendiliğinden değişti mi? Ardından hazir[3][4] ve hazir[4][3] hücrelerini yazdırmayı deneyin ve iki hata mesajındaki sayıları karşılaştırın.
 
-<Kare tur="kanca" rakam="10 × 20" kaynak="Haziran 1984, Moskova: Aleksey Pajitnov ve Tetris'in oyun alanı">
+**Sor.** Asistana şu istemi verin:
+
+```text
+Java'da int[][] notlar = new int[3][4]; satırını, hiç programlama bilmeyen birine sinema salonundaki koltuk numaraları benzetmesiyle üç cümlede anlat. Sonra bana sor: notlar[3][0] hücresi var mı ve bu tablonun sütun sayısını hangi ifade verir?
+```
+
+<Vurgu>**Doğrula.** notlar[3][0] yoktur; satırlar 0, 1 ve 2'dir. Sütun sayısını notlar[0].length verir; notlar.length satır sayısıdır. Bot ikisini ters söylerse kod kutusundaki son iki satırı çalıştırıp kendi gözünüzle görün.</Vurgu>
+
+</Pano>
+
+
+
+<Pano baslik="Dizilerin dizisi: her satır kendi başına bir dizi" etiket="Deste 2 · Sahadan">
+
+<Vurgu tur="sonuc"><em>10 × 20</em></Vurgu>
+
+<Vurgu tur="don">Haziran 1984, Moskova: Aleksey Pajitnov ve Tetris'in oyun alanı</Vurgu>
 
 1984'te Moskova'da bir araştırma merkezinde çalışan Aleksey Pajitnov, çocukluğunda sevdiği bir tahta bulmacasını bilgisayara taşımak istiyordu. Elindeki bilgisayarın ekranı resim bile çizemiyordu; şekilleri köşeli parantez karakterleriyle gösterdi. Ortaya çıkan oyun birkaç hafta içinde merkezdeki bütün bilgisayarlara, birkaç yıl içinde de bütün dünyaya yayıldı.
 
@@ -197,9 +222,11 @@ Tetris'in oyun alanı on sütun genişliğinde, yirmi satır yüksekliğinde bir
 
 Bu hareketi programlamanın iki yolu var. Birincisinde üstteki satırların her hücresini tek tek bir alt satıra kopyalarsınız. İkincisinde hiçbir hücreye dokunmazsınız; satırları bütün birer parça olarak ele alır ve yalnızca sıralarını değiştirirsiniz. İkinci yol, ancak her satır kendi başına taşınabilen bir nesneyse mümkündür. Java'da öyledir.
 
-</Kare>
+</Pano>
 
-<Kare tur="fikir" fikir="Java'da iki boyutlu dizi diye ayrı bir yapı yoktur. Olan şey dizilerin dizisidir: Dış dizinin her kutusunda bir satırın adresi durur.">
+<Pano baslik="Dizilerin dizisi: her satır kendi başına bir dizi" etiket="Deste 2 · Fikir">
+
+<Vurgu tur="soru">Java'da iki boyutlu dizi diye ayrı bir yapı yoktur. Olan şey dizilerin dizisidir: Dış dizinin her kutusunda bir satırın adresi durur.</Vurgu>
 
 On birinci haftada öğrendiniz: Dizi değişkeninin kutusunda dizi durmaz, dizinin adresi durur. Bugün aynı fikri bir kat daha uyguluyoruz. `int[][] t` yazdığınızda `t` bir diziyi gösterir; ama o dizinin kutularında sayılar değil, **başka dizilerin adresleri** vardır. Her adres bir satırı gösterir ve sayılar o satırların içindedir.
 
@@ -209,9 +236,9 @@ Bu resim, birinci destede havada kalan soruyu cevaplıyor. `t.length` dış dizi
 
 Bu yapının üç sonucu var. Birincisi, bir satırı tek başına bir değişkene alabilir, bir metoda verebilirsiniz: `int[] satir = t[1];` geçerlidir ve `satir`, on birinci haftadan bildiğiniz gibi, o satırın takma adı olur. İkincisi, iki satırın yerini değiştirmek için hücreleri kopyalamanız gerekmez; iki adresi takas etmeniz yeter. Tetris'in satırları böyle iner. Üçüncüsü, satırların aynı boyda olması zorunlu değildir: Her satır ayrı bir dizi olduğu için biri üç, öbürü beş kutulu olabilir. Böyle tablolara **düzensiz dizi** denir.
 
-</Kare>
+</Pano>
 
-<Kare tur="kod">
+<Pano baslik="Dizilerin dizisi: her satır kendi başına bir dizi" etiket="Deste 2 · Kod">
 
 Çalıştırmadan önce ilk çıktı satırını tahmin edin: `satir[0]`'ı değiştirdik, `t[1][0]` kaç?
 
@@ -255,9 +282,9 @@ Ortadaki üç satır, geçen haftaların takasının aynısı; yalnızca takas e
 
 Tablonun tamamını yazdırmak için `Arrays.toString` işe yaramaz; denerseniz her satır için `[I@` ile başlayan adres etiketlerini görürsünüz, çünkü dış dizinin kutularında adresler durur. İç içe dizileri yazdıran metodun adı `Arrays.deepToString`'dir. Son satırdaki `ucgen` ise düzensiz bir dizi: Üç satırının boyları 1, 2 ve 3. Bu yüzden bir tabloyu gezerken sütun sayısını `t[0].length` diye ezbere değil, bulunduğunuz satıra sorarak, `t[s].length` diye almak en güvenli alışkanlıktır.
 
-</Kare>
+</Pano>
 
-<Kare tur="mulakat">
+<Pano baslik="Dizilerin dizisi: her satır kendi başına bir dizi" etiket="Deste 2 · Mülakat">
 
 <Mulakat soru="int[][] t = new int[2][3]; satırı bellekte kaç dizi oluşturur? Bin satırlı, bin sütunlu bir tabloda iki satırın yerini değiştirmek kaç atama ister?" kaynak="Java'nın bellek modelini yoklayan soru" ipucu="İkinci destedeki resmi kağıda çizin ve kutu gruplarını sayın. Sonra kendinize sorun: Satır takası için sayılara dokunmak zorunda mıyım?">
 
@@ -269,15 +296,31 @@ Bin satırlı, bin sütunlu tabloda iki satırın yerini değiştirmek **üç at
 
 </Mulakat>
 
-</Kare>
+</Pano>
 
-<Kare tur="sira" sinifta="Tahtaya iki satırlı tabloyu üç ayrı kutu grubu olarak çiziyoruz. Bir gönüllü 't' oluyor ve elindeki ipi dış diziye bağlıyor; iki gönüllü daha dış dizinin kutularından satırlara ip geriyor. Sınıf komut veriyor: 't[1][0]'a 99 yaz' ve sınıf ipi parmağıyla izliyor. Sonra 'satırları takas et' komutu geliyor: Kim hareket ediyor, sayılar mı ipler mi?" dene="Kutuyu çalıştırın, sonra aynı kodu Python Tutor'un Java sayfasında adım adım ilerletin ve takas satırlarında oklara bakın. Son olarak Arrays.deepToString yerine Arrays.toString yazıp tablonun nasıl yazdırıldığına bakın: Köşeli parantezin içinde ne görüyorsunuz?" istem="Java'da int[][] t = new int[2][3]; satırından sonra bellekte ne olduğunu, kat kat çekmeceli bir dolap benzetmesiyle dört cümlede anlat. Sonra bana sor: t.length ile t[0].length neden farklı şeyleri verir?" dogrula="t.length dış dizinin boyudur, yani satır sayısı: 2. t[0].length ilk satırın boyudur: 3. Botun anlatımını Python Tutor'daki resimle karşılaştırın; resimde üç ayrı kutu grubu ve aralarında oklar görmelisiniz." />
+<Pano baslik="Dizilerin dizisi: her satır kendi başına bir dizi" etiket="Deste 2 · Sıra sizde">
 
-</Deste>
+**Sınıfta.** Tahtaya iki satırlı tabloyu üç ayrı kutu grubu olarak çiziyoruz. Bir gönüllü 't' oluyor ve elindeki ipi dış diziye bağlıyor; iki gönüllü daha dış dizinin kutularından satırlara ip geriyor. Sınıf komut veriyor: 't[1][0]'a 99 yaz' ve sınıf ipi parmağıyla izliyor. Sonra 'satırları takas et' komutu geliyor: Kim hareket ediyor, sayılar mı ipler mi?
 
-<Deste n={3} title="Tabloyu gezmek: döngünün içinde döngü" renk="emerald">
+**Dene.** Kutuyu çalıştırın, sonra aynı kodu Python Tutor'un Java sayfasında adım adım ilerletin ve takas satırlarında oklara bakın. Son olarak Arrays.deepToString yerine Arrays.toString yazıp tablonun nasıl yazdırıldığına bakın: Köşeli parantezin içinde ne görüyorsunuz?
 
-<Kare tur="kanca" rakam="200 milyon" kaynak="11 Mayıs 1997, New York: Deep Blue'nun bir saniyede incelediği satranç konumu sayısı">
+**Sor.** Asistana şu istemi verin:
+
+```text
+Java'da int[][] t = new int[2][3]; satırından sonra bellekte ne olduğunu, kat kat çekmeceli bir dolap benzetmesiyle dört cümlede anlat. Sonra bana sor: t.length ile t[0].length neden farklı şeyleri verir?
+```
+
+<Vurgu>**Doğrula.** t.length dış dizinin boyudur, yani satır sayısı: 2. t[0].length ilk satırın boyudur: 3. Botun anlatımını Python Tutor'daki resimle karşılaştırın; resimde üç ayrı kutu grubu ve aralarında oklar görmelisiniz.</Vurgu>
+
+</Pano>
+
+
+
+<Pano baslik="Tabloyu gezmek: döngünün içinde döngü" etiket="Deste 3 · Sahadan">
+
+<Vurgu tur="sonuc"><em>200 milyon</em></Vurgu>
+
+<Vurgu tur="don">11 Mayıs 1997, New York: Deep Blue'nun bir saniyede incelediği satranç konumu sayısı</Vurgu>
 
 11 Mayıs 1997'de dünya satranç şampiyonu Garry Kasparov, altı oyunluk bir maçın son oyununda on dokuzuncu hamleden sonra masadan kalktı. Rakibi IBM'in Deep Blue adlı bilgisayarıydı ve maç 3,5'a 2,5 makinenin lehine bitmişti. Bir dünya şampiyonu, turnuva koşullarında ilk kez bir bilgisayara maç kaybediyordu.
 
@@ -285,9 +328,11 @@ Deep Blue satrançtan anlamıyordu; saniyede yaklaşık iki yüz milyon konumu i
 
 Satranç tahtası, sudoku, mayın tarlası, bir fotoğrafın pikselleri, bir oyunun haritası: Tablo olan her şeyin üstündeki işlemlerin çoğu aynı iskelete oturur. Her satır için, o satırdaki her hücreye bak.
 
-</Kare>
+</Pano>
 
-<Kare tur="fikir" fikir="Bir tabloyu gezmek için iki döngü iç içe yazılır: Dıştaki satırları, içteki o satırın sütunlarını dolaşır. Dış döngünün her turunda iç döngü baştan sona bir kez döner.">
+<Pano baslik="Tabloyu gezmek: döngünün içinde döngü" etiket="Deste 3 · Fikir">
+
+<Vurgu tur="soru">Bir tabloyu gezmek için iki döngü iç içe yazılır: Dıştaki satırları, içteki o satırın sütunlarını dolaşır. Dış döngünün her turunda iç döngü baştan sona bir kez döner.</Vurgu>
 
 Sekizinci haftada iç içe döngüyle yıldızlardan desenler çizmiştiniz ve o gün şunu söylemiştik: Dış döngü satırı seçer, iç döngü o satırı doldurur. İki boyutlu dizide bu cümle kelimesi kelimesine geçerlidir.
 
@@ -297,9 +342,9 @@ Sayaçlara `i` ve `j` yerine `s` ve `k` gibi anlamlı adlar vermek, bu derste ı
 
 Yalnızca okuyacaksanız for-each de iç içe yazılabilir ve ikinci destenin resmini kodda gösterir: `for (int[] satir : t)` dış dizinin kutularını, yani satırları verir; içindeki `for (int deger : satir)` o satırın değerlerini.
 
-</Kare>
+</Pano>
 
-<Kare tur="kod">
+<Pano baslik="Tabloyu gezmek: döngünün içinde döngü" etiket="Deste 3 · Kod">
 
 On bir ve on ikinci haftaların kalıpları, yani toplam ve en büyük, burada da aynen çalışıyor; yalnızca döngü bir kat daha sarılıyor.
 
@@ -339,9 +384,9 @@ Tabloyu ekrana tablo gibi yazdıran şey iki küçük ayrıntı. İç döngüde 
 
 `enBuyuk` yine tablonun kendi içinden, `notlar[0][0]` ile başlatılıyor; on birinci haftanın kuralı değişmedi. İç döngünün koşulunda `notlar[s].length` yazdığına dikkat edin: Sütun sayısını, o an gezilen satıra soruyoruz.
 
-</Kare>
+</Pano>
 
-<Kare tur="mulakat">
+<Pano baslik="Tabloyu gezmek: döngünün içinde döngü" etiket="Deste 3 · Mülakat">
 
 <Mulakat soru="Bir stajyer, tablonun bütün hücrelerini toplayan aşağıdaki metodu yazmış ve iki satırlı, iki sütunlu bir tabloyla sınamış: Doğru çalışıyor. Aynı metot iki satırlı üç sütunlu ve üç satırlı iki sütunlu tablolarda ne yapar?" kod={"static int topla(int[][] t) {\n    int toplam = 0;\n    for (int s = 0; s < t.length; s++) {\n        for (int k = 0; k < t.length; k++) {\n            toplam = toplam + t[s][k];\n        }\n    }\n    return toplam;\n}"} kaynak="Kod inceleme sorusu; kare tabloyla sınanan kodun klasik hatası" ipucu="İç döngünün koşuluna bakın: k neyle karşılaştırılıyor? Kare olmayan bir tabloda o sayı sütun sayısına eşit mi?">
 
@@ -355,15 +400,31 @@ Buradan çıkan mülakat dersi: **İki boyutlu dizi kodunu kare tabloyla sınama
 
 </Mulakat>
 
-</Kare>
+</Pano>
 
-<Kare tur="sira" sinifta="Sınıf yine bir tablo. Dış döngü hoca: 'Satır 0' diyor. İç döngü o satırdaki öğrenciler: Soldan sağa sırayla, her biri yalnızca doğduğu ayın numarasını söylüyor ve sınıf toplamı yüksek sesle tutuyor. Satır bitince herkes bir kez el çırpıyor: println. Sonra hoca 'Satır 1' diyor. İki satırdan sonra soruyoruz: El çırpma her öğrenciden sonra olsaydı çıktı nasıl görünürdü?" dene="Kutuyu çalıştırın. Sonra boş println satırını iç döngünün içine taşıyın ve çıktıya bakın; ardından iki döngünün de dışına taşıyıp yeniden bakın. Son olarak döngüleri iç içe for-each ile yeniden yazın ve aynı çıktıyı aldığınızı görün." istem="Java'da 3 satırlı 4 sütunlu bir int tablosunu iç içe for ile gezen kodu satır satır açıkla: Dış döngü kaç tur döner, iç döngü toplam kaç tur döner, boş println neden iç döngünün dışında durur? Kod yazma, yalnızca anlat. Sonra bana sor: Tabloyu sütun sütun gezmek istersem neyi değiştirmeliyim?" dogrula="Dış döngü 3, iç döngü toplam 12 tur döner. Sütun sütun gezmek için döngülerin yerini değiştirirsiniz: Dışta sütun sayacı, içte satır sayacı olur; hücre erişimi yine t[s][k] biçiminde, önce satır yazılarak kalır. Deneyin: Çıktının ilk satırı 72 95 66 olmalı." />
+<Pano baslik="Tabloyu gezmek: döngünün içinde döngü" etiket="Deste 3 · Sıra sizde">
 
-</Deste>
+**Sınıfta.** Sınıf yine bir tablo. Dış döngü hoca: 'Satır 0' diyor. İç döngü o satırdaki öğrenciler: Soldan sağa sırayla, her biri yalnızca doğduğu ayın numarasını söylüyor ve sınıf toplamı yüksek sesle tutuyor. Satır bitince herkes bir kez el çırpıyor: println. Sonra hoca 'Satır 1' diyor. İki satırdan sonra soruyoruz: El çırpma her öğrenciden sonra olsaydı çıktı nasıl görünürdü?
 
-<Deste n={4} title="Satır toplamı, sütun toplamı: hangi indeks yürüyor?" renk="rose">
+**Dene.** Kutuyu çalıştırın. Sonra boş println satırını iç döngünün içine taşıyın ve çıktıya bakın; ardından iki döngünün de dışına taşıyıp yeniden bakın. Son olarak döngüleri iç içe for-each ile yeniden yazın ve aynı çıktıyı aldığınızı görün.
 
-<Kare tur="kanca" rakam="5 satır" kaynak="2013: Reinhart ve Rogoff'un hesap tablosunda ortalamanın dışında kalan ülke sayısı">
+**Sor.** Asistana şu istemi verin:
+
+```text
+Java'da 3 satırlı 4 sütunlu bir int tablosunu iç içe for ile gezen kodu satır satır açıkla: Dış döngü kaç tur döner, iç döngü toplam kaç tur döner, boş println neden iç döngünün dışında durur? Kod yazma, yalnızca anlat. Sonra bana sor: Tabloyu sütun sütun gezmek istersem neyi değiştirmeliyim?
+```
+
+<Vurgu>**Doğrula.** Dış döngü 3, iç döngü toplam 12 tur döner. Sütun sütun gezmek için döngülerin yerini değiştirirsiniz: Dışta sütun sayacı, içte satır sayacı olur; hücre erişimi yine t[s][k] biçiminde, önce satır yazılarak kalır. Deneyin: Çıktının ilk satırı 72 95 66 olmalı.</Vurgu>
+
+</Pano>
+
+
+
+<Pano baslik="Satır toplamı, sütun toplamı: hangi indeks yürüyor?" etiket="Deste 4 · Sahadan">
+
+<Vurgu tur="sonuc"><em>5 satır</em></Vurgu>
+
+<Vurgu tur="don">2013: Reinhart ve Rogoff'un hesap tablosunda ortalamanın dışında kalan ülke sayısı</Vurgu>
 
 2010'da Harvard'lı iki iktisatçı, Carmen Reinhart ve Kenneth Rogoff, kısa bir makale yayımladı. Bulguları çarpıcıydı: Kamu borcu millî gelirinin yüzde doksanını aşan ülkelerde ortalama büyüme eksiye düşüyordu. Makale, mali krizin ortasındaki dünyada elden ele dolaştı; Avrupa'da ve Amerika'da kemer sıkma politikalarını savunan siyasetçiler bu sonucu kürsülerde andı.
 
@@ -371,9 +432,11 @@ Buradan çıkan mülakat dersi: **İki boyutlu dizi kodunu kare tabloyla sınama
 
 Herndon ve hocaları bu hatayı ve başka itirazlarını birlikte düzelttiklerinde ortalama büyümeyi eksi değil, artı yüzde iki dolayında buldular. Farkın tamamı o beş satırdan gelmiyordu; ama dünyanın en çok alıntılanan iktisat bulgularından birinin içinde bir sütun toplamının yanlış satırda bittiğini bir öğrenci bulmuştu.
 
-</Kare>
+</Pano>
 
-<Kare tur="fikir" fikir="Satır toplamında satır indeksi sabit kalır, sütun indeksi yürür. Sütun toplamında tam tersi olur. Hangi indeksin yürüdüğünü bilmek, tablo işlemlerinin yarısını bilmektir.">
+<Pano baslik="Satır toplamı, sütun toplamı: hangi indeks yürüyor?" etiket="Deste 4 · Fikir">
+
+<Vurgu tur="soru">Satır toplamında satır indeksi sabit kalır, sütun indeksi yürür. Sütun toplamında tam tersi olur. Hangi indeksin yürüdüğünü bilmek, tablo işlemlerinin yarısını bilmektir.</Vurgu>
 
 Not tablosuna geri dönün. İkinci öğrencinin ortalamasını istiyorsanız 1 numaralı satırın tamamını toplarsınız: `t[1][0]`, `t[1][1]`, `t[1][2]`, `t[1][3]`. Satır indeksi yerinde durur, sütun indeksi sıfırdan satırın sonuna yürür. Bu kolay yöndür, çünkü ikinci desteden bildiğiniz gibi satır zaten kendi başına bir dizidir; döngü `t[s].length`'e kadar döner.
 
@@ -381,9 +444,9 @@ Not tablosuna geri dönün. İkinci öğrencinin ortalamasını istiyorsanız 1 
 
 İki metodun gövdesi neredeyse aynıdır ve fark iki yerdedir: döngünün nerede bittiği ve köşeli parantezlerden hangisinin içinde döngü sayacının durduğu. Reinhart ve Rogoff'un tablosundaki hata da bu türdendi: Döngü doğru sütunda, yanlış satırda bitmişti.
 
-</Kare>
+</Pano>
 
-<Kare tur="kod">
+<Pano baslik="Satır toplamı, sütun toplamı: hangi indeks yürüyor?" etiket="Deste 4 · Kod">
 
 İki metodu yan yana okuyun ve farkları parmağınızla gösterin. Sonra aynı tablodan iki ayrı soru soruyoruz: Her öğrencinin ortalaması ve her sınavın ortalaması.
 
@@ -435,9 +498,9 @@ public class Main {
 
 Çıktıya bir öğretmen gözüyle bakın: İkinci sınavın ortalaması 52. Tek tek satırlara bakarak bunu göremezdiniz; sütun toplamı, tabloya öbür yönden bakmanın yoludur.
 
-</Kare>
+</Pano>
 
-<Kare tur="mulakat">
+<Pano baslik="Satır toplamı, sütun toplamı: hangi indeks yürüyor?" etiket="Deste 4 · Mülakat">
 
 <Mulakat soru="Bir bankanın müşteri tablosu veriliyor: Her satır bir müşteri, her sütun o müşterinin bir hesabındaki bakiye. En zengin müşterinin toplam varlığını döndüren metodu yazın." kaynak="LeetCode 1672 (Richest Customer Wealth); iki boyutlu dizi sorularının ısınma sorusu" ipucu="Bu soru iki bildiğiniz kalıbın birleşimi: bir satırın toplamı ve bir dizinin en büyüğü. İkisini ayrı ayrı yazabiliyorsanız birleştirmek tek döngüdür.">
 
@@ -464,15 +527,31 @@ Müşterilerin hesap sayıları farklı olsa bu metot yine çalışır, çünkü
 
 </Mulakat>
 
-</Kare>
+</Pano>
 
-<Kare tur="sira" sinifta="Tahtada üç satırlı, dört sütunlu not tablosu var. Sınıfı ikiye bölüyoruz: Bir yarı satır toplamlarını, öbür yarı sütun toplamlarını hesaplıyor. Sonra iki grup da kendi toplamlarını topluyor. İki grubun bulduğu büyük toplam aynı mı? Aynı olmak zorunda mı? Bu, bir muhasebecinin yüzyıllardır kullandığı sağlama yöntemidir." dene="Kutuyu çalıştırın. Sonra sutunToplam içindeki t.length'i t[0].length ile değiştirin ve çıktıya bakın: Program çöktü mü, yanlış mı hesapladı? Geri alın, ardından tabloya dördüncü bir öğrenci ekleyip hangi ortalamaların değiştiğine bakın." istem="Java'da iki boyutlu bir int dizisinde belirli bir SÜTUNUN toplamını bulan metodun döngüsü neden t.length'e kadar döner de t[0].length'e kadar dönmez? Üç satırlı, dört sütunlu bir tablo üstünden üç cümlede anlat. Kod yazma." dogrula="Sütun toplarken yürüyen indeks satır indeksidir ve satır sayısı t.length'tir. Botun açıklamasını kağıtta sınayın: 2 numaralı sütunu toplarken köşeli parantezlerin içine sırayla yazdığınız sayıları alt alta yazın; değişen hangisi?" />
+<Pano baslik="Satır toplamı, sütun toplamı: hangi indeks yürüyor?" etiket="Deste 4 · Sıra sizde">
 
-</Deste>
+**Sınıfta.** Tahtada üç satırlı, dört sütunlu not tablosu var. Sınıfı ikiye bölüyoruz: Bir yarı satır toplamlarını, öbür yarı sütun toplamlarını hesaplıyor. Sonra iki grup da kendi toplamlarını topluyor. İki grubun bulduğu büyük toplam aynı mı? Aynı olmak zorunda mı? Bu, bir muhasebecinin yüzyıllardır kullandığı sağlama yöntemidir.
 
-<Deste n={5} title="Komşular ve kenarlar: tablonun dışına düşmeden bakmak" renk="amber">
+**Dene.** Kutuyu çalıştırın. Sonra sutunToplam içindeki t.length'i t[0].length ile değiştirin ve çıktıya bakın: Program çöktü mü, yanlış mı hesapladı? Geri alın, ardından tabloya dördüncü bir öğrenci ekleyip hangi ortalamaların değiştiğine bakın.
 
-<Kare tur="kanca" rakam="4 kural" kaynak="Ekim 1970, Scientific American: John Conway'in Hayat Oyunu">
+**Sor.** Asistana şu istemi verin:
+
+```text
+Java'da iki boyutlu bir int dizisinde belirli bir SÜTUNUN toplamını bulan metodun döngüsü neden t.length'e kadar döner de t[0].length'e kadar dönmez? Üç satırlı, dört sütunlu bir tablo üstünden üç cümlede anlat. Kod yazma.
+```
+
+<Vurgu>**Doğrula.** Sütun toplarken yürüyen indeks satır indeksidir ve satır sayısı t.length'tir. Botun açıklamasını kağıtta sınayın: 2 numaralı sütunu toplarken köşeli parantezlerin içine sırayla yazdığınız sayıları alt alta yazın; değişen hangisi?</Vurgu>
+
+</Pano>
+
+
+
+<Pano baslik="Komşular ve kenarlar: tablonun dışına düşmeden bakmak" etiket="Deste 5 · Sahadan">
+
+<Vurgu tur="sonuc"><em>4 kural</em></Vurgu>
+
+<Vurgu tur="don">Ekim 1970, Scientific American: John Conway'in Hayat Oyunu</Vurgu>
 
 1970'te Cambridge'li matematikçi John Conway, kareli bir kağıt üstünde oynanan ve oyuncusu olmayan bir oyun tasarladı. Kağıttaki her kare ya canlıdır ya ölü. Her turda bütün kareler aynı anda komşularına bakar ve dört kurala göre yeni durumunu alır: Canlı bir hücre, iki ya da üç canlı komşusu varsa yaşar; daha azı varsa yalnızlıktan, daha fazlası varsa kalabalıktan ölür; ölü bir hücre, tam üç canlı komşusu varsa canlanır.
 
@@ -480,9 +559,11 @@ Oyun, Scientific American dergisinin matematik köşesinde yayımlandığında b
 
 Hayat Oyunu'nun kalbinde tek bir soru vardır ve o soru bugün yazacağınız metodun adıdır: Bu hücrenin kaç canlı komşusu var? Mayın tarlasındaki sayılar, bir fotoğrafı bulanıklaştıran filtre, bir haritada yol arayan robot: Hepsi aynı soruyu sorar.
 
-</Kare>
+</Pano>
 
-<Kare tur="fikir" fikir="Bir hücrenin komşuları, satır ve sütun indeksine eksi bir, sıfır ve artı bir ekleyerek bulunur. Kenardaki hücrelerin bazı komşuları yoktur; bakmadan önce indeksin tablonun içinde olup olmadığını denetlemek zorundasınız.">
+<Pano baslik="Komşular ve kenarlar: tablonun dışına düşmeden bakmak" etiket="Deste 5 · Fikir">
+
+<Vurgu tur="soru">Bir hücrenin komşuları, satır ve sütun indeksine eksi bir, sıfır ve artı bir ekleyerek bulunur. Kenardaki hücrelerin bazı komşuları yoktur; bakmadan önce indeksin tablonun içinde olup olmadığını denetlemek zorundasınız.</Vurgu>
 
 Tablonun ortasındaki bir hücrenin sekiz komşusu vardır: üstünde üç, yanlarında iki, altında üç. İndekslerini bulmak için ezber gerekmez: Satır indeksine -1, 0 ve +1; sütun indeksine -1, 0 ve +1 eklersiniz. Dokuz birleşimin sekizi komşudur, biri, yani ikisine de sıfır eklenen, hücrenin kendisidir.
 
@@ -492,9 +573,9 @@ Sorun kenarlarda başlar. Sol üst köşedeki hücrenin üstünde satır, solund
 
 Çözüm, her komşuya bakmadan önce dört soruyu sormaktır: Satır indeksi sıfırdan küçük mü? Satır sayısına ulaştı mı? Sütun indeksi sıfırdan küçük mü? O satırın boyuna ulaştı mı? Dördünün de cevabı "hayır" ise komşu gerçektir ve bakılabilir. Bu dört koşul, iki boyutlu dizilerle yazılmış hemen her programda karşınıza çıkacak ve günün hikayesinin dersini koda döker: Tablonun kenarını kendiniz denetlemezseniz, ya program durur ya da daha kötüsü olur.
 
-</Kare>
+</Pano>
 
-<Kare tur="kod">
+<Pano baslik="Komşular ve kenarlar: tablonun dışına düşmeden bakmak" etiket="Deste 5 · Kod">
 
 Tabloda 1 canlı, 0 ölü hücre demek. Metot, verilen hücrenin çevresindeki dokuz kareyi iki küçük döngüyle dolaşıyor, kendisini atlıyor ve tablonun dışına düşen komşulara hiç dokunmuyor.
 
@@ -543,9 +624,9 @@ Asıl iş uzun `if` satırında. Dört koşul `&&` ile bağlanmış ve ancak dö
 
 Bu metot Hayat Oyunu'nun tamamının yarısıdır. Öbür yarısı, her hücre için bu sayıya bakıp dört kuralı uygulamak; onu bu haftanın labında bir görev olarak göreceksiniz.
 
-</Kare>
+</Pano>
 
-<Kare tur="mulakat">
+<Pano baslik="Komşular ve kenarlar: tablonun dışına düşmeden bakmak" etiket="Deste 5 · Mülakat">
 
 <Mulakat soru="Aşağıdaki metot, verilen hücre tablonun içindeyse ve doluysa true döndürmek için yazılmış. İkiye ikilik bir tabloda doluMu(t, 0, 1) doğru çalışıyor. doluMu(t, -1, 0) çağrısı ne yapar? Koşulların hiçbirini silmeden ve yenisini eklemeden nasıl düzeltirsiniz?" kod={"static boolean doluMu(int[][] t, int s, int k) {\n    return t[s][k] == 1 && s >= 0 && s < t.length\n            && k >= 0 && k < t[s].length;\n}"} kaynak="Sınır denetimi sorusu; kısa devre değerlendirmesini yoklar" ipucu="Beşinci haftadan hatırlayın: Java bir && zincirini soldan sağa okur ve ilk yanlışta durur. Bu satırda ilk okunan koşul hangisi?">
 
@@ -565,15 +646,31 @@ Mülakatçının duymak istediği cümle: "Önce indeksin geçerli olduğunu den
 
 </Mulakat>
 
-</Kare>
+</Pano>
 
-<Kare tur="sira" sinifta="Sınıf yine bir tablo. Hoca bir komut veriyor: 'Canlı olanlar ayağa kalksın' ve rastgele on beş kişiyi kaldırıyor. Sonra herkes, oturduğu yerden, çevresindeki sekiz sırada kaç kişinin ayakta olduğunu sayıyor ve parmaklarıyla gösteriyor. Köşede ve duvar kenarında oturanlara soruyoruz: Sizin kaç komşunuz var? Olmayan komşuyu nasıl saydınız?" dene="Kutuyu çalıştırın. Sonra uzun if satırındaki sınır koşullarını silip yalnızca sayac satırını bırakın ve sol üst köşeyi sorun: Hata mesajındaki indeks kaç? Geri alın. Ardından yalnızca dört yöndeki komşuları (üst, alt, sol, sağ) sayacak biçimde bir koşul ekleyin; (1,1) için 2 bulmalısınız." istem="Java'da iki boyutlu bir dizide [s][k] hücresinin sekiz komşusunu gezerken sınır dışına çıkmamak için hangi dört koşul denetlenir ve bu koşullar hücreye erişen ifadeden neden ÖNCE yazılmalıdır? Kısa devre (short-circuit) kavramını kullanarak dört cümlede anlat. Kod yazma." dogrula="Dört koşul: satır sıfırdan küçük değil, satır sayısından küçük, sütun sıfırdan küçük değil, o satırın boyundan küçük. Botun anlatımını mülakat karesindeki iki sürümle sınayın: Hatalı sırayı -1 ile çalıştırıp çöktüğünü, doğru sırayı çalıştırıp false döndürdüğünü kendi ekranınızda görün." />
+<Pano baslik="Komşular ve kenarlar: tablonun dışına düşmeden bakmak" etiket="Deste 5 · Sıra sizde">
 
-</Deste>
+**Sınıfta.** Sınıf yine bir tablo. Hoca bir komut veriyor: 'Canlı olanlar ayağa kalksın' ve rastgele on beş kişiyi kaldırıyor. Sonra herkes, oturduğu yerden, çevresindeki sekiz sırada kaç kişinin ayakta olduğunu sayıyor ve parmaklarıyla gösteriyor. Köşede ve duvar kenarında oturanlara soruyoruz: Sizin kaç komşunuz var? Olmayan komşuyu nasıl saydınız?
 
-<Deste n={6} title="Doğrulama: bir sudoku çözümü geçerli mi?" renk="brand">
+**Dene.** Kutuyu çalıştırın. Sonra uzun if satırındaki sınır koşullarını silip yalnızca sayac satırını bırakın ve sol üst köşeyi sorun: Hata mesajındaki indeks kaç? Geri alın. Ardından yalnızca dört yöndeki komşuları (üst, alt, sol, sağ) sayacak biçimde bir koşul ekleyin; (1,1) için 2 bulmalısınız.
 
-<Kare tur="kanca" rakam="6,67 × 10²¹" kaynak="Kurallara uyan farklı sudoku tablolarının sayısı; Felgenhauer ve Jarvis'in 2005 hesabı">
+**Sor.** Asistana şu istemi verin:
+
+```text
+Java'da iki boyutlu bir dizide [s][k] hücresinin sekiz komşusunu gezerken sınır dışına çıkmamak için hangi dört koşul denetlenir ve bu koşullar hücreye erişen ifadeden neden ÖNCE yazılmalıdır? Kısa devre (short-circuit) kavramını kullanarak dört cümlede anlat. Kod yazma.
+```
+
+<Vurgu>**Doğrula.** Dört koşul: satır sıfırdan küçük değil, satır sayısından küçük, sütun sıfırdan küçük değil, o satırın boyundan küçük. Botun anlatımını mülakat karesindeki iki sürümle sınayın: Hatalı sırayı -1 ile çalıştırıp çöktüğünü, doğru sırayı çalıştırıp false döndürdüğünü kendi ekranınızda görün.</Vurgu>
+
+</Pano>
+
+
+
+<Pano baslik="Doğrulama: bir sudoku çözümü geçerli mi?" etiket="Deste 6 · Sahadan">
+
+<Vurgu tur="sonuc"><em>6,67 × 10²¹</em></Vurgu>
+
+<Vurgu tur="don">Kurallara uyan farklı sudoku tablolarının sayısı; Felgenhauer ve Jarvis'in 2005 hesabı</Vurgu>
 
 Sudokunun kuralı bir cümledir: Dokuza dokuzluk tabloda her satır, her sütun ve üçe üçlük dokuz kutunun her biri, 1'den 9'a kadar rakamları tam birer kez içerir. 2005'te iki araştırmacı bu kurala uyan kaç farklı dolu tablo olduğunu bilgisayarla saydı. Sonuç yirmi iki basamaklı bir sayıydı: 6.670.903.752.021.072.936.960.
 
@@ -581,9 +678,11 @@ Bir sudokuyu **çözmek** zordur ve bu dönemin konusu değildir. Ama birinin "�
 
 Yazılımda bu ayrım her yerdedir. Bir şifreyi kırmak zordur, doğru şifreyi sınamak kolaydır. Bir derleyici programınızı sizin yerinize yazamaz, ama yazdığınızın kurallara uyup uymadığını saniyeler içinde söyler. Bir bankanın sistemi, gelen her havaleyi onlarca kurala karşı denetler. Çözmek ile denetlemek arasındaki bu fark, bilgisayar biliminin en ünlü açık sorusunun da konusudur ve cevabını bulana bir milyon dolar ödül vaat edilmiştir. Bugün siz denetleyen tarafı yazıyorsunuz; mülakatlarda en çok sorulan iki boyutlu dizi sorusu da tam olarak bu.
 
-</Kare>
+</Pano>
 
-<Kare tur="fikir" fikir="Büyük bir doğrulama, küçük doğrulamaların toplamıdır: Bir satırı, bir sütunu ve bir kutuyu denetleyen üç metot yazarsınız; tablonun tamamı bu üçünü çağıran birkaç satırdır.">
+<Pano baslik="Doğrulama: bir sudoku çözümü geçerli mi?" etiket="Deste 6 · Fikir">
+
+<Vurgu tur="soru">Büyük bir doğrulama, küçük doğrulamaların toplamıdır: Bir satırı, bir sütunu ve bir kutuyu denetleyen üç metot yazarsınız; tablonun tamamı bu üçünü çağıran birkaç satırdır.</Vurgu>
 
 "Bu tablo geçerli mi?" sorusu tek parça halinde göz korkutur. Dokuzuncu haftanın yöntemiyle parçalayın: Tablo, yirmi yedi küçük grubun hepsi geçerliyse geçerlidir ve her grup için soru aynıdır: **Bu dokuz hücrede tekrar eden bir rakam var mı?**
 
@@ -593,9 +692,9 @@ Bu soruyu on birinci haftada cevaplamıştınız. Sayaç dizisini hatırlayın: 
 
 Bütün metotlarda on ikinci haftanın cümlesi geçerli: Geçersiz demek için tek bir tekrar yeter, geçerli demek için hepsine bakmış olmanız gerekir. `return true;` her zaman döngüden sonra durur.
 
-</Kare>
+</Pano>
 
-<Kare tur="kod">
+<Pano baslik="Doğrulama: bir sudoku çözümü geçerli mi?" etiket="Deste 6 · Kod">
 
 Kod bugünün en uzunu, ama içinde yeni hiçbir şey yok: üç küçük denetçi ve onları çağıran bir metot. Tablo geçerli bir çözüm; sonra iki hücresini bilerek bozuyoruz.
 
@@ -690,9 +789,9 @@ public class Main {
 
 Programın sonundaki deney bu kodun neden üç ayrı denetçiye ihtiyaç duyduğunu gösteriyor. Sol üst kutunun içindeki iki hücreyi, 5 ile 7'yi takas ettik. Kutu hâlâ dokuz farklı rakam içeriyor ve `kutuGecerli` haklı olarak `true` diyor. Ama birinci satırda artık iki tane 7 var. Tek bir denetçiye güvenseydiniz bu hatayı kaçırırdınız; günün hikayesinden ve on birinci haftadan bildiğiniz gibi, bir denetimin geçmesi, her şeyin doğru olduğunu kanıtlamaz.
 
-</Kare>
+</Pano>
 
-<Kare tur="mulakat">
+<Pano baslik="Doğrulama: bir sudoku çözümü geçerli mi?" etiket="Deste 6 · Mülakat">
 
 <Mulakat soru="Sudoku tablosunda size bir hücrenin satır ve sütun indeksi veriliyor: s ve k. Bu hücrenin içinde bulunduğu üçe üçlük kutunun sol üst köşesinin indekslerini if kullanmadan nasıl hesaplarsınız? [7][4] hücresi için cevap ne?" kaynak="LeetCode 36 (Valid Sudoku) çözümünün kilit adımı; mülakatlarda ayrıca sorulur" ipucu="Üçüncü haftanın tam sayı bölmesini hatırlayın: 7 / 3 kaç eder? Sonucu yeniden 3 ile çarparsanız ne elde edersiniz?">
 
@@ -706,23 +805,41 @@ Bulmacayla bağını kurun: Orada tek bir indeksten satırı `/` ile, sütunu `%
 
 </Mulakat>
 
-</Kare>
+</Pano>
 
-<Kare tur="sira" sinifta="Yansıda kod kutusundaki dolu sudoku var. Sınıfı üç gruba ayırıyoruz: satır denetçileri, sütun denetçileri, kutu denetçileri. Hoca tablodaki iki rakamı gizlice değiştiriyor ve soruyor: Hangi grup yakalar? Önce aynı satırdaki iki hücreyi takas ediyor, sonra aynı kutudaki iki hücreyi, sonra bir hücreye rastgele bir rakam yazıyor. Her seferinde yakalayan gruplar ayağa kalkıyor." dene="Kutuyu çalıştırın. Sonra takas satırlarını değiştirip aynı SATIRDAKİ iki hücreyi, tahta[0][0] ile tahta[0][8]'i takas edin ve üç denetçiden hangilerinin false dediğine bakın. Ardından bir hücreye 0 yazın: Program ne yaptı? 12 yazın: Şimdi ne oldu, neden?" istem="Sudoku doğrulayan bir Java programında satır, sütun ve kutu denetimleri neden üç ayrı metot olarak yazılır da tek bir büyük metotta birleştirilmez? Okunabilirlik, sınanabilirlik ve hata bulma açısından üç cümlede anlat. Sonra bana sor: Bir rakamın tekrar edip etmediğini anlamak için neden 10 kutuluk bir boolean dizisi kullanılıyor, 9 değil?" dogrula="Rakamlar 1'den 9'a kadar olduğu için 9 numaralı kutu gerekir ve 9 numaralı kutusu olan en kısa dizi 10 kutuludur; 0 numaralı kutu boşta kalır. On birinci haftanın zar sayacında da aynı sebeple yedi kutu kullanmıştınız. Kutuya 12 yazdığınızda aldığınız hata mesajı bu cevabın sağlamasıdır." />
+<Pano baslik="Doğrulama: bir sudoku çözümü geçerli mi?" etiket="Deste 6 · Sıra sizde">
 
-</Deste>
+**Sınıfta.** Yansıda kod kutusundaki dolu sudoku var. Sınıfı üç gruba ayırıyoruz: satır denetçileri, sütun denetçileri, kutu denetçileri. Hoca tablodaki iki rakamı gizlice değiştiriyor ve soruyor: Hangi grup yakalar? Önce aynı satırdaki iki hücreyi takas ediyor, sonra aynı kutudaki iki hücreyi, sonra bir hücreye rastgele bir rakam yazıyor. Her seferinde yakalayan gruplar ayağa kalkıyor.
 
-<Deste n={7} title="Portfolyonuzun tablosu ve son düzlük" renk="accent">
+**Dene.** Kutuyu çalıştırın. Sonra takas satırlarını değiştirip aynı SATIRDAKİ iki hücreyi, tahta[0][0] ile tahta[0][8]'i takas edin ve üç denetçiden hangilerinin false dediğine bakın. Ardından bir hücreye 0 yazın: Program ne yaptı? 12 yazın: Şimdi ne oldu, neden?
 
-<Kare tur="kanca" rakam="23.59" kaynak="KT3 bu gece kapanıyor; KT4'e bir hafta var">
+**Sor.** Asistana şu istemi verin:
+
+```text
+Sudoku doğrulayan bir Java programında satır, sütun ve kutu denetimleri neden üç ayrı metot olarak yazılır da tek bir büyük metotta birleştirilmez? Okunabilirlik, sınanabilirlik ve hata bulma açısından üç cümlede anlat. Sonra bana sor: Bir rakamın tekrar edip etmediğini anlamak için neden 10 kutuluk bir boolean dizisi kullanılıyor, 9 değil?
+```
+
+<Vurgu>**Doğrula.** Rakamlar 1'den 9'a kadar olduğu için 9 numaralı kutu gerekir ve 9 numaralı kutusu olan en kısa dizi 10 kutuludur; 0 numaralı kutu boşta kalır. On birinci haftanın zar sayacında da aynı sebeple yedi kutu kullanmıştınız. Kutuya 12 yazdığınızda aldığınız hata mesajı bu cevabın sağlamasıdır.</Vurgu>
+
+</Pano>
+
+
+
+<Pano baslik="Portfolyonuzun tablosu ve son düzlük" etiket="Deste 7 · Sahadan">
+
+<Vurgu tur="sonuc"><em>23.59</em></Vurgu>
+
+<Vurgu tur="don">KT3 bu gece kapanıyor; KT4'e bir hafta var</Vurgu>
 
 Kullandığınız bankacılık uygulamasının "harcamalarım" ekranını düşünün. Üstte bir tablo durur: Satırlarda günler ya da aylar, sütunlarda market, ulaşım, fatura gibi başlıklar. Tablonun sağ kenarında her günün toplamı, alt kenarında her başlığın toplamı yazar. Bugün öğrendiğiniz iki metot, yani satır toplamı ve sütun toplamı, o ekranın ta kendisidir.
 
 Portfolyo uygulamanız üç kilometre taşını geride bırakmak üzere. Bu gece 23.59'da KT3 kapanıyor: metotlara bölünmüş kod, girdi doğrulayan bir metot, bir dizi ve o diziyi alıp tek değer döndüren bir metot. Gelecek Cuma son durak: KT4. Finaldeki on beş puanlık soru, o gün deponuzda duran sürümden sorulacak.
 
-</Kare>
+</Pano>
 
-<Kare tur="fikir" fikir="İki boyutlu dizi portfolyonuzda zorunlu değildir. Ama veriniz iki soruya birden cevap veriyorsa, örneğin hangi gün ve hangi ürün, onu tek sıraya dizmek yerine tablo yapmak işinizi kolaylaştırır.">
+<Pano baslik="Portfolyonuzun tablosu ve son düzlük" etiket="Deste 7 · Fikir">
+
+<Vurgu tur="soru">İki boyutlu dizi portfolyonuzda zorunlu değildir. Ama veriniz iki soruya birden cevap veriyorsa, örneğin hangi gün ve hangi ürün, onu tek sıraya dizmek yerine tablo yapmak işinizi kolaylaştırır.</Vurgu>
 
 Önce açık konuşalım: KT4 sizden iki boyutlu dizi istemiyor. Bu hafta portfolyonuza yeni bir yapı eklemek zorunda değilsiniz ve son hafta büyük değişiklik yapmanın riskli olduğunu geçen kilometre taşlarından biliyorsunuz.
 
@@ -730,9 +847,9 @@ Yine de bugünün fikri, uygulamanıza bakışınızı değiştirebilir. Şu an 
 
 Tabloya kayıt eklemek, on birinci haftanın sayaç dizisinin iki boyutlu halidir: Günün numarası satırı, ürünün numarası sütunu seçer ve o hücreye tutar eklenir. Raporlar için yeni bir şey yazmanız gerekmez; dördüncü destedeki `satirToplam` günün cirosunu, `sutunToplam` ürünün haftalık satışını verir.
 
-</Kare>
+</Pano>
 
-<Kare tur="kod" etiket="Kod">
+<Pano baslik="Portfolyonuzun tablosu ve son düzlük" etiket="Deste 7 · Kod">
 
 Kırtasiye uygulamasının bir haftalık satış tablosu: Beş satır beş iş günü, üç sütun üç ürün türü. Menü ve klavyeden okuma yine çıkarıldı.
 
@@ -786,11 +903,25 @@ Geçen haftaların `islemler` dizisinden farkı şu: Orada dizi doldukça `adet`
 
 Kendi uygulamanızda kullanıcıdan günü ve ürünü alırken, girdi doğrulama metodunuzu iki kez çağırmanız gerekir: Gün 0 ile 4 arasında mı, ürün 0 ile 2 arasında mı? Beşinci destenin dersi burada da geçerli: Hücreye yazmadan önce indeksi denetleyin.
 
-</Kare>
+</Pano>
 
-<Kare tur="sira" sinifta="Bu karede kod yazmıyoruz; KT4'e hazırlanıyoruz. Yansıda KT4'ün şartları var. Herkes kağıdına tek bir cümle yazıyor: 'Uygulamamın çekirdek algoritması şudur: ...'. Bu, gelecek hafta Python'a ve C'ye çevireceğiniz parça. Sonra yanınızdaki arkadaşınıza okuyorsunuz ve o size tek bir soru soruyor: Bu algoritma hangi metodun içinde? Metodun adını söyleyemiyorsanız hafta sonu işiniz belli." dene="Bu gece 23.59'dan önce KT3 sürümünüzü push edin. Sonra hafta sonu için tek bir hedef koyun: README dosyanızı açın ve uygulamanızın ne yaptığını, nasıl çalıştırıldığını ve hangi menü seçeneğinin ne işe yaradığını yazın. Kendi yazdığınız programı anlatamadığınız yer, finalde size sorulacak yerdir." istem="Aşağıda portfolyo uygulamam var. Kodu DEĞİŞTİRME ve yeni kod yazma. Yalnızca şunu söyle: Bu uygulamanın çekirdek algoritması sence hangi metotta ve o metot girdi olarak ne alıp çıktı olarak ne veriyor? Sonra bana iki soru sor ki o metodu gerçekten anlayıp anlamadığımı kendim sınayabileyim. [KOD]" dogrula="Botun gösterdiği metodu açın ve iki sorusunu kodunuza bakmadan cevaplamayı deneyin. Cevaplayamıyorsanız o metodu kağıtta, küçük bir örnekle bir kez izleyin; onuncu haftadan beri lablarda yaptığınız şeyin aynısı. Finaldeki portfolyo sorusu bu türden bir soru olacak." />
+<Pano baslik="Portfolyonuzun tablosu ve son düzlük" etiket="Deste 7 · Sıra sizde">
 
-</Deste>
+**Sınıfta.** Bu karede kod yazmıyoruz; KT4'e hazırlanıyoruz. Yansıda KT4'ün şartları var. Herkes kağıdına tek bir cümle yazıyor: 'Uygulamamın çekirdek algoritması şudur: ...'. Bu, gelecek hafta Python'a ve C'ye çevireceğiniz parça. Sonra yanınızdaki arkadaşınıza okuyorsunuz ve o size tek bir soru soruyor: Bu algoritma hangi metodun içinde? Metodun adını söyleyemiyorsanız hafta sonu işiniz belli.
+
+**Dene.** Bu gece 23.59'dan önce KT3 sürümünüzü push edin. Sonra hafta sonu için tek bir hedef koyun: README dosyanızı açın ve uygulamanızın ne yaptığını, nasıl çalıştırıldığını ve hangi menü seçeneğinin ne işe yaradığını yazın. Kendi yazdığınız programı anlatamadığınız yer, finalde size sorulacak yerdir.
+
+**Sor.** Asistana şu istemi verin:
+
+```text
+Aşağıda portfolyo uygulamam var. Kodu DEĞİŞTİRME ve yeni kod yazma. Yalnızca şunu söyle: Bu uygulamanın çekirdek algoritması sence hangi metotta ve o metot girdi olarak ne alıp çıktı olarak ne veriyor? Sonra bana iki soru sor ki o metodu gerçekten anlayıp anlamadığımı kendim sınayabileyim. [KOD]
+```
+
+<Vurgu>**Doğrula.** Botun gösterdiği metodu açın ve iki sorusunu kodunuza bakmadan cevaplamayı deneyin. Cevaplayamıyorsanız o metodu kağıtta, küçük bir örnekle bir kez izleyin; onuncu haftadan beri lablarda yaptığınız şeyin aynısı. Finaldeki portfolyo sorusu bu türden bir soru olacak.</Vurgu>
+
+</Pano>
+
+</Panolar>
 
 ## Hata Avı
 

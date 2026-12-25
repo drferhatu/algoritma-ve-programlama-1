@@ -1,0 +1,6 @@
+---
+/** Yan: içindekileri geniş ekranda yan yana dizer (ör. üç dilde aynı kod). kolon: sütun sayısı. */
+interface Props { kolon?: number; }
+const { kolon = 2 } = Astro.props;
+---
+<div class="tp-yan" style={`--kolon:${kolon}`}><slot /></div>

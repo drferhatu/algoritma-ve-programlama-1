@@ -1,0 +1,8 @@
+---
+/** Harfler: bir metni indeksli kutular halinde gösterir. */
+interface Props { metin: string; }
+const { metin } = Astro.props;
+---
+<div class="tp-harfler" role="img" aria-label={`${metin} kelimesinin harfleri ve indeksleri`}>
+  {[...metin].map((h, i) => <div><b>{h}</b><small>{i}</small></div>)}
+</div>

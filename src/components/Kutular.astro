@@ -1,0 +1,10 @@
+---
+/** Kutular: yan yana 2-4 kutu. ogeler: [[emoji, başlık, metin, küçük etiket?, ton? ('iyi' | 'kotu')], ...]. Metinde <code> kullanılabilir. */
+interface Props { ogeler: string[][]; }
+const { ogeler } = Astro.props;
+---
+<div class={`tp-kutular k${Math.min(4, ogeler.length)}`}>
+  {ogeler.map(([e, a, d, t, ton]) => (
+    <div class={`tp-kutu ${ton ?? ''}`}>{e && <i>{e}</i>}<strong>{a}</strong>{d && <span set:html={d} />}{t && <small>{t}</small>}</div>
+  ))}
+</div>

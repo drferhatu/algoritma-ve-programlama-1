@@ -1,6 +1,0 @@
----
-/** Vurgu: pano içi kısa satır. tur: anlat (kenar çizgili açıklama), sonuc (ortalı büyük sonuç), soru (sınıfa soru), don (döngü notu). */
-interface Props { tur?: 'anlat' | 'sonuc' | 'soru' | 'don'; }
-const { tur = 'anlat' } = Astro.props;
----
-<div class={`tp-vurgu tp-${tur}`}><slot /></div>

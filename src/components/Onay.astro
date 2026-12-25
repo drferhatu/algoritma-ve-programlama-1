@@ -1,9 +1,0 @@
----
-/** Onay: işaretlenebilir kontrol listesi; hepsi işaretlenince muhur yazısı basılır. Seçimler saklanmaz. */
-interface Props { ogeler: string[]; muhur?: string; }
-const { ogeler, muhur = 'TAMAM' } = Astro.props;
----
-<div class="tp-onay" data-onaylar={muhur}>
-  {ogeler.map((o) => <label><input type="checkbox" /><span set:html={o} /></label>)}
-  <div class="tp-muhur" data-muhur aria-live="polite"></div>
-</div>

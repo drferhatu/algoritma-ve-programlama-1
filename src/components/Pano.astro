@@ -1,9 +1,0 @@
----
-/** Pano: <Panolar> içindeki tek pano. baslik zorunlu; etiket (Sahadan, Mülakat, Kod gibi) isteğe bağlı küçük rozet. */
-interface Props { baslik: string; etiket?: string; }
-const { baslik, etiket } = Astro.props;
----
-<section class="tp-p" data-p>
-  <header><b data-no></b><h3>{baslik}</h3>{etiket && <em>{etiket}</em>}</header>
-  <slot />
-</section>

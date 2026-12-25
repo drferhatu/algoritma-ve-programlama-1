@@ -1,8 +1,0 @@
----
-/** Hat: adım adım duraklar. ogeler: [[emoji, başlık, açıklama], ...] */
-interface Props { ogeler: string[][]; }
-const { ogeler } = Astro.props;
----
-<ol class="tp-hat">
-  {ogeler.map(([e, a, d]) => <li><i>{e}</i><div><strong>{a}</strong>{d && <span set:html={d} />}</div></li>)}
-</ol>
